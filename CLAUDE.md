@@ -76,3 +76,6 @@ These apply to every agent session in this repo, local or cloud. They add to the
 - Never file GitHub issues, spawn agents or worktrees, run outside or Codex reviews, or fetch from the network from a gstack skill.
 - Run `/review` report-only. Do not enable cross-project learnings.
 - Keep skill scratch output outside the repo.
+
+## HQ check-in
+At the start of a session, read hq's org.yaml (gh api repos/tmartins14/hq/contents/org.yaml --jq .content | base64 -d). If the ask belongs in a different repo or line of business, say so and offer a handoff: where to go, why, and a ready prompt. If the work drifts into another line later, flag it once. End by offering "file it": the outcome goes back to hq (decisions to decisions/, pain and ideas to the Notion Inbox). /hq does all of this. If a repo is tagged personal, it is outside HQ: skip this rule.
