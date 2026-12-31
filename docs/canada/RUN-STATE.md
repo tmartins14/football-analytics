@@ -7,15 +7,15 @@ Contract version: 1.0.0
 | setup | `claude/canada-00-setup` | c1b9534 | n/a | n/a | https://github.com/tmartins14/football-analytics/pull/41 | none |
 | 1 | `claude/canada-01-facts-table` | b8c62fc | done | PASS | https://github.com/tmartins14/football-analytics/pull/42 | none |
 | 1b | `claude/canada-01b-paris-2024` | c6b5c37 | done | PASS | https://github.com/tmartins14/football-analytics/pull/43 | none |
-| 2 | `claude/canada-02-key-moments` | | running | | | none |
+| 2 | `claude/canada-02-key-moments` | 2936c29 | done | running | | none |
 
 Left out for lack of data: none
 
-Next action: wait for the stage 2 builder, then run the checker.
+Next action: wait for the stage 2 checker. On PASS, open the pull request. On FAIL, start a new builder with the findings.
 
 Decisions by Tyler:
 
-- 2026-12-31: Python functions in the Canada project use snake_case, as the stage 1 spec says. This overrides the camelCase rule in the global CLAUDE.md for this project.
+- 2026-12-31: Python functions in the Canada project use snake_case, as the stage 1 spec says. Tyler's camelCase rule applies to JavaScript only.
 
 Spec questions waiting for Tyler:
 
