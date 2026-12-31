@@ -5,11 +5,11 @@ Contract version: 1.0.0
 | Stage | Branch | Commit | Builder | Checker | PR | Open gates |
 | --- | --- | --- | --- | --- | --- | --- |
 | setup | `claude/canada-00-setup` | c1b9534 | n/a | n/a | https://github.com/tmartins14/football-analytics/pull/41 | none |
-| 1 | `claude/canada-01-facts-table` | b8c62fc | done | running | | none |
+| 1 | `claude/canada-01-facts-table` | b8c62fc | done | PASS | https://github.com/tmartins14/football-analytics/pull/42 | none |
 
 Left out for lack of data: none
 
-Next action: wait for the stage 1 checker. On PASS, open the pull request. On FAIL, start a new builder with the findings.
+Next action: Tyler answers the "Before 1b" question below. Then create `claude/canada-01b-paris-2024` from stage 1 and start its builder.
 
 Spec questions waiting for Tyler:
 
