@@ -1,13 +1,15 @@
 """Tests for ai/canada_style/fetch.py. A local folder stands in for GitHub."""
 
 import hashlib
+import http.client
 import json
 import shutil
+import urllib.request
 from pathlib import Path
 
 import pytest
 
-from ai.canada_style.fetch import RECORD_NAME, SOURCE_COMMIT, SOURCE_URL, TABLES, FetchError, fetch_all
+from ai.canada_style.fetch import RECORD_NAME, SOURCE_COMMIT, SOURCE_URL, TABLES, FetchError, fetch_all, fetch_file
 from ai.canada_style.run_log import RunLog
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -87,3 +89,15 @@ def test_failed_download_is_reported(tmp_path, remote, log):
     with pytest.raises(FetchError, match="could not download"):
         fetch_all(tmp_path / "raw", log, remote.as_uri())
     assert not (tmp_path / "raw" / "matches.csv").exists()
+
+
+def testCutConnectionIsReported(tmp_path, monkeypatch):
+    """A download that stops part-way is a FetchError, and no part of it is saved."""
+
+    def cutOff(*args, **kwargs):
+        raise http.client.IncompleteRead(b"half")
+
+    monkeypatch.setattr(urllib.request, "urlopen", cutOff)
+    with pytest.raises(FetchError, match="could not download"):
+        fetch_file("https://example.test/report.pdf", tmp_path / "report.pdf")
+    assert list(tmp_path.iterdir()) == []

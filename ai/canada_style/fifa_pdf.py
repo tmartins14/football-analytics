@@ -1,8 +1,11 @@
 """fifa_pdf — reads numbers from FIFA's post-match summary report PDFs.
 
-Each read_* function takes the text of every page and returns one Reading per
+The reader functions take the text of every page and return one Reading per
 team, keyed by the team name printed in the report. A value that is missing, or
 that appears more than once, comes back as None. Nothing is guessed.
+
+Team shape is the exception: the text does not say which number is which, so
+readShape works from where each number sits on the page.
 """
 
 import logging
@@ -13,6 +16,11 @@ from pathlib import Path
 import pdfplumber
 
 NUMBER = r"(\d+(?:\.\d+)?)"
+KEY_STATS_HEADER = "Match Summary - Key Statistics"
+SHAPE_HEADER = "Defensive Line Height & Team Length"
+SHAPE_COLUMNS = "High Block / Press Mid Block Low Block"
+SHAPE_BLOCKS = ("high", "mid", "low")
+SHAPE_PARTS = ("width_m", "length_m", "line_height_m")
 
 
 @dataclass(frozen=True)
@@ -24,6 +32,34 @@ class Reading:
 
 
 Readings = dict[str, Reading | None]
+
+
+@dataclass(frozen=True)
+class MatchInfo:
+    """What the title page says about a match. Teams and scores are in printed order."""
+
+    teams: tuple[str, str]
+    scores: tuple[int, int]
+    stage: str
+    match_number: int
+    match_date: str
+    venue: str
+    kickoff: str
+
+
+@dataclass(frozen=True)
+class Label:
+    """A distance printed on a shape page, such as 39m, and the middle of its text.
+
+    x and y are fractions of the page's width and height, from the top left.
+    """
+
+    metres: int
+    x: float
+    y: float
+
+
+ShapeLabels = dict[int, list[Label]]
 
 
 def extract_pages(pdf_path: Path) -> list[str]:
@@ -43,6 +79,63 @@ def extract_pages(pdf_path: Path) -> list[str]:
             pages.append(page.extract_text() or "")
             page.close()
     return pages
+
+
+def extractShapeLabels(pdf_path: Path, pages: list[str]) -> ShapeLabels:
+    """Read the distances on the two out-of-possession shape pages, with their positions.
+
+    Args:
+        pdf_path: Report to read.
+        pages: Text of every page, from extract_pages.
+
+    Returns:
+        Labels by page number, for each page whose text has the shape heading.
+    """
+    logging.getLogger("pdfminer").setLevel(logging.ERROR)
+    numbers = [number for number, text in enumerate(pages, start=1) if f"\n{SHAPE_HEADER} " in text]
+    labels: ShapeLabels = {}
+    with pdfplumber.open(pdf_path) as pdf:
+        for number in numbers:
+            page = pdf.pages[number - 1]
+            labels[number] = [
+                Label(
+                    metres=int(word["text"][:-1]),
+                    x=round((word["x0"] + word["x1"]) / 2 / page.width, 3),
+                    y=round((word["top"] + word["bottom"]) / 2 / page.height, 3),
+                )
+                for word in page.extract_words()
+                if re.fullmatch(r"\d+m", word["text"])
+            ]
+            page.close()
+    return labels
+
+
+def readMatchInfo(pages: list[str]) -> MatchInfo | None:
+    """Read teams, score, stage, date, venue and kick-off.
+
+    Teams, score and stage come from the title page. Date, venue and kick-off
+    come from the line at the top of the key statistics page.
+
+    Args:
+        pages: Text of every page.
+
+    Returns:
+        The match details, or None if any of them can't be read.
+    """
+    title = re.search(r"^(.+) (\d+) - (\d+) (.+)\n(.+) - Match (\d+)$", pages[0], re.MULTILINE) if pages else None
+    details = _find_once(pages, KEY_STATS_HEADER, r"\A(\d+ \w+ \d{4}) - (.+) - (\d\d:\d\d)$")
+    if title is None or details is None:
+        return None
+    match_date, venue, kickoff = details[0].groups()
+    return MatchInfo(
+        teams=(title[1], title[4]),
+        scores=(int(title[2]), int(title[3])),
+        stage=title[5],
+        match_number=int(title[6]),
+        match_date=match_date,
+        venue=venue,
+        kickoff=kickoff,
+    )
 
 
 def read_teams(pages: list[str]) -> tuple[str, str] | None:
@@ -119,6 +212,76 @@ def read_total_pressures(pages: list[str], teams: tuple[str, str]) -> Readings:
         Total pressures for each team.
     """
     return _read_pair(pages, teams, "Defensive Pressure", r"^(\d+) Total Pressures (\d+)$")
+
+
+def readKeyStat(pages: list[str], teams: tuple[str, str], label: str) -> Readings:
+    """Read a whole-number line of the Key Statistics page, such as Crosses.
+
+    Args:
+        pages: Text of every page.
+        teams: Team names in printed order.
+        label: Statistic as printed.
+
+    Returns:
+        The number for each team.
+    """
+    return _read_pair(pages, teams, KEY_STATS_HEADER, rf"^(\d+) {re.escape(label)} (\d+)$")
+
+
+def readKeyStatPressures(pages: list[str], teams: tuple[str, str]) -> tuple[Readings, Readings]:
+    """Read "Defensive Pressures Applied", which prints the total, then direct in brackets.
+
+    Args:
+        pages: Text of every page.
+        teams: Team names in printed order.
+
+    Returns:
+        Total pressures for each team, then direct pressures for each team.
+    """
+    label = r"Defensive Pressures Applied \(Direct Pressures\)"
+    total = rf"^(\d+) \(\d+\) {label} (\d+) \(\d+\)$"
+    direct = rf"^\d+ \((\d+)\) {label} \d+ \((\d+)\)$"
+    return (
+        _read_pair(pages, teams, KEY_STATS_HEADER, total),
+        _read_pair(pages, teams, KEY_STATS_HEADER, direct),
+    )
+
+
+def readShape(pages: list[str], labels: ShapeLabels, team: str) -> dict[tuple[str, str], Reading | None]:
+    """Read a team's width, length and line height for each block.
+
+    The page has one pitch per block, side by side. On each pitch the width is
+    printed above the team, the length to its left and the line height to its
+    right. A pitch that doesn't have exactly those three labels is not read.
+
+    Args:
+        pages: Text of every page.
+        labels: Labels from extractShapeLabels.
+        team: Team name as printed.
+
+    Returns:
+        A Reading or None for each (block, part), such as ("high", "width_m").
+    """
+    readings: dict[tuple[str, str], Reading | None] = {
+        (block, part): None for block in SHAPE_BLOCKS for part in SHAPE_PARTS
+    }
+    found = _find_once(pages, f"{SHAPE_HEADER} {team}", rf"^{re.escape(SHAPE_COLUMNS)}$")
+    if found is None:
+        return readings
+    page = found[1]
+    for column, block in enumerate(SHAPE_BLOCKS):
+        on_pitch = sorted(
+            (label for label in labels.get(page, []) if int(label.x * len(SHAPE_BLOCKS)) == column),
+            key=lambda label: label.x,
+        )
+        if len(on_pitch) != len(SHAPE_PARTS):
+            continue
+        length, width, line_height = on_pitch
+        if width.y >= min(length.y, line_height.y):
+            continue
+        for part, label in zip(SHAPE_PARTS, (width, length, line_height), strict=True):
+            readings[block, part] = Reading(float(label.metres), page)
+    return readings
 
 
 def read_total_corners(pages: list[str], teams: tuple[str, str]) -> Readings:
