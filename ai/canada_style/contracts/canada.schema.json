@@ -1,0 +1,944 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "canada.schema.json",
+  "title": "Canada project contracts",
+  "description": "Version 1.0.0. One definition per output file. Writers and readers both validate against it. Never edit during a run.",
+  "$defs": {
+    "teamKey": {
+      "type": "string",
+      "enum": [
+        "men",
+        "women"
+      ]
+    },
+    "principle": {
+      "type": "string",
+      "enum": [
+        "press",
+        "attack_quickly",
+        "compact",
+        "context"
+      ]
+    },
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y"
+      ],
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 120
+        },
+        "y": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 80
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contract_version",
+        "run_id",
+        "matches",
+        "excluded",
+        "reason",
+        "source"
+      ],
+      "properties": {
+        "contract_version": {
+          "const": "1.0.0"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "matches": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "excluded": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reason": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "scorecard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rows",
+        "metadata"
+      ],
+      "properties": {
+        "metadata": {
+          "$ref": "#/$defs/metadata"
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "principle",
+              "label",
+              "men",
+              "women"
+            ],
+            "properties": {
+              "principle": {
+                "$ref": "#/$defs/principle"
+              },
+              "label": {
+                "type": "string"
+              },
+              "men": {
+                "$ref": "#/$defs/verdict"
+              },
+              "women": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/verdict"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "verdict": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "headline",
+        "evidence",
+        "metric_ids",
+        "source_url"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "measured",
+            "pending"
+          ]
+        },
+        "headline": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "evidence": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "metric_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source_url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "rank_strips": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rows",
+        "metadata"
+      ],
+      "properties": {
+        "metadata": {
+          "$ref": "#/$defs/metadata"
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "team_set",
+              "tournament",
+              "matches",
+              "metric_id",
+              "label",
+              "unit",
+              "principle",
+              "median",
+              "highlight",
+              "teams"
+            ],
+            "properties": {
+              "metric_id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "unit": {
+                "type": "string"
+              },
+              "principle": {
+                "$ref": "#/$defs/principle"
+              },
+              "median": {
+                "type": "number"
+              },
+              "highlight": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "team_id",
+                  "value",
+                  "rank",
+                  "of"
+                ],
+                "properties": {
+                  "team_id": {
+                    "enum": [
+                      "CAN",
+                      "CAN-W"
+                    ]
+                  },
+                  "value": {
+                    "type": "number"
+                  },
+                  "rank": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "of": {
+                    "enum": [
+                      48,
+                      12
+                    ]
+                  }
+                }
+              },
+              "teams": {
+                "type": "array",
+                "minItems": 12,
+                "maxItems": 48,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "team_id",
+                    "name",
+                    "value"
+                  ],
+                  "properties": {
+                    "team_id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "number"
+                    }
+                  }
+                }
+              },
+              "team_set": {
+                "$ref": "#/$defs/teamKey"
+              },
+              "tournament": {
+                "type": "string"
+              },
+              "matches": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "block_shapes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sets",
+        "metadata"
+      ],
+      "properties": {
+        "metadata": {
+          "$ref": "#/$defs/metadata"
+        },
+        "sets": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "team_set",
+              "tournament",
+              "matches",
+              "blocks"
+            ],
+            "properties": {
+              "team_set": {
+                "$ref": "#/$defs/teamKey"
+              },
+              "tournament": {
+                "type": "string"
+              },
+              "matches": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "blocks": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "block",
+                    "canada",
+                    "opponents"
+                  ],
+                  "properties": {
+                    "block": {
+                      "type": "string",
+                      "enum": [
+                        "high",
+                        "mid",
+                        "low"
+                      ]
+                    },
+                    "canada": {
+                      "$ref": "#/$defs/shape"
+                    },
+                    "opponents": {
+                      "$ref": "#/$defs/shape"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "shape": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "width_m",
+        "length_m",
+        "line_height_m"
+      ],
+      "properties": {
+        "width_m": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 68
+        },
+        "length_m": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 105
+        },
+        "line_height_m": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 105
+        }
+      }
+    },
+    "moments": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "goals",
+        "metadata"
+      ],
+      "properties": {
+        "metadata": {
+          "$ref": "#/$defs/metadata"
+        },
+        "goals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/goal"
+          },
+          "minItems": 8,
+          "maxItems": 8
+        }
+      }
+    },
+    "goal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "goal_id",
+        "match_id",
+        "team",
+        "opponent",
+        "competition",
+        "scorer",
+        "own_goal",
+        "minute_label",
+        "evidence",
+        "actions",
+        "key_moment",
+        "off_ball",
+        "source_url",
+        "start_type",
+        "seconds_in_possession"
+      ],
+      "properties": {
+        "goal_id": {
+          "type": "string"
+        },
+        "match_id": {
+          "type": "string"
+        },
+        "team": {
+          "$ref": "#/$defs/teamKey"
+        },
+        "opponent": {
+          "type": "string"
+        },
+        "competition": {
+          "type": "string"
+        },
+        "scorer": {
+          "type": "string"
+        },
+        "own_goal": {
+          "type": "boolean"
+        },
+        "minute_label": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "string",
+          "enum": [
+            "events",
+            "events_360"
+          ]
+        },
+        "actions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "order",
+              "type",
+              "by_canada",
+              "player",
+              "start",
+              "end",
+              "label"
+            ],
+            "properties": {
+              "order": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "type": {
+                "type": "string"
+              },
+              "by_canada": {
+                "type": "boolean"
+              },
+              "player": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "start": {
+                "$ref": "#/$defs/point"
+              },
+              "end": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/point"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "label": {
+                "type": "string",
+                "maxLength": 60
+              }
+            }
+          }
+        },
+        "key_moment": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "action_order",
+            "category",
+            "why",
+            "gain",
+            "close_call",
+            "runner_up_order",
+            "picked_by"
+          ],
+          "properties": {
+            "action_order": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "category": {
+              "type": "string",
+              "enum": [
+                "ball_win",
+                "pass",
+                "cross",
+                "carry",
+                "throw_in",
+                "corner",
+                "free_kick"
+              ]
+            },
+            "why": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 220
+            },
+            "picked_by": {
+              "const": "rule"
+            },
+            "gain": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "close_call": {
+              "type": "boolean"
+            },
+            "runner_up_order": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            }
+          }
+        },
+        "off_ball": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source",
+            "visible_players",
+            "players",
+            "opponents_goal_side",
+            "opponents_bypassed",
+            "receiver_space",
+            "note"
+          ],
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "360",
+                "shot_frame",
+                "not_available"
+              ]
+            },
+            "visible_players": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1,
+              "maximum": 22
+            },
+            "players": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "x",
+                  "y",
+                  "canada",
+                  "on_ball",
+                  "keeper"
+                ],
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "canada": {
+                    "type": "boolean"
+                  },
+                  "on_ball": {
+                    "type": "boolean"
+                  },
+                  "keeper": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            },
+            "opponents_goal_side": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "opponents_bypassed": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "receiver_space": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        "source_url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start_type": {
+          "type": "string",
+          "enum": [
+            "open_play",
+            "throw_in",
+            "corner",
+            "free_kick",
+            "goalkeeper"
+          ]
+        },
+        "seconds_in_possession": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "answers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "answers",
+        "evaluation",
+        "metadata"
+      ],
+      "properties": {
+        "metadata": {
+          "$ref": "#/$defs/metadata"
+        },
+        "evaluation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "questions",
+            "passage_in_top_5",
+            "numbers_matched",
+            "claims_supported",
+            "refusals_correct",
+            "run_at"
+          ],
+          "properties": {
+            "questions": {
+              "const": 25
+            },
+            "passage_in_top_5": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "numbers_matched": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "claims_supported": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "refusals_correct": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "run_at": {
+              "type": "string"
+            }
+          }
+        },
+        "answers": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "question_id",
+              "question",
+              "status",
+              "claims",
+              "missing",
+              "model",
+              "cache_key",
+              "approved_by"
+            ],
+            "properties": {
+              "question_id": {
+                "type": "string"
+              },
+              "question": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "answered",
+                  "not_measured"
+                ]
+              },
+              "claims": {
+                "type": "array",
+                "maxItems": 4,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "text",
+                    "receipts",
+                    "verdict"
+                  ],
+                  "properties": {
+                    "text": {
+                      "type": "string",
+                      "maxLength": 280
+                    },
+                    "verdict": {
+                      "const": "verified"
+                    },
+                    "receipts": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "kind",
+                          "id",
+                          "label",
+                          "url"
+                        ],
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "fact",
+                              "passage",
+                              "goal"
+                            ]
+                          },
+                          "id": {
+                            "type": "string"
+                          },
+                          "label": {
+                            "type": "string"
+                          },
+                          "url": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "missing": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "model": {
+                "type": "string"
+              },
+              "cache_key": {
+                "type": "string"
+              },
+              "approved_by": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "Tyler",
+                  null
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "run_manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contract_version",
+        "run_id",
+        "commit",
+        "finished_at",
+        "rows_by_family",
+        "rejected",
+        "tests",
+        "conflicts",
+        "pending"
+      ],
+      "properties": {
+        "contract_version": {
+          "const": "1.0.0"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "commit": {
+          "type": "string"
+        },
+        "finished_at": {
+          "type": "string"
+        },
+        "rows_by_family": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "rejected": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "reason",
+              "rows"
+            ],
+            "properties": {
+              "reason": {
+                "type": "string"
+              },
+              "rows": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "tests": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "passed",
+            "failed",
+            "skipped"
+          ],
+          "properties": {
+            "passed": {
+              "type": "integer"
+            },
+            "failed": {
+              "type": "integer"
+            },
+            "skipped": {
+              "type": "integer"
+            }
+          }
+        },
+        "conflicts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "what",
+              "used",
+              "other",
+              "used_url",
+              "other_url"
+            ],
+            "properties": {
+              "what": {
+                "type": "string"
+              },
+              "used": {
+                "type": "string"
+              },
+              "other": {
+                "type": "string"
+              },
+              "used_url": {
+                "type": "string"
+              },
+              "other_url": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "pending": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

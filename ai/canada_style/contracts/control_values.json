@@ -1,0 +1,578 @@
+{
+  "contract_version": "1.0.0",
+  "note": "Known-good numbers from the trial on 2026-12-31. Ranks cover four Canada matches; 2026-M027-CAN-QAT is dropped for both teams.",
+  "rows": {
+    "key": 2704,
+    "phase": 3536,
+    "pressure": 1872,
+    "set_play": 3328,
+    "total": 11440
+  },
+  "contest_rows_rejected": 104,
+  "ranks": [
+    {
+      "metric_id": "phase.out_of_possession.high_press",
+      "value": 7.25,
+      "rank": 5
+    },
+    {
+      "metric_id": "phase.out_of_possession.counter_press",
+      "value": 13.0,
+      "rank": 6
+    },
+    {
+      "metric_id": "phase.in_possession.attacking_transition",
+      "value": 18.5,
+      "rank": 8
+    },
+    {
+      "metric_id": "phase.in_possession.counter_attack",
+      "value": 1.75,
+      "rank": 14
+    },
+    {
+      "metric_id": "phase.out_of_possession.low_block",
+      "value": 5.25,
+      "rank": 48
+    },
+    {
+      "metric_id": "key.goals",
+      "value": 0.75,
+      "rank": 34
+    },
+    {
+      "metric_id": "derived.pressures_per_50_opponent_possession",
+      "value": 287.85,
+      "rank": 23
+    }
+  ],
+  "goals": {
+    "men_2024": 4,
+    "men_2022": 2,
+    "women_2023": 2,
+    "total": 8,
+    "from_throw_in_corner_or_free_kick": 5
+  },
+  "davies_2022": {
+    "match_id": "3857281",
+    "cross_start": [
+      98.2,
+      67.0
+    ],
+    "cross_end": [
+      109.6,
+      36.4
+    ],
+    "visible_players": 15,
+    "opponents_in_box": 3,
+    "canada_in_box": 1
+  },
+  "key_moments": [
+    {
+      "match_id": "3939978",
+      "scorer": "Jonathan David",
+      "player": "Cyle Larin",
+      "category": "ball_win",
+      "close_call": true
+    },
+    {
+      "match_id": "3942229",
+      "scorer": "Jacob Shaffelburg",
+      "player": "Alistair Johnston",
+      "category": "throw_in",
+      "close_call": false
+    },
+    {
+      "match_id": "3943076",
+      "scorer": "Ismaël Koné",
+      "player": "Jacob Shaffelburg",
+      "category": "corner",
+      "close_call": false
+    },
+    {
+      "match_id": "3943076",
+      "scorer": "Jonathan David",
+      "player": "Ismaël Koné",
+      "category": "carry",
+      "close_call": false
+    },
+    {
+      "match_id": "3857281",
+      "scorer": "Alphonso Davies",
+      "player": "Tajon Buchanan",
+      "category": "cross",
+      "close_call": false
+    },
+    {
+      "match_id": "3857276",
+      "scorer": "own goal",
+      "player": "Tajon Buchanan",
+      "category": "carry",
+      "close_call": true
+    },
+    {
+      "match_id": "3893807",
+      "scorer": "own goal",
+      "player": "Ashley Lawrence",
+      "category": "pass",
+      "close_call": false
+    },
+    {
+      "match_id": "3893807",
+      "scorer": "Adriana Leon",
+      "player": "Sophie Schmidt",
+      "category": "pass",
+      "close_call": false
+    }
+  ],
+  "fifa_shapes": {
+    "note": "width, length, line height in metres; read from FIFA's PDFs on 2026-12-31",
+    "canada": {
+      "high": [
+        [
+          38,
+          35,
+          49
+        ],
+        [
+          39,
+          32,
+          49
+        ],
+        [
+          40,
+          34,
+          49
+        ],
+        [
+          40,
+          31,
+          48
+        ]
+      ],
+      "mid": [
+        [
+          37,
+          28,
+          35
+        ],
+        [
+          37,
+          25,
+          42
+        ],
+        [
+          40,
+          27,
+          42
+        ],
+        [
+          40,
+          24,
+          44
+        ]
+      ],
+      "low": [
+        [
+          32,
+          24,
+          16
+        ],
+        [
+          31,
+          23,
+          19
+        ],
+        [
+          34,
+          22,
+          18
+        ],
+        [
+          33,
+          22,
+          20
+        ]
+      ]
+    },
+    "match_order": [
+      "2026-M003-CAN-BIH",
+      "2026-M051-SUI-CAN",
+      "2026-M073-RSA-CAN",
+      "2026-M090-CAN-MAR"
+    ]
+  },
+  "paris_2024": {
+    "note": "Read from FIFA's reports on 2026-12-31. Shape is width, length, line height in metres.",
+    "canada_averages": {
+      "high_press": 5.0,
+      "counter_press": 13.75,
+      "attacking_transition": 20.75,
+      "counter_attack": 1.0,
+      "low_block": 10.5,
+      "goals": 1.25
+    },
+    "matches": {
+      "134619": {
+        "CAN-W": {
+          "goals": 2,
+          "in_possession": {
+            "build_up_unopposed": 26,
+            "build_up_opposed": 8,
+            "progression": 26,
+            "final_third": 22,
+            "long_ball": 3,
+            "attacking_transition": 21,
+            "counter_attack": 1,
+            "set_piece": 9
+          },
+          "out_of_possession": {
+            "high_press": 6,
+            "mid_press": 5,
+            "low_press": 0,
+            "high_block": 11,
+            "mid_block": 18,
+            "low_block": 4,
+            "recovery": 1,
+            "defensive_transition": 24,
+            "counter_press": 16
+          },
+          "total_pressures": 178,
+          "direct_pressures": 53,
+          "forced_turnovers": 64,
+          "shape": {
+            "high": [
+              39,
+              38,
+              49
+            ],
+            "mid": [
+              37,
+              30,
+              39
+            ],
+            "low": [
+              31,
+              27,
+              15
+            ]
+          }
+        },
+        "NZL-W": {
+          "goals": 1,
+          "in_possession": {
+            "build_up_unopposed": 24,
+            "build_up_opposed": 12,
+            "progression": 14,
+            "final_third": 5,
+            "long_ball": 7,
+            "attacking_transition": 24,
+            "counter_attack": 0,
+            "set_piece": 9
+          },
+          "out_of_possession": {
+            "high_press": 0,
+            "mid_press": 3,
+            "low_press": 1,
+            "high_block": 2,
+            "mid_block": 25,
+            "low_block": 19,
+            "recovery": 4,
+            "defensive_transition": 21,
+            "counter_press": 13
+          },
+          "total_pressures": 276,
+          "direct_pressures": 83,
+          "forced_turnovers": 53,
+          "shape": {
+            "high": [
+              34,
+              36,
+              50
+            ],
+            "mid": [
+              36,
+              26,
+              39
+            ],
+            "low": [
+              32,
+              28,
+              15
+            ]
+          }
+        }
+      },
+      "134621": {
+        "CAN-W": {
+          "goals": 2,
+          "in_possession": {
+            "build_up_unopposed": 23,
+            "build_up_opposed": 6,
+            "progression": 23,
+            "final_third": 16,
+            "long_ball": 4,
+            "attacking_transition": 22,
+            "counter_attack": 1,
+            "set_piece": 10
+          },
+          "out_of_possession": {
+            "high_press": 4,
+            "mid_press": 6,
+            "low_press": 0,
+            "high_block": 9,
+            "mid_block": 22,
+            "low_block": 20,
+            "recovery": 4,
+            "defensive_transition": 17,
+            "counter_press": 12
+          },
+          "total_pressures": 288,
+          "direct_pressures": 71,
+          "forced_turnovers": 47,
+          "shape": {
+            "high": [
+              40,
+              35,
+              49
+            ],
+            "mid": [
+              37,
+              28,
+              40
+            ],
+            "low": [
+              34,
+              26,
+              18
+            ]
+          }
+        },
+        "FRA-W": {
+          "goals": 1,
+          "in_possession": {
+            "build_up_unopposed": 31,
+            "build_up_opposed": 16,
+            "progression": 17,
+            "final_third": 14,
+            "long_ball": 4,
+            "attacking_transition": 17,
+            "counter_attack": 1,
+            "set_piece": 6
+          },
+          "out_of_possession": {
+            "high_press": 3,
+            "mid_press": 2,
+            "low_press": 0,
+            "high_block": 6,
+            "mid_block": 11,
+            "low_block": 13,
+            "recovery": 8,
+            "defensive_transition": 22,
+            "counter_press": 17
+          },
+          "total_pressures": 167,
+          "direct_pressures": 32,
+          "forced_turnovers": 53,
+          "shape": {
+            "high": [
+              36,
+              35,
+              51
+            ],
+            "mid": [
+              33,
+              24,
+              41
+            ],
+            "low": [
+              31,
+              28,
+              15
+            ]
+          }
+        }
+      },
+      "134623": {
+        "CAN-W": {
+          "goals": 1,
+          "in_possession": {
+            "build_up_unopposed": 29,
+            "build_up_opposed": 12,
+            "progression": 21,
+            "final_third": 10,
+            "long_ball": 5,
+            "attacking_transition": 20,
+            "counter_attack": 1,
+            "set_piece": 5
+          },
+          "out_of_possession": {
+            "high_press": 7,
+            "mid_press": 8,
+            "low_press": 1,
+            "high_block": 11,
+            "mid_block": 25,
+            "low_block": 7,
+            "recovery": 4,
+            "defensive_transition": 22,
+            "counter_press": 16
+          },
+          "total_pressures": 273,
+          "direct_pressures": 71,
+          "forced_turnovers": 67,
+          "shape": {
+            "high": [
+              40,
+              35,
+              50
+            ],
+            "mid": [
+              38,
+              27,
+              42
+            ],
+            "low": [
+              33,
+              25,
+              16
+            ]
+          }
+        },
+        "COL-W": {
+          "goals": 0,
+          "in_possession": {
+            "build_up_unopposed": 30,
+            "build_up_opposed": 16,
+            "progression": 16,
+            "final_third": 7,
+            "long_ball": 3,
+            "attacking_transition": 22,
+            "counter_attack": 1,
+            "set_piece": 6
+          },
+          "out_of_possession": {
+            "high_press": 2,
+            "mid_press": 5,
+            "low_press": 1,
+            "high_block": 6,
+            "mid_block": 22,
+            "low_block": 9,
+            "recovery": 5,
+            "defensive_transition": 20,
+            "counter_press": 19
+          },
+          "total_pressures": 204,
+          "direct_pressures": 63,
+          "forced_turnovers": 43,
+          "shape": {
+            "high": [
+              36,
+              35,
+              48
+            ],
+            "mid": [
+              38,
+              31,
+              38
+            ],
+            "low": [
+              36,
+              23,
+              16
+            ]
+          }
+        }
+      },
+      "134639": {
+        "CAN-W": {
+          "goals": 0,
+          "in_possession": {
+            "build_up_unopposed": 25,
+            "build_up_opposed": 8,
+            "progression": 20,
+            "final_third": 16,
+            "long_ball": 3,
+            "attacking_transition": 20,
+            "counter_attack": 1,
+            "set_piece": 5
+          },
+          "out_of_possession": {
+            "high_press": 3,
+            "mid_press": 6,
+            "low_press": 1,
+            "high_block": 11,
+            "mid_block": 27,
+            "low_block": 11,
+            "recovery": 2,
+            "defensive_transition": 18,
+            "counter_press": 11
+          },
+          "total_pressures": 272,
+          "direct_pressures": 62,
+          "forced_turnovers": 67,
+          "shape": {
+            "high": [
+              40,
+              34,
+              49
+            ],
+            "mid": [
+              39,
+              28,
+              40
+            ],
+            "low": [
+              34,
+              30,
+              14
+            ]
+          }
+        },
+        "GER-W": {
+          "goals": 0,
+          "in_possession": {
+            "build_up_unopposed": 35,
+            "build_up_opposed": 10,
+            "progression": 21,
+            "final_third": 11,
+            "long_ball": 4,
+            "attacking_transition": 18,
+            "counter_attack": 0,
+            "set_piece": 7
+          },
+          "out_of_possession": {
+            "high_press": 2,
+            "mid_press": 4,
+            "low_press": 1,
+            "high_block": 4,
+            "mid_block": 16,
+            "low_block": 20,
+            "recovery": 3,
+            "defensive_transition": 20,
+            "counter_press": 14
+          },
+          "total_pressures": 267,
+          "direct_pressures": 90,
+          "forced_turnovers": 64,
+          "shape": {
+            "high": [
+              37,
+              39,
+              48
+            ],
+            "mid": [
+              37,
+              30,
+              36
+            ],
+            "low": [
+              33,
+              33,
+              16
+            ]
+          }
+        }
+      }
+    }
+  }
+}
