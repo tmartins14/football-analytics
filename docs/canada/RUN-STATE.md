@@ -6,11 +6,11 @@ Contract version: 1.0.0
 | --- | --- | --- | --- | --- | --- | --- |
 | setup | `claude/canada-00-setup` | c1b9534 | n/a | n/a | https://github.com/tmartins14/football-analytics/pull/41 | none |
 | 1 | `claude/canada-01-facts-table` | b8c62fc | done | PASS | https://github.com/tmartins14/football-analytics/pull/42 | none |
-| 1b | `claude/canada-01b-paris-2024` | c6b5c37 | done | recheck running | https://github.com/tmartins14/football-analytics/pull/43 | none |
+| 1b | `claude/canada-01b-paris-2024` | c6b5c37 | done | PASS | https://github.com/tmartins14/football-analytics/pull/43 | none |
 
 Left out for lack of data: none
 
-Next action: wait for the stage 1b recheck, then start stage 2 from stage 1b.
+Next action: start stage 2 from stage 1b.
 
 Decisions by Tyler:
 
