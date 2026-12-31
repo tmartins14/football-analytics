@@ -91,13 +91,13 @@ def test_failed_download_is_reported(tmp_path, remote, log):
     assert not (tmp_path / "raw" / "matches.csv").exists()
 
 
-def testCutConnectionIsReported(tmp_path, monkeypatch):
+def test_cut_connection_is_reported(tmp_path, monkeypatch):
     """A download that stops part-way is a FetchError, and no part of it is saved."""
 
-    def cutOff(*args, **kwargs):
+    def cut_off(*args, **kwargs):
         raise http.client.IncompleteRead(b"half")
 
-    monkeypatch.setattr(urllib.request, "urlopen", cutOff)
+    monkeypatch.setattr(urllib.request, "urlopen", cut_off)
     with pytest.raises(FetchError, match="could not download"):
         fetch_file("https://example.test/report.pdf", tmp_path / "report.pdf")
     assert list(tmp_path.iterdir()) == []

@@ -5,7 +5,7 @@ team, keyed by the team name printed in the report. A value that is missing, or
 that appears more than once, comes back as None. Nothing is guessed.
 
 Team shape is the exception: the text does not say which number is which, so
-readShape works from where each number sits on the page.
+read_shape works from where each number sits on the page.
 """
 
 import logging
@@ -81,7 +81,7 @@ def extract_pages(pdf_path: Path) -> list[str]:
     return pages
 
 
-def extractShapeLabels(pdf_path: Path, pages: list[str]) -> ShapeLabels:
+def extract_shape_labels(pdf_path: Path, pages: list[str]) -> ShapeLabels:
     """Read the distances on the two out-of-possession shape pages, with their positions.
 
     Args:
@@ -110,7 +110,7 @@ def extractShapeLabels(pdf_path: Path, pages: list[str]) -> ShapeLabels:
     return labels
 
 
-def readMatchInfo(pages: list[str]) -> MatchInfo | None:
+def read_match_info(pages: list[str]) -> MatchInfo | None:
     """Read teams, score, stage, date, venue and kick-off.
 
     Teams, score and stage come from the title page. Date, venue and kick-off
@@ -214,7 +214,7 @@ def read_total_pressures(pages: list[str], teams: tuple[str, str]) -> Readings:
     return _read_pair(pages, teams, "Defensive Pressure", r"^(\d+) Total Pressures (\d+)$")
 
 
-def readKeyStat(pages: list[str], teams: tuple[str, str], label: str) -> Readings:
+def read_key_stat(pages: list[str], teams: tuple[str, str], label: str) -> Readings:
     """Read a whole-number line of the Key Statistics page, such as Crosses.
 
     Args:
@@ -228,7 +228,7 @@ def readKeyStat(pages: list[str], teams: tuple[str, str], label: str) -> Reading
     return _read_pair(pages, teams, KEY_STATS_HEADER, rf"^(\d+) {re.escape(label)} (\d+)$")
 
 
-def readKeyStatPressures(pages: list[str], teams: tuple[str, str]) -> tuple[Readings, Readings]:
+def read_key_stat_pressures(pages: list[str], teams: tuple[str, str]) -> tuple[Readings, Readings]:
     """Read "Defensive Pressures Applied", which prints the total, then direct in brackets.
 
     Args:
@@ -247,7 +247,7 @@ def readKeyStatPressures(pages: list[str], teams: tuple[str, str]) -> tuple[Read
     )
 
 
-def readShape(pages: list[str], labels: ShapeLabels, team: str) -> dict[tuple[str, str], Reading | None]:
+def read_shape(pages: list[str], labels: ShapeLabels, team: str) -> dict[tuple[str, str], Reading | None]:
     """Read a team's width, length and line height for each block.
 
     The page has one pitch per block, side by side. On each pitch the width is
@@ -256,7 +256,7 @@ def readShape(pages: list[str], labels: ShapeLabels, team: str) -> dict[tuple[st
 
     Args:
         pages: Text of every page.
-        labels: Labels from extractShapeLabels.
+        labels: Labels from extract_shape_labels.
         team: Team name as printed.
 
     Returns:

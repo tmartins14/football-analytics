@@ -6,7 +6,7 @@
 - `ai/canada_style/data/paris_2024/`: `matches.csv`, `teams.csv`, `team_metrics.csv` (committed)
 - `transform/models/staging/stg_paris_*.sql` (3) and five dbt tests in `transform/tests/`
 - `tests/canada_style/test_paris.py`, with text extracts of five reports in `fixtures/paris_2024/`
-- `fifa_pdf.py` gained `readMatchInfo`, `readKeyStat`, `readKeyStatPressures`, `extractShapeLabels`, `readShape`
+- `fifa_pdf.py` gained `read_match_info`, `read_key_stat`, `read_key_stat_pressures`, `extract_shape_labels`, `read_shape`
 
 ## Commands that work (all exit 0)
 
@@ -43,11 +43,11 @@ Highest average ranks first, and ties share the better rank.
 - **Match IDs:** Paris matches use FIFA's report number, such as `134619`. `dim_match` has `tournament` and `tournament_year`.
 - **Team names repeat:** "Canada" is both `CAN` and `CAN-W`. Join on `team_id`, never on `team_name`.
 - **Filter by `source_id` or `team_set`** in every query on the facts table. It now holds both tournaments.
-- **Ranks are not stored.** `rankCanada` in `fetch_paris.py` computes them for printing. Stage 3 must leave out any metric with a rejected Paris value.
-- **Shape is loaded for the women only**, as `shape.<high|mid|low>.<width_m|length_m|line_height_m>`. `readShape` was tested only on Paris 2024 reports, not on the 2026 ones stage 3 reads.
+- **Ranks are not stored.** `rank_canada` in `fetch_paris.py` computes them for printing. Stage 3 must leave out any metric with a rejected Paris value.
+- **Shape is loaded for the women only**, as `shape.<high|mid|low>.<width_m|length_m|line_height_m>`. `read_shape` was tested only on Paris 2024 reports, not on the 2026 ones stage 3 reads.
 - **Forced turnovers:** the women have only `key.forced_turnovers`. The men also have `pressure.forced_turnovers`.
 - **Venue is null for `134624`:** one character in the PDF can't be read.
 - **`penalty_result` is null for all Paris matches.** The reports don't print shoot-outs, so nothing in the table says Canada lost to Germany on penalties.
 - **Parallel downloads from FIFA's site were cut off.** One at a time worked.
 - `make canada`, `make canada-paris` and `make canada-verify` rewrite committed files in `output/`.
-- New functions use camelCase, per Tyler's global CLAUDE.md. Stage 1's functions are still snake_case.
+- **Naming:** later stages use snake_case for Python functions, by Tyler's decision (see `RUN-STATE.md`). This stage's functions were renamed to match.

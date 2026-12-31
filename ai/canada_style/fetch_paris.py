@@ -83,7 +83,7 @@ class ReportError(RuntimeError):
     """A report's title can't be read, so its numbers can't be given to a team."""
 
 
-def fetchReports(reports_dir: Path, log: RunLog, base_url: str = REPORTS_URL) -> dict[str, str]:
+def fetch_reports(reports_dir: Path, log: RunLog, base_url: str = REPORTS_URL) -> dict[str, str]:
     """Fetch every report, logging one step per file.
 
     Args:
@@ -116,13 +116,13 @@ def fetchReports(reports_dir: Path, log: RunLog, base_url: str = REPORTS_URL) ->
     return statuses
 
 
-def parseReport(report_id: str, pages: list[str], labels: fifa_pdf.ShapeLabels) -> tuple[dict, list[dict]]:
+def parse_report(report_id: str, pages: list[str], labels: fifa_pdf.ShapeLabels) -> tuple[dict, list[dict]]:
     """Turn one report into a match row and its metric rows.
 
     Args:
         report_id: FIFA's report number, used as the match ID.
         pages: Text of every page.
-        labels: Shape labels from fifa_pdf.extractShapeLabels.
+        labels: Shape labels from fifa_pdf.extract_shape_labels.
 
     Returns:
         The match row, and one row per team and metric. A number that can't be
@@ -131,7 +131,7 @@ def parseReport(report_id: str, pages: list[str], labels: fifa_pdf.ShapeLabels) 
     Raises:
         ReportError: The match details or a team name can't be read.
     """
-    info = fifa_pdf.readMatchInfo(pages)
+    info = fifa_pdf.read_match_info(pages)
     if info is None:
         raise ReportError(f"report {report_id}: match details on page 1 or the key statistics page can't be read")
     unknown = [name for name in info.teams if name not in TEAM_IDS]
@@ -153,15 +153,15 @@ def parseReport(report_id: str, pages: list[str], labels: fifa_pdf.ShapeLabels) 
         "source_url": f"{REPORTS_URL}/{REPORT_FILES[report_id]}",
     }
 
-    total, direct = fifa_pdf.readKeyStatPressures(pages, info.teams)
+    total, direct = fifa_pdf.read_key_stat_pressures(pages, info.teams)
     readings = {
         ("key.possession", "%"): fifa_pdf.read_possession(pages, info.teams),
-        **{(metric, "count"): fifa_pdf.readKeyStat(pages, info.teams, name) for metric, name in KEY_STATS.items()},
+        **{(metric, "count"): fifa_pdf.read_key_stat(pages, info.teams, name) for metric, name in KEY_STATS.items()},
         **{(metric, "%"): fifa_pdf.read_phase(pages, info.teams, name) for metric, name in PHASES.items()},
         ("pressure.total_pressures", "count"): total,
         ("pressure.direct_pressures", "count"): direct,
     }
-    shapes = {team: fifa_pdf.readShape(pages, labels, team) for team in info.teams}
+    shapes = {team: fifa_pdf.read_shape(pages, labels, team) for team in info.teams}
     for block, part in shapes[home]:
         readings[f"shape.{block}.{part}", "m"] = {team: shapes[team][block, part] for team in info.teams}
 
@@ -180,13 +180,13 @@ def parseReport(report_id: str, pages: list[str], labels: fifa_pdf.ShapeLabels) 
     return match, rows
 
 
-def _readReport(report_id: str, pdf_path: Path) -> tuple[dict, list[dict]]:
+def _read_report(report_id: str, pdf_path: Path) -> tuple[dict, list[dict]]:
     """Extract and parse one PDF. Runs in a worker process."""
     pages = fifa_pdf.extract_pages(pdf_path)
-    return parseReport(report_id, pages, fifa_pdf.extractShapeLabels(pdf_path, pages))
+    return parse_report(report_id, pages, fifa_pdf.extract_shape_labels(pdf_path, pages))
 
 
-def _writeCsv(path: Path, rows: list[dict]) -> None:
+def _write_csv(path: Path, rows: list[dict]) -> None:
     """Write rows as CSV in one move."""
     text = io.StringIO()
     writer = csv.DictWriter(text, rows[0].keys(), lineterminator="\n")
@@ -195,7 +195,7 @@ def _writeCsv(path: Path, rows: list[dict]) -> None:
     write_atomic(path, text.getvalue().encode())
 
 
-def parseReports(reports_dir: Path, paris_dir: Path, log: RunLog) -> None:
+def parse_reports(reports_dir: Path, paris_dir: Path, log: RunLog) -> None:
     """Read every report and write matches.csv, teams.csv and team_metrics.csv.
 
     Args:
@@ -210,7 +210,7 @@ def parseReports(reports_dir: Path, paris_dir: Path, log: RunLog) -> None:
     matches, metrics, errors = [], [], []
     with ProcessPoolExecutor() as pool:
         jobs = {
-            report_id: pool.submit(_readReport, report_id, reports_dir / file_name)
+            report_id: pool.submit(_read_report, report_id, reports_dir / file_name)
             for report_id, file_name in REPORT_FILES.items()
         }
         for report_id, job in jobs.items():
@@ -234,13 +234,13 @@ def parseReports(reports_dir: Path, paris_dir: Path, log: RunLog) -> None:
     if errors:
         raise ReportError("; ".join(errors))
 
-    _writeCsv(paris_dir / "matches.csv", matches)
-    _writeCsv(paris_dir / "teams.csv", [{"team_id": key, "team_name": name} for name, key in TEAM_IDS.items()])
-    _writeCsv(paris_dir / "team_metrics.csv", metrics)
+    _write_csv(paris_dir / "matches.csv", matches)
+    _write_csv(paris_dir / "teams.csv", [{"team_id": key, "team_name": name} for name, key in TEAM_IDS.items()])
+    _write_csv(paris_dir / "team_metrics.csv", metrics)
     log.log("parse.paris", "ok", rows_out=len(metrics), duration_ms=elapsed_ms(started))
 
 
-def rankCanada(database: Path) -> list[tuple[str, float, int, int]]:
+def rank_canada(database: Path) -> list[tuple[str, float, int, int]]:
     """Rank Canada among the Paris 2024 teams by average per match, highest first.
 
     A metric is ranked only if it was read for both teams in every match. Ties
@@ -290,9 +290,9 @@ def main() -> int:
     log = start_run(paths)
     try:
         fetch_all(paths.raw_dir, log)
-        statuses = Counter(fetchReports(reports_dir, log).values())
+        statuses = Counter(fetch_reports(reports_dir, log).values())
         print(f"Reports: {statuses['ok']} downloaded, {statuses['skipped']} already there", flush=True)
-        parseReports(reports_dir, paths.paris_dir, log)
+        parse_reports(reports_dir, paths.paris_dir, log)
         transform(paths, log)
     except (FetchError, ReportError, BuildError) as error:
         print(f"FAILED: {error}", file=sys.stderr)
@@ -300,7 +300,7 @@ def main() -> int:
 
     [(unread,)] = query(paths.database, "select count(*) from rejected_rows where source_id = 'fifa_pdf_oft24'")
     print(f"Rejected rows: {unread}")
-    ranks = {metric_id: rest for metric_id, *rest in rankCanada(paths.database)}
+    ranks = {metric_id: rest for metric_id, *rest in rank_canada(paths.database)}
     print("Canada women, Paris 2024, average per match:")
     for metric_id in SHOWN_RANKS:
         if metric_id in ranks:
