@@ -1,0 +1,7 @@
+canada_style:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('CANADA_DUCKDB_PATH', 'canada.duckdb') }}"
+      threads: 4

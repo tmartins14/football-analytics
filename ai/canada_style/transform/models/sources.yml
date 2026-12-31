@@ -1,0 +1,26 @@
+version: 2
+
+sources:
+  - name: worldcup26
+    description: >
+      CSVs from github.com/Alamyy/Worldcup26 (CC BY 4.0) at the commit pinned in
+      fetch.py, taken from FIFA Training Centre post-match reports. Every column
+      is read as text; the staging models cast.
+    config:
+      meta:
+        external_location: "read_csv('{{ var('raw_dir') }}/{name}.csv', header = true, all_varchar = true, delim = ',', quote = '\"', escape = '\"')"
+    tables:
+      - name: matches
+        description: One row per match.
+      - name: teams
+        description: One row per team.
+      - name: match_teams
+        description: One row per team in each match.
+      - name: team_key_stats
+        description: Key statistics page, one row per match, team and metric. Includes the fake team CONTEST.
+      - name: team_phases
+        description: Phases of play page, one row per match, team and phase. Shares do not add up to 100.
+      - name: team_defensive_pressure
+        description: Defensive pressure page, one row per match and team with one column per metric.
+      - name: team_set_plays
+        description: Set plays page, one row per match, team, category and metric.

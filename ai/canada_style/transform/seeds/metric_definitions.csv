@@ -1,0 +1,56 @@
+metric_id,label,definition,unit,principle,higher_means,definition_status
+key.possession,Possession,,%,context,More of the ball,pending
+key.goals,Goals,,count,attack_quickly,More goals,pending
+key.xg_expected_goals,xG (Expected Goals),,xG,context,More expected goals,pending
+key.pass_completion,Pass Completion %,,%,context,A larger share of passes completed,pending
+key.completed_line_breaks,Completed Line Breaks,,count,context,More completed line breaks,pending
+key.defensive_line_breaks,Defensive Line Breaks,,count,context,More defensive line breaks,pending
+key.receptions_in_the_final_third,Receptions in the Final Third,,count,context,More receptions in the final third,pending
+key.crosses,Crosses,,count,context,More crosses,pending
+key.ball_progressions,Ball Progressions,,count,context,More ball progressions,pending
+key.forced_turnovers,Forced Turnovers,,count,press,More forced turnovers,pending
+key.second_balls,Second Balls,,count,context,More second balls,pending
+key.total_distance_covered,Total Distance Covered,,km,context,More distance covered,pending
+key.zone_4_low_speed_sprinting_20_25_km_h,Zone 4 - Low Speed Sprinting: 20-25 km/h,,km,context,More distance at 20-25 km/h,pending
+phase.in_possession.build_up_unopposed,Build Up Unopposed,,%,context,More time in this phase,pending
+phase.in_possession.build_up_opposed,Build Up Opposed,,%,context,More time in this phase,pending
+phase.in_possession.progression,Progression,,%,context,More time in this phase,pending
+phase.in_possession.final_third,Final Third,,%,context,More time in this phase,pending
+phase.in_possession.long_ball,Long Ball,,%,context,More time in this phase,pending
+phase.in_possession.attacking_transition,Attacking Transition,,%,attack_quickly,More time in this phase,pending
+phase.in_possession.counter_attack,Counter Attack,,%,attack_quickly,More time in this phase,pending
+phase.in_possession.set_piece,Set Piece,,%,context,More time in this phase,pending
+phase.out_of_possession.high_press,High Press,,%,press,More time in this phase,pending
+phase.out_of_possession.mid_press,Mid Press,,%,press,More time in this phase,pending
+phase.out_of_possession.low_press,Low Press,,%,press,More time in this phase,pending
+phase.out_of_possession.high_block,High Block,,%,compact,More time in this phase,pending
+phase.out_of_possession.mid_block,Mid Block,,%,compact,More time in this phase,pending
+phase.out_of_possession.low_block,Low Block,,%,compact,More time in this phase,pending
+phase.out_of_possession.recovery,Recovery,,%,context,More time in this phase,pending
+phase.out_of_possession.defensive_transition,Defensive Transition,,%,context,More time in this phase,pending
+phase.out_of_possession.counter_press,Counter-press,,%,press,More time in this phase,pending
+pressure.total_pressures,Total Pressures,,count,press,More pressures,pending
+pressure.direct_pressures,Direct Pressures,,count,press,More direct pressures,pending
+pressure.avg_pressure_duration_s,Avg Pressure Duration,,s,press,Longer pressures,pending
+pressure.forced_turnovers,Forced Turnovers,,count,press,More forced turnovers,pending
+pressure.ball_recovery_time_s,Ball Recovery Time,,s,press,Longer to recover the ball,pending
+pressure.pushing_on_into_pressing,Pushing on into Pressing,,count,press,More pushing on into pressing,pending
+pressure.pushing_on,Pushing on,,count,press,More pushing on,pending
+pressure.pressing_direction_inside,Pressing Direction Inside,,count,press,More pressing towards the inside,pending
+pressure.pressing_direction_outside,Pressing Direction Outside,,count,press,More pressing towards the outside,pending
+set_play.corners_delivery_type.direct_to_area,"Corners, delivery type: Direct to Area",,count,context,More corners of this kind,pending
+set_play.corners_delivery_type.short,"Corners, delivery type: Short",,count,context,More corners of this kind,pending
+set_play.corners_delivery_type.edge_of_penalty_area,"Corners, delivery type: Edge of Penalty Area",,count,context,More corners of this kind,pending
+set_play.corners_delivery_style.inswing,"Corners, delivery style: Inswing",,count,context,More corners of this kind,pending
+set_play.corners_delivery_style.outswing,"Corners, delivery style: Outswing",,count,context,More corners of this kind,pending
+set_play.corners_delivery_style.driven,"Corners, delivery style: Driven",,count,context,More corners of this kind,pending
+set_play.corners_delivery_style.lofted,"Corners, delivery style: Lofted",,count,context,More corners of this kind,pending
+set_play.free_kicks.direct,Free kicks: Direct,,count,context,More free kicks of this kind,pending
+set_play.free_kicks.direct_on_target,Free kicks: Direct (on target),,count,context,More free kicks of this kind,pending
+set_play.free_kicks.direct_off_target,Free kicks: Direct (off target),,count,context,More free kicks of this kind,pending
+set_play.free_kicks.indirect,Free kicks: Indirect,,count,context,More free kicks of this kind,pending
+set_play.summary.total_set_plays,Total Set Plays,,count,context,More set plays,pending
+set_play.summary.total_free_kicks,Total Free Kicks,,count,context,More free kicks,pending
+set_play.summary.total_penalties,Total Penalties,,count,context,More penalties,pending
+set_play.summary.total_corners,Total Corners,,count,context,More corners,pending
+set_play.summary.total_throw_ins,Total Throw Ins,,count,context,More throw ins,pending

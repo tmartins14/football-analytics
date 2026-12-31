@@ -1,0 +1,246 @@
+version: 2
+
+models:
+  - name: dim_match
+    description: >
+      One row per match, with its teams, score and FIFA report link.
+    columns:
+      - name: match_id
+        description: "Match key, such as 2026-M003-CAN-BIH."
+        data_tests:
+          - not_null
+          - unique
+      - name: match_number
+        description: FIFA match number within the tournament.
+        data_tests:
+          - not_null
+      - name: match_date
+        description: Date the match was played.
+        data_tests:
+          - not_null
+      - name: kickoff
+        description: "Local kick-off time as printed in the report, HH:MM."
+        data_tests:
+          - not_null
+      - name: stage
+        description: "Group or knockout round, such as Group B or Round of 16."
+        data_tests:
+          - not_null
+      - name: venue
+        description: Stadium name used by FIFA.
+        data_tests:
+          - not_null
+      - name: home_team_id
+        description: Team listed first in the report.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_team')
+                field: team_id
+      - name: away_team_id
+        description: Team listed second in the report.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_team')
+                field: team_id
+      - name: home_score
+        description: Goals for the team listed first.
+        data_tests:
+          - not_null
+      - name: away_score
+        description: Goals for the team listed second.
+        data_tests:
+          - not_null
+      - name: penalty_result
+        description: Shoot-out result in words. Null when there was no shoot-out. The source also leaves it blank for 2026-M088-AUS-EGY.
+        data_tests:
+          - only_after_a_draw
+      - name: source_url
+        description: Link to FIFA's match report PDF.
+        data_tests:
+          - not_null
+          - unique
+      - name: source_id
+        description: Source that supplied the match.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [wc26_csv]
+
+  - name: dim_team
+    description: >
+      One row per team.
+    columns:
+      - name: team_id
+        description: Three-letter team key.
+        data_tests:
+          - not_null
+          - unique
+      - name: team_name
+        description: Team name used by FIFA.
+        data_tests:
+          - not_null
+          - unique
+      - name: team_set
+        description: "Which set of teams this one is ranked in. Always men in this stage."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [men]
+
+  - name: dim_metric
+    description: >
+      One row per metric. Definitions stay blank and pending until FIFA's
+      wording has been checked.
+    columns:
+      - name: metric_id
+        description: "Metric key: family, then group where there is one, then metric."
+        data_tests:
+          - not_null
+          - unique
+      - name: label
+        description: Name shown to readers.
+        data_tests:
+          - not_null
+      - name: definition
+        description: FIFA's definition. Blank until checked.
+        data_tests:
+          - not_null:
+              config:
+                where: "definition_status != 'pending'"
+      - name: unit
+        description: "Unit of the value: %, km, s, xG or count."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['%', km, s, xG, count]
+      - name: principle
+        description: Which part of the intended style the metric speaks to.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [press, attack_quickly, compact, context]
+      - name: higher_means
+        description: "What a higher value says, read from the label alone."
+        data_tests:
+          - not_null
+      - name: definition_status
+        description: "pending until the definition has been checked against FIFA's wording, then verified."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [pending, verified]
+
+  - name: fct_team_match_metric
+    description: >
+      The facts table. One row per match, team, metric and source.
+    data_tests:
+      - unique_grain:
+          arguments:
+            columns: [match_id, team_id, metric_id, source_id]
+    columns:
+      - name: match_id
+        description: Match key.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_match')
+                field: match_id
+      - name: team_id
+        description: Team key.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_team')
+                field: team_id
+      - name: metric_id
+        description: Metric key.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_metric')
+                field: metric_id
+      - name: source_id
+        description: Source of the value. Always wc26_csv in this stage.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [wc26_csv]
+      - name: value
+        description: The number as published. Phase shares are not rescaled.
+        data_tests:
+          - not_null
+      - name: unit
+        description: Unit of the value.
+        data_tests:
+          - not_null
+      - name: source_page
+        description: Page of the FIFA report. Null where the CSV has none.
+        data_tests:
+          - not_null:
+              config:
+                where: "metric_id like 'pressure.%' or metric_id like 'set_play.%'"
+      - name: status
+        description: "How the value was obtained. Always measured in this stage."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [measured]
+
+  - name: rejected_rows
+    description: >
+      Every source row kept out of the marts, with the reason.
+    columns:
+      - name: source_id
+        description: Source of the row.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [wc26_csv]
+      - name: source_table
+        description: CSV the row came from.
+        data_tests:
+          - not_null
+      - name: match_id
+        description: Match key as given.
+        data_tests:
+          - not_null
+      - name: team_id
+        description: Team key as given. Null for rows of matches.
+        data_tests:
+          - not_null:
+              config:
+                where: "source_table != 'matches'"
+      - name: metric_id
+        description: Metric key. Null for rows of matches and match_teams.
+        data_tests:
+          - not_null:
+              config:
+                where: "source_table not in ('matches', 'match_teams')"
+      - name: value_text
+        description: The value exactly as published.
+        data_tests:
+          - not_null:
+              config:
+                where: "reason != 'cast_failed'"
+      - name: reason
+        description: Why the row was rejected.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [possession_in_contest, two_numbers_in_one_cell, cast_failed]

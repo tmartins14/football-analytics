@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_matches
+    description: matches.csv with numbers and dates cast. cast_failed marks rows that would not cast.
+  - name: stg_teams
+    description: teams.csv with the team set added.
+  - name: stg_match_teams
+    description: match_teams.csv with the score cast.
+  - name: stg_team_key_stats
+    description: team_key_stats.csv in the long shape.
+  - name: stg_team_phases
+    description: team_phases.csv in the long shape.
+  - name: stg_team_defensive_pressure
+    description: team_defensive_pressure.csv unpivoted into the long shape.
+  - name: stg_team_set_plays
+    description: team_set_plays.csv in the long shape.
+  - name: stg_team_metrics
+    description: All four stat files in one long table. Each row has a reject_reason, or null if it is kept.
