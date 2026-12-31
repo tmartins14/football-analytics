@@ -6,10 +6,18 @@ models:
       One row per match, with its teams, score and FIFA report link.
     columns:
       - name: match_id
-        description: "Match key, such as 2026-M003-CAN-BIH."
+        description: "Match key, such as 2026-M003-CAN-BIH, or FIFA's report number for Paris 2024, such as 134619."
         data_tests:
           - not_null
           - unique
+      - name: tournament
+        description: Tournament the match belongs to.
+        data_tests:
+          - not_null
+      - name: tournament_year
+        description: Year of the tournament.
+        data_tests:
+          - not_null
       - name: match_number
         description: FIFA match number within the tournament.
         data_tests:
@@ -27,9 +35,11 @@ models:
         data_tests:
           - not_null
       - name: venue
-        description: Stadium name used by FIFA.
+        description: Stadium name used by FIFA. Null for 134624, where the report has a character that can't be read.
         data_tests:
-          - not_null
+          - not_null:
+              config:
+                where: "source_id != 'fifa_pdf_oft24'"
       - name: home_team_id
         description: Team listed first in the report.
         data_tests:
@@ -55,7 +65,7 @@ models:
         data_tests:
           - not_null
       - name: penalty_result
-        description: Shoot-out result in words. Null when there was no shoot-out. The source also leaves it blank for 2026-M088-AUS-EGY.
+        description: Shoot-out result in words. Null when there was no shoot-out. Also null for 2026-M088-AUS-EGY, and for every Paris 2024 match, because the source doesn't give it.
         data_tests:
           - only_after_a_draw
       - name: source_url
@@ -69,14 +79,18 @@ models:
           - not_null
           - accepted_values:
               arguments:
-                values: [wc26_csv]
+                values: [wc26_csv, fifa_pdf_oft24]
 
   - name: dim_team
     description: >
-      One row per team.
+      One row per team. Men's and women's teams are separate rows.
+    data_tests:
+      - unique_grain:
+          arguments:
+            columns: [team_name, team_set]
     columns:
       - name: team_id
-        description: Three-letter team key.
+        description: "Three-letter team key. Women's teams end in -W, such as CAN-W."
         data_tests:
           - not_null
           - unique
@@ -84,14 +98,13 @@ models:
         description: Team name used by FIFA.
         data_tests:
           - not_null
-          - unique
       - name: team_set
-        description: "Which set of teams this one is ranked in. Always men in this stage."
+        description: "Which set of teams this one is ranked in: men or women."
         data_tests:
           - not_null
           - accepted_values:
               arguments:
-                values: [men]
+                values: [men, women]
 
   - name: dim_metric
     description: >
@@ -114,12 +127,12 @@ models:
               config:
                 where: "definition_status != 'pending'"
       - name: unit
-        description: "Unit of the value: %, km, s, xG or count."
+        description: "Unit of the value: %, km, m, s, xG or count."
         data_tests:
           - not_null
           - accepted_values:
               arguments:
-                values: ['%', km, s, xG, count]
+                values: ['%', km, m, s, xG, count]
       - name: principle
         description: Which part of the intended style the metric speaks to.
         data_tests:
@@ -172,12 +185,12 @@ models:
                 to: ref('dim_metric')
                 field: metric_id
       - name: source_id
-        description: Source of the value. Always wc26_csv in this stage.
+        description: "Source of the value: wc26_csv or fifa_pdf_oft24."
         data_tests:
           - not_null
           - accepted_values:
               arguments:
-                values: [wc26_csv]
+                values: [wc26_csv, fifa_pdf_oft24]
       - name: value
         description: The number as published. Phase shares are not rescaled.
         data_tests:
@@ -191,7 +204,7 @@ models:
         data_tests:
           - not_null:
               config:
-                where: "metric_id like 'pressure.%' or metric_id like 'set_play.%'"
+                where: "source_id = 'fifa_pdf_oft24' or metric_id like 'pressure.%' or metric_id like 'set_play.%'"
       - name: status
         description: "How the value was obtained. Always measured in this stage."
         data_tests:
@@ -210,9 +223,9 @@ models:
           - not_null
           - accepted_values:
               arguments:
-                values: [wc26_csv]
+                values: [wc26_csv, fifa_pdf_oft24]
       - name: source_table
-        description: CSV the row came from.
+        description: "CSV the row came from. paris_ marks the ones in data/paris_2024."
         data_tests:
           - not_null
       - name: match_id
@@ -220,27 +233,27 @@ models:
         data_tests:
           - not_null
       - name: team_id
-        description: Team key as given. Null for rows of matches.
+        description: Team key as given. Null for rows of matches and paris_matches.
         data_tests:
           - not_null:
               config:
-                where: "source_table != 'matches'"
+                where: "source_table not in ('matches', 'paris_matches')"
       - name: metric_id
-        description: Metric key. Null for rows of matches and match_teams.
+        description: Metric key. Null for rows of matches, match_teams and paris_matches.
         data_tests:
           - not_null:
               config:
-                where: "source_table not in ('matches', 'match_teams')"
+                where: "source_table not in ('matches', 'match_teams', 'paris_matches')"
       - name: value_text
-        description: The value exactly as published.
+        description: The value exactly as published. Null where nothing could be read.
         data_tests:
           - not_null:
               config:
-                where: "reason != 'cast_failed'"
+                where: "reason not in ('cast_failed', 'unreadable_in_pdf')"
       - name: reason
-        description: Why the row was rejected.
+        description: "Why the row was rejected. unreadable_in_pdf means the code found no such number in the report, or more than one."
         data_tests:
           - not_null
           - accepted_values:
               arguments:
-                values: [possession_in_contest, two_numbers_in_one_cell, cast_failed]
+                values: [possession_in_contest, two_numbers_in_one_cell, cast_failed, unreadable_in_pdf]

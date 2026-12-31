@@ -26,6 +26,8 @@ PROJECT_DIR = Path(__file__).resolve().parent
 TRANSFORM_DIR = PROJECT_DIR / "transform"
 SCHEMA_PATH = PROJECT_DIR / "contracts" / "canada.schema.json"
 CONTROL_VALUES_PATH = PROJECT_DIR / "contracts" / "control_values.json"
+# CSVs fetch_paris.py writes to data/paris_2024/. They are committed.
+PARIS_TABLES = ("matches", "teams", "team_metrics")
 MANIFEST_NAME = "run_manifest.json"
 FIFA_CHECK_NAME = "fifa_check.json"
 
@@ -51,6 +53,7 @@ class Paths:
     target_dir: Path = TRANSFORM_DIR / "target"
     logs_dir: Path = PROJECT_DIR / "logs"
     output_dir: Path = PROJECT_DIR / "output"
+    paris_dir: Path = PROJECT_DIR / "data" / "paris_2024"
 
 
 def start_run(paths: Paths) -> RunLog:
@@ -83,6 +86,7 @@ def run_dbt(paths: Paths, *args: str) -> tuple[int, list[dict]]:
     results_path.unlink(missing_ok=True)
     variables = {
         "raw_dir": str(paths.raw_dir),
+        "paris_dir": str(paths.paris_dir),
         "control_values_path": str(CONTROL_VALUES_PATH),
         "fifa_check_path": str(paths.output_dir / FIFA_CHECK_NAME),
     }
@@ -220,11 +224,13 @@ def write_manifest(output_dir: Path, manifest: dict) -> None:
     write_json(output_dir / MANIFEST_NAME, manifest)
 
 
-def _hash_inputs(raw_dir: Path) -> str:
-    """Hash the seven source CSVs together."""
+def _hash_inputs(paths: Paths) -> str:
+    """Hash the World Cup and Paris 2024 CSVs together."""
     combined = hashlib.sha256()
-    for table in TABLES:
-        combined.update((raw_dir / f"{table}.csv").read_bytes())
+    files = [paths.raw_dir / f"{table}.csv" for table in TABLES]
+    files += [paths.paris_dir / f"{table}.csv" for table in PARIS_TABLES]
+    for file in files:
+        combined.update(file.read_bytes())
     return combined.hexdigest()
 
 
@@ -244,7 +250,7 @@ def transform(paths: Paths, log: RunLog, exclude: tuple[str, ...] = ("tag:releas
             good manifest is left as it was.
     """
     started = time.monotonic()
-    input_hash = _hash_inputs(paths.raw_dir)
+    input_hash = _hash_inputs(paths)
     paths.database.parent.mkdir(parents=True, exist_ok=True)
     exit_code, results = run_dbt(paths, "build", "--exclude", *exclude)
     tests = count_tests(results)
@@ -269,7 +275,9 @@ def transform(paths: Paths, log: RunLog, exclude: tuple[str, ...] = ("tag:releas
         log.log("dbt.build", "failed", input_hash=input_hash, duration_ms=elapsed_ms(started), reason=summary)
         raise BuildError(f"dbt build failed: {summary}. See {log.path}")
 
-    [(rows_in,)] = query(paths.database, "select count(*) from stg_team_metrics")
+    [(rows_in, rows_rejected)] = query(
+        paths.database, "select count(*), count(reject_reason) from stg_team_metrics"
+    )
     families = query(
         paths.database,
         "select split_part(metric_id, '.', 1), count(*) from fct_team_match_metric group by 1 order by 1",
@@ -281,7 +289,7 @@ def transform(paths: Paths, log: RunLog, exclude: tuple[str, ...] = ("tag:releas
         input_hash=input_hash,
         rows_in=rows_in,
         rows_out=sum(rows for _, rows in families),
-        rows_rejected=sum(rows for _, rows in rejected),
+        rows_rejected=rows_rejected,
         duration_ms=elapsed_ms(started),
         reason=summary,
     )

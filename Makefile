@@ -1,8 +1,11 @@
 # Commands for the Canada project. Details: ai/canada_style/README.md
-.PHONY: canada canada-test canada-verify canada-docs
+.PHONY: canada canada-paris canada-test canada-verify canada-docs
 
 canada: ## Fetch the CSVs, build and test the facts table, write the manifest
 	uv run python -m ai.canada_style.build
+
+canada-paris: ## Fetch and read FIFA's Paris 2024 reports, rebuild, print Canada's ranks
+	uv run python -m ai.canada_style.fetch_paris
 
 canada-test: ## Run the project's unit tests on the fixtures (no network)
 	uv run pytest -q tests/canada_style

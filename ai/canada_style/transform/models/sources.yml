@@ -24,3 +24,19 @@ sources:
         description: Defensive pressure page, one row per match and team with one column per metric.
       - name: team_set_plays
         description: Set plays page, one row per match, team, category and metric.
+
+  - name: paris_2024
+    description: >
+      Values fetch_paris.py read from FIFA's 26 match reports for the women's
+      Olympic tournament at Paris 2024. Every column is read as text. An empty
+      value is one the code could not read.
+    config:
+      meta:
+        external_location: "read_csv('{{ var('paris_dir') }}/{name}.csv', header = true, all_varchar = true, delim = ',', quote = '\"', escape = '\"')"
+    tables:
+      - name: matches
+        description: One row per match.
+      - name: teams
+        description: One row per team. Team IDs end in -W.
+      - name: team_metrics
+        description: One row per match, team and metric, already in the long shape, with the report page.
