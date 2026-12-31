@@ -18,6 +18,7 @@ flags:
 vars:
   raw_dir: "../data/raw"
   paris_dir: "../data/paris_2024"
+  moments_dir: "../data/goal_moments"
   control_values_path: "../contracts/control_values.json"
   fifa_check_path: "../output/fifa_check.json"
 
