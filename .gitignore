@@ -39,3 +39,12 @@ node_modules/
 
 .env
 
+
+# Canada project (ai/canada_style): downloads, dbt build products, run logs
+ai/canada_style/data/raw/
+ai/canada_style/logs/
+ai/canada_style/transform/target/
+ai/canada_style/transform/logs/
+*.duckdb
+*.duckdb.wal
+.user.yml

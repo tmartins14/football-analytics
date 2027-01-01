@@ -9,6 +9,45 @@
     "total": 11440
   },
   "contest_rows_rejected": 104,
+  "matches": 104,
+  "teams": 48,
+  "canada_matches": [
+    {
+      "match_id": "2026-M003-CAN-BIH",
+      "key.possession": 52.8,
+      "phase.out_of_possession.high_press": 6,
+      "pressure.total_pressures": 160,
+      "set_play.summary.total_corners": 9
+    },
+    {
+      "match_id": "2026-M027-CAN-QAT",
+      "key.possession": 65.8,
+      "phase.out_of_possession.high_press": 8,
+      "pressure.total_pressures": 107,
+      "set_play.summary.total_corners": 19
+    },
+    {
+      "match_id": "2026-M051-SUI-CAN",
+      "key.possession": 40.1,
+      "phase.out_of_possession.high_press": 10,
+      "pressure.total_pressures": 299,
+      "set_play.summary.total_corners": 7
+    },
+    {
+      "match_id": "2026-M073-RSA-CAN",
+      "key.possession": 35.6,
+      "phase.out_of_possession.high_press": 7,
+      "pressure.total_pressures": 344,
+      "set_play.summary.total_corners": 4
+    },
+    {
+      "match_id": "2026-M090-CAN-MAR",
+      "key.possession": 37.5,
+      "phase.out_of_possession.high_press": 6,
+      "pressure.total_pressures": 273,
+      "set_play.summary.total_corners": 11
+    }
+  ],
   "ranks": [
     {
       "metric_id": "phase.out_of_possession.high_press",

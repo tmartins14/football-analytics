@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: stg_matches
+    description: matches.csv with numbers and dates cast. cast_failed marks rows that would not cast.
+  - name: stg_teams
+    description: teams.csv with the team set added.
+  - name: stg_match_teams
+    description: match_teams.csv with the score cast.
+  - name: stg_team_key_stats
+    description: team_key_stats.csv in the long shape.
+  - name: stg_team_phases
+    description: team_phases.csv in the long shape.
+  - name: stg_team_defensive_pressure
+    description: team_defensive_pressure.csv unpivoted into the long shape.
+  - name: stg_team_set_plays
+    description: team_set_plays.csv in the long shape.
+  - name: stg_paris_matches
+    description: Paris 2024 matches in the columns of stg_matches. venue is null where a character could not be read.
+  - name: stg_paris_teams
+    description: Paris 2024 teams with the team set added.
+  - name: stg_paris_team_metrics
+    description: Paris 2024 values with numbers cast.
+  - name: stg_team_metrics
+    description: Every stat row from every source in one long table. Each row has a reject_reason, or null if it is kept.
+  - name: stg_goals
+    description: goals.csv with types cast and the team key added.
+  - name: stg_goal_actions
+    description: goal_actions.csv with types cast.
+  - name: stg_goal_moments
+    description: goal_moments.csv with types cast.
