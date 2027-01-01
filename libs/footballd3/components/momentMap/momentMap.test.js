@@ -152,6 +152,52 @@ describe("createMomentMap, wide charts", () => {
   });
 });
 
+describe("createMomentMap, label positions", () => {
+  // The space from a label's letters to the nearest line around the pitch. jsdom has no
+  // layout, so the label's width comes from the caller.
+  function gapToPitchEdge(container, label, labelWidth) {
+    const outline = container.selectAll(".moment-map-pitch .pitch > rect").nodes()[1];
+    const [left, top, width, height] = ["x", "y", "width", "height"].map((name) => Number(outline.getAttribute(name)));
+    const [x, baseline] = ["x", "y"].map((name) => Number(label.getAttribute(name)));
+    return Math.min(
+      x - labelWidth / 2 - left,
+      left + width - (x + labelWidth / 2),
+      baseline - 13 - top,
+      top + height - (baseline + 5),
+    );
+  }
+
+  afterEach(() => {
+    delete window.SVGElement.prototype.getComputedTextLength;
+  });
+
+  // 84 px is "Key moment" in the fallback font on macOS. 102 px is a wider font, Verdana.
+  it.each([84, 102])("keeps both labels inside the pitch's lines when they measure %i px", (labelWidth) => {
+    window.SVGElement.prototype.getComputedTextLength = () => labelWidth;
+    for (const { order } of DAVIES.actions) {
+      const goal = change({
+        key_moment: { ...DAVIES.key_moment, action_order: order, close_call: true, runner_up_order: (order % 12) + 1 },
+      });
+      for (const width of d3.range(276, 1181, 50)) {
+        const { container } = mount({ width }, goal);
+        const labels = container.selectAll(".moment-map-label").nodes();
+        expect(labels).toHaveLength(2);
+        for (const label of labels) {
+          expect(gapToPitchEdge(container, label, labelWidth), `step ${order} at ${width} px`).toBeGreaterThanOrEqual(4.99);
+        }
+      }
+    }
+  });
+
+  it("keeps the label inside the lines when it cannot be measured", () => {
+    for (const width of d3.range(276, 1181, 8)) {
+      const { container } = mount({ width });
+      const label = container.select(".moment-map-label").node();
+      expect(gapToPitchEdge(container, label, 84), `${width} px`).toBeGreaterThanOrEqual(4.99);
+    }
+  });
+});
+
 describe("createMomentMap, playback", () => {
   it("plays and pauses the move", () => {
     const { container } = mount();

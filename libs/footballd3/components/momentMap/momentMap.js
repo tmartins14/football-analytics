@@ -35,6 +35,10 @@ const COLUMN_GAP = 28;
 const MIN_TEXT_WIDTH = 260;
 // How much of Canada's half stays visible beside the halfway line, in pixels.
 const HALFWAY_MARGIN = 8;
+// Space between a label and the edge of the pitch. The label's outline takes 2 px of it.
+const LABEL_MARGIN = 5;
+// Pixels per character, for when a label cannot be measured because nothing is laid out.
+const LABEL_CHARACTER_WIDTH = 8.4;
 
 const EVIDENCE_LABELS = { events: "Event data", events_360: "Event data with player positions" };
 const START_LABELS = {
@@ -129,7 +133,8 @@ function describeView(goal, view) {
  * @param {boolean} full - True for the full pitch.
  * @param {Object} theme - Colors to use.
  * @returns {{ g: d3.Selection, px: Function, svg: d3.Selection, view: Object }} The
- *   pitch, with the visible area as `view: { x, y, width, height }`.
+ *   pitch, with the visible area as `view: { x, y, width, height }`, and the part of it
+ *   inside the pitch's lines as `field`, in the same form.
  */
 function drawPitch(svg, width, upwards, full, theme) {
   const yardsAcross = upwards ? PITCH_WIDTH : full ? PITCH_LENGTH : PITCH_LENGTH / 2;
@@ -160,7 +165,10 @@ function drawPitch(svg, width, upwards, full, theme) {
     .style("max-width", "100%")
     .style("height", "auto")
     .style("overflow", "hidden");
-  return { ...pitch, view };
+  const [x1, y1] = pitch.px(full ? 0 : PITCH_LENGTH / 2, 0);
+  const [x2, y2] = pitch.px(PITCH_LENGTH, PITCH_WIDTH);
+  const field = { x: Math.min(x1, x2), y: Math.min(y1, y2), width: Math.abs(x2 - x1), height: Math.abs(y2 - y1) };
+  return { ...pitch, view, field };
 }
 
 /**
@@ -237,18 +245,31 @@ function placeBadges(actions, px, radius, view) {
 }
 
 /**
- * Write a label beside a badge, on the side where it covers the least.
+ * Write a label beside a badge, on the side where it covers the least. The label is
+ * measured in the font on show, and stays inside the pitch's lines.
  *
  * @param {d3.Selection} layer - Group to draw into.
  * @param {string} text - Label to write.
  * @param {Object} badge - Badge the label belongs to.
- * @param {Object} context - `{ badges, paths, radius, view, theme, color, taken }`.
- *   `paths` holds points along the arrows. Boxes of labels already placed are in
- *   `taken`, and this label's box is added to it.
+ * @param {Object} context - `{ badges, paths, keyPath, radius, field, theme, color,
+ *   taken }`. `paths` holds points along the arrows, and `keyPath` closer points along the
+ *   key moment's. Boxes of labels already placed are in `taken`, and this label's box is
+ *   added to it.
  */
 function drawBadgeLabel(layer, text, badge, context) {
-  const { badges, paths, radius, view, theme, color, taken } = context;
-  const width = text.length * 7.6;
+  const { badges, paths, keyPath, radius, field, theme, color, taken } = context;
+  const label = layer.append("text")
+    .attr("class", "moment-map-label")
+    .attr("text-anchor", "middle")
+    .attr("font-size", 14)
+    .attr("font-weight", 600)
+    .attr("fill", color)
+    .attr("stroke", theme.surface)
+    .attr("stroke-width", 4)
+    .attr("stroke-linejoin", "round")
+    .attr("paint-order", "stroke")
+    .text(text);
+  const width = label.node().getComputedTextLength?.() || text.length * LABEL_CHARACTER_WIDTH;
   const height = 18;
   const gap = radius + 7;
   const boxes = [
@@ -262,38 +283,32 @@ function drawBadgeLabel(layer, text, badge, context) {
     [badge.x - gap - width, badge.y + gap],
     [badge.x - width / 2, badge.y - gap * 2 - height],
     [badge.x - width / 2, badge.y + gap * 2],
+    [badge.x - width / 2, badge.y - gap * 3 - height],
+    [badge.x - width / 2, badge.y + gap * 3],
   ].map(([x, y]) => ({
-    x: Math.max(view.x + 2, Math.min(view.x + view.width - width - 2, x)),
-    y: Math.max(view.y + 2, Math.min(view.y + view.height - height - 2, y)),
+    x: Math.max(field.x + LABEL_MARGIN, Math.min(field.x + field.width - width - LABEL_MARGIN, x)),
+    y: Math.max(field.y + LABEL_MARGIN, Math.min(field.y + field.height - height - LABEL_MARGIN, y)),
   }));
   const cost = (box) => {
     const covered = badges.filter((other) => {
       const dx = Math.max(box.x - other.x, 0, other.x - (box.x + width));
       const dy = Math.max(box.y - other.y, 0, other.y - (box.y + height));
-      return Math.hypot(dx, dy) < radius + 1;
+      // The badge's line and the label's outline take 2.6 px.
+      return Math.hypot(dx, dy) < radius + 2.6;
     }).length;
     const clashes = taken.filter((other) =>
       box.x < other.x + other.width && other.x < box.x + width
       && box.y < other.y + height && other.y < box.y + height).length;
     const crossed = paths.filter(([x, y]) =>
       x > box.x - 2 && x < box.x + width + 2 && y > box.y && y < box.y + height).length;
-    return covered * 2 + clashes * 5 + crossed * 0.3;
+    // 3 px is half the key arrow's thickness, rounded up.
+    const onKeyArrow = keyPath.some(([x, y]) =>
+      x > box.x - 3 && x < box.x + width + 3 && y > box.y - 3 && y < box.y + height + 3);
+    return covered * 2 + clashes * 5 + crossed * 0.3 + (onKeyArrow ? 5 : 0);
   };
   const best = boxes[d3.minIndex(boxes, cost)];
   taken.push({ ...best, width });
-  layer.append("text")
-    .attr("class", "moment-map-label")
-    .attr("x", best.x + width / 2)
-    .attr("y", best.y + 13)
-    .attr("text-anchor", "middle")
-    .attr("font-size", 14)
-    .attr("font-weight", 600)
-    .attr("fill", color)
-    .attr("stroke", theme.surface)
-    .attr("stroke-width", 4)
-    .attr("stroke-linejoin", "round")
-    .attr("paint-order", "stroke")
-    .text(text);
+  label.attr("x", best.x + width / 2).attr("y", best.y + 13);
 }
 
 /**
@@ -342,10 +357,12 @@ function drawMove(pitch, goal, theme) {
       .text(badge.action.order);
   }
 
-  const paths = goal.actions.filter(moves).flatMap(({ start, end }) =>
-    d3.range(0, 1.01, 0.05).map((t) =>
-      pitch.px(start.x + (end.x - start.x) * t, start.y + (end.y - start.y) * t)));
-  const context = { badges, paths, radius, view: pitch.view, theme, color: theme.team, taken: [] };
+  const pointsAlong = ({ start, end }, count) => d3.range(count + 1).map((index) =>
+    pitch.px(start.x + (end.x - start.x) * (index / count), start.y + (end.y - start.y) * (index / count)));
+  const moving = goal.actions.filter(moves);
+  const paths = moving.flatMap((action) => pointsAlong(action, 20));
+  const keyPath = moving.filter((action) => action.order === keyOrder).flatMap((action) => pointsAlong(action, 200));
+  const context = { badges, paths, keyPath, radius, field: pitch.field, theme, color: theme.team, taken: [] };
   drawBadgeLabel(layer, "Key moment", badges.find((badge) => badge.action.order === keyOrder), context);
   if (closeCall) {
     drawBadgeLabel(layer, "Close second", badges.find((badge) => badge.action.order === runnerUpOrder), context);

@@ -43,6 +43,7 @@ Only players in the data are drawn. The note says how many of the 22 are visible
 - Canada attacks left to right. Under 560 px wide, Canada attacks upwards, so that the arrows
   stay readable on a phone.
 - The half pitch is a full `pitch.js` pitch, cropped. Its own half mode shows the other end.
+- "Key moment" and "Close second" are measured in the font on show, and stay inside the pitch's lines.
 
 ## Layout
 
