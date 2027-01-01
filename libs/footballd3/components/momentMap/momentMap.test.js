@@ -171,26 +171,27 @@ describe("createMomentMap, label positions", () => {
     delete window.SVGElement.prototype.getComputedTextLength;
   });
 
+  // Each case draws 19 charts. One test for all of them took over 5 seconds on CI.
   // 84 px is "Key moment" in the fallback font on macOS. 102 px is a wider font, Verdana.
-  it.each([84, 102])("keeps both labels inside the pitch's lines when they measure %i px", (labelWidth) => {
+  const LABEL_CASES = d3.cross([84, 102], DAVIES.actions.map((action) => action.order));
+  it.each(LABEL_CASES)("keeps both labels inside the pitch's lines when they measure %i px, step %i", (labelWidth, order) => {
     window.SVGElement.prototype.getComputedTextLength = () => labelWidth;
-    for (const { order } of DAVIES.actions) {
-      const goal = change({
-        key_moment: { ...DAVIES.key_moment, action_order: order, close_call: true, runner_up_order: (order % 12) + 1 },
-      });
-      for (const width of d3.range(276, 1181, 50)) {
-        const { container } = mount({ width }, goal);
-        const labels = container.selectAll(".moment-map-label").nodes();
-        expect(labels).toHaveLength(2);
-        for (const label of labels) {
-          expect(gapToPitchEdge(container, label, labelWidth), `step ${order} at ${width} px`).toBeGreaterThanOrEqual(4.99);
-        }
+    const goal = change({
+      key_moment: { ...DAVIES.key_moment, action_order: order, close_call: true, runner_up_order: (order % 12) + 1 },
+    });
+    for (const width of d3.range(276, 1181, 50)) {
+      const { container } = mount({ width }, goal);
+      const labels = container.selectAll(".moment-map-label").nodes();
+      expect(labels).toHaveLength(2);
+      for (const label of labels) {
+        expect(gapToPitchEdge(container, label, labelWidth), `step ${order} at ${width} px`).toBeGreaterThanOrEqual(4.99);
       }
     }
   });
 
-  it("keeps the label inside the lines when it cannot be measured", () => {
-    for (const width of d3.range(276, 1181, 8)) {
+  // Every 8 px from 276 to 1,180.
+  it.each(d3.range(276, 1181, 152))("keeps the label inside the lines when it cannot be measured, from %i px", (from) => {
+    for (const width of d3.range(from, from + 152, 8)) {
       const { container } = mount({ width });
       const label = container.select(".moment-map-label").node();
       expect(gapToPitchEdge(container, label, 84), `${width} px`).toBeGreaterThanOrEqual(4.99);
