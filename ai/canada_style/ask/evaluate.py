@@ -45,8 +45,8 @@ HOLDOUT_NAME = "holdout_run.json"
 QUESTION_COUNT = 25
 MAX_ANSWERS = 10
 
-# Guesses for the estimate, in tokens in and out. A draft also gets the fixed sentences and the word list. Real use is in the call log.
-TYPICAL_TOKENS = {"plan": (4_000, 800), "draft": (7_000, 1_500), "judge": (2_000, 500)}
+# Guesses for the estimate, in tokens in and out. A draft also gets the sentences it can pick. Real use is in the call log.
+TYPICAL_TOKENS = {"plan": (4_000, 800), "draft": (5_000, 1_500), "judge": (2_000, 500)}
 TYPICAL_CALLS = {"plan": 1, "draft": 1.5, "judge": 3}
 MOST_CALLS = {"plan": 1, "draft": 2, "judge": 8}
 # The largest input expected for each step, for the upper figure.
@@ -297,7 +297,8 @@ def list_failures(
             lines += [f'{question.id}: a saved claim no longer passes. {problem}: "{claim["text"]}"' for problem in problems]
         for number, attempt in enumerate(record["attempts"], 1):
             lines += [
-                f'{question.id}: attempt {number}, claim rejected. {"; ".join(claim["problems"])}: "{claim["text"]}"'
+                f'{question.id}: attempt {number}, claim rejected. {"; ".join(claim["problems"])}: '
+                f'{claim["evidence_id"]} {claim["sentence"]} "{claim["text"]}"'
                 for claim in attempt["claims"]
                 if claim["problems"]
             ]

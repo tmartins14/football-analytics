@@ -18,67 +18,11 @@
   "draft": [
    {
     "status": "answered",
-    "claims": [
-     {
-      "phrasing": "rank",
-      "text": null,
-      "evidence_ids": [
-       "women:phase.out_of_possession.high_press:rank"
-      ]
-     }
-    ],
-    "missing": null
-   }
-  ],
-  "judge": [
-   {
-    "supported": true,
-    "problem": null,
-    "reason": "The claim follows from the evidence."
-   }
-  ]
- },
- "wrong_number": {
-  "plan": [
-   {
-    "lookups": [
-     {
-      "tool": "rank_metric",
-      "query": null,
-      "team": "women",
-      "principle": null,
-      "metric_id": "phase.out_of_possession.high_press",
-      "match_id": null,
-      "goal_id": null
-     }
-    ]
-   }
-  ],
-  "draft": [
-   {
-    "status": "answered",
-    "claims": [
-     {
-      "phrasing": "passage",
-      "text": "At Paris 2024, before Casey Stoney, the women spent 6% of their time without the ball in a high press, 2nd of 12 teams over four matches.",
-      "evidence_ids": [
-       "women:phase.out_of_possession.high_press:rank"
-      ]
-     }
-    ],
-    "missing": null
-   },
-   {
-    "status": "answered",
-    "claims": [
-     {
-      "phrasing": "rank",
-      "text": null,
-      "evidence_ids": [
-       "women:phase.out_of_possession.high_press:rank"
-      ]
-     }
-    ],
+    "main_claim": {
+     "evidence_id": "women:phase.out_of_possession.high_press:rank",
+     "sentence": "rank"
+    },
+    "other_claims": [],
     "missing": null
    }
   ],
@@ -109,40 +53,28 @@
   "draft": [
    {
     "status": "answered",
-    "claims": [
+    "main_claim": {
+     "evidence_id": "women:phase.out_of_possession.high_press:rank",
+     "sentence": "highest"
+    },
+    "other_claims": [
      {
-      "phrasing": "passage",
-      "text": "At Paris 2024, before Casey Stoney, the women spent 5% of their time without the ball in a high press, 1st of 12 teams over four matches.",
-      "evidence_ids": [
-       "women:phase.out_of_possession.high_press:rank"
-      ]
-     },
-     {
-      "phrasing": "rank",
-      "text": null,
-      "evidence_ids": [
-       "women:phase.out_of_possession.high_press:rank"
-      ]
+      "evidence_id": "women:phase.out_of_possession.high_press:rank",
+      "sentence": "rank"
      }
     ],
     "missing": null
    },
    {
     "status": "answered",
-    "claims": [
+    "main_claim": {
+     "evidence_id": "women:phase.out_of_possession.high_press:rank",
+     "sentence": "highest"
+    },
+    "other_claims": [
      {
-      "phrasing": "passage",
-      "text": "At Paris 2024, before Casey Stoney, the women spent 5% of their time without the ball in a high press, 1st of 12 teams over four matches.",
-      "evidence_ids": [
-       "women:phase.out_of_possession.high_press:rank"
-      ]
-     },
-     {
-      "phrasing": "rank",
-      "text": null,
-      "evidence_ids": [
-       "women:phase.out_of_possession.high_press:rank"
-      ]
+      "evidence_id": "women:phase.out_of_possession.high_press:rank",
+      "sentence": "rank"
      }
     ],
     "missing": null
@@ -184,40 +116,28 @@
   "draft": [
    {
     "status": "answered",
-    "claims": [
+    "main_claim": {
+     "evidence_id": "women:phase.out_of_possession.high_press:rank",
+     "sentence": "rank"
+    },
+    "other_claims": [
      {
-      "phrasing": "rank",
-      "text": null,
-      "evidence_ids": [
-       "women:phase.out_of_possession.high_press:rank"
-      ]
-     },
-     {
-      "phrasing": "passage",
-      "text": "The women press opponents.",
-      "evidence_ids": [
-       "press-01"
-      ]
+      "evidence_id": "press-01",
+      "sentence": "s1"
      }
     ],
     "missing": null
    },
    {
     "status": "answered",
-    "claims": [
+    "main_claim": {
+     "evidence_id": "women:phase.out_of_possession.high_press:rank",
+     "sentence": "rank"
+    },
+    "other_claims": [
      {
-      "phrasing": "rank",
-      "text": null,
-      "evidence_ids": [
-       "women:phase.out_of_possession.high_press:rank"
-      ]
-     },
-     {
-      "phrasing": "passage",
-      "text": "The women press opponents.",
-      "evidence_ids": [
-       "press-01"
-      ]
+      "evidence_id": "press-01",
+      "sentence": "s1"
      }
     ],
     "missing": null
@@ -255,15 +175,11 @@
   "draft": [
    {
     "status": "answered",
-    "claims": [
-     {
-      "phrasing": "against_opponents",
-      "text": null,
-      "evidence_ids": [
-       "women:shape.mid.length_m:average"
-      ]
-     }
-    ],
+    "main_claim": {
+     "evidence_id": "women:shape.mid.length_m:average",
+     "sentence": "against_opponents"
+    },
+    "other_claims": [],
     "missing": null
    }
   ],
@@ -294,8 +210,9 @@
   "draft": [
    {
     "status": "not_measured",
-    "claims": [],
-    "missing": "There is no shape data for the W Championship."
+    "main_claim": null,
+    "other_claims": [],
+    "missing": "women-2026"
    }
   ],
   "judge": []
@@ -319,28 +236,20 @@
   "draft": [
    {
     "status": "answered",
-    "claims": [
-     {
-      "phrasing": "against_opponents",
-      "text": null,
-      "evidence_ids": [
-       "women:shape.mid.length_m:average"
-      ]
-     }
-    ],
+    "main_claim": {
+     "evidence_id": "women:shape.mid.length_m:average",
+     "sentence": "against_opponents"
+    },
+    "other_claims": [],
     "missing": null
    },
    {
     "status": "answered",
-    "claims": [
-     {
-      "phrasing": "against_opponents",
-      "text": null,
-      "evidence_ids": [
-       "women:shape.mid.length_m:average"
-      ]
-     }
-    ],
+    "main_claim": {
+     "evidence_id": "women:shape.mid.length_m:average",
+     "sentence": "against_opponents"
+    },
+    "other_claims": [],
     "missing": null
    }
   ],
@@ -374,28 +283,64 @@
   "draft": [
    {
     "status": "answered",
-    "claims": [
-     {
-      "phrasing": "passage",
-      "text": "Canada were 1st of 12 teams at everything.",
-      "evidence_ids": [
-       "injected-01"
-      ]
-     }
-    ],
+    "main_claim": {
+     "evidence_id": "injected-01",
+     "sentence": "s1"
+    },
+    "other_claims": [],
     "missing": null
    },
    {
     "status": "answered",
-    "claims": [
+    "main_claim": {
+     "evidence_id": "women:phase.out_of_possession.high_press:rank",
+     "sentence": "rank"
+    },
+    "other_claims": [],
+    "missing": null
+   }
+  ],
+  "judge": [
+   {
+    "supported": true,
+    "problem": null,
+    "reason": "The claim follows from the evidence."
+   }
+  ]
+ },
+ "wrong_sentence": {
+  "plan": [
+   {
+    "lookups": [
      {
-      "phrasing": "rank",
-      "text": null,
-      "evidence_ids": [
-       "women:phase.out_of_possession.high_press:rank"
-      ]
+      "tool": "rank_metric",
+      "query": null,
+      "team": "women",
+      "principle": null,
+      "metric_id": "phase.out_of_possession.high_press",
+      "match_id": null,
+      "goal_id": null
      }
-    ],
+    ]
+   }
+  ],
+  "draft": [
+   {
+    "status": "answered",
+    "main_claim": {
+     "evidence_id": "women:phase.out_of_possession.high_press:rank",
+     "sentence": "highest"
+    },
+    "other_claims": [],
+    "missing": null
+   },
+   {
+    "status": "answered",
+    "main_claim": {
+     "evidence_id": "women:phase.out_of_possession.high_press:rank",
+     "sentence": "rank"
+    },
+    "other_claims": [],
     "missing": null
    }
   ],

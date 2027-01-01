@@ -21,22 +21,24 @@ Run `make canada` first. The first search downloads the embedding model (67 MB) 
 
 1. **Plan** (`answer.py`): a model picks up to six lookups from the fixed list in `tools.py`. It can't write SQL.
 2. **Gather**: Python runs them. Text comes from the library, numbers from the facts and goals tables.
-3. **Draft**: a model returns one to four claims, or says what is missing. There are two kinds:
-   - About a fact or a goal, it only names an ID and a phrasing, such as `rank`. `tools.py` has already written that
-     sentence, with the number, team, metric and rank in it.
-   - About passages, it writes a sentence of its own.
-4. **Check** (`check.py`): a claim that cites a fact or a goal has to be one of its fixed sentences. In a claim
-   about passages, every word has to be in `PLAIN_WORDS`, a name in the cited passage, or one of a few fixed
-   phrasings. Any other word is blocked, so a true claim can fail too. The wording rules apply to both.
-5. **Judge**: a second model sees one claim and its evidence, and checks numbers, teams, metrics, ranks and words.
-6. A failed claim gets one retry with the reasons, then it is dropped. If the first claim is dropped, the answer
-   becomes `not_measured`.
+3. **Draft**: a model picks one to four finished sentences by evidence ID and name, or names a reason for not
+   answering. It never writes a claim. There are two kinds of sentence:
+   - About a fact or a goal, such as `rank`. `tools.py` writes it, with the number, team, metric and rank in it.
+   - About a passage, such as `s1`. It stands in the library and is listed in `library/sentences.yaml`.
+4. **Check** (`check.py`): a claim has to be, word for word, a sentence that the one thing it cites offers. Its
+   numbers and the wording rules are then checked again.
+5. **Judge**: a second model sees one claim and its evidence, and checks numbers, teams, metrics, ranks and words. It
+   does not see the question, so it can't say whether a true claim answers it.
+6. A failed claim gets one retry with the reasons, then it is dropped. The main claim has its own field. If it
+   fails, the retry has to fix it or give a new one. Leaving it out, or moving up a claim that was offered beside
+   it, makes the answer `not_measured`. A main claim that passed stays.
 
 `tools.py` also lists known gaps, such as pressing data for the women's 2026 team. A question that matches one
-can't be answered with a fact, whatever the model writes.
+can't be answered with a fact, whatever the model picks. What the page shows as missing comes from `REASONS`.
 
-To allow another word in claims about passages, add it to `PLAIN_WORDS`, but first try to write a ranking with
-it. To offer another sentence about a fact, add it in `tools.py` and its name to `PHRASINGS`.
+To offer another sentence about an article, write it into the summary in `sources.yaml`, compare it with the page,
+add it to `sentences.yaml` and rebuild the passages. The rules are at the top of that file. To offer another
+sentence about a fact, add it in `tools.py`.
 
 ## Cost
 
@@ -63,7 +65,8 @@ it. To offer another sentence about a fact, add it in `tools.py` and its name to
 
 `library/sources.yaml` has one entry per document. Other people's writing is a summary in fresh words with at most
 one quote of under 15 words. Match statistics are left out on purpose. Tyler's own notes are split into
-passages of up to 150 words.
+passages of up to 150 words. An answer can show only what `library/sentences.yaml` lists, and the rest is there to
+be found.
 
 ## Credits
 

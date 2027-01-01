@@ -1,13 +1,9 @@
 """check — decides whether a drafted claim may be published.
 
-Two gates. Code first, in one of two ways:
-
-- A claim about a fact or a goal is one of the sentences that `tools.py` wrote for it. The
-  draft only names the sentence, so a wrong number, team, metric or rank can't be written.
-- A claim that rests on passages is free text, and every word has to be one that is known to
-  state no number, rank, order or comparison. A word nobody reviewed is blocked. A few fixed
-  phrasings are allowed on top, such as "wants more possession" or "lost to Germany", and
-  each is checked against the passage.
+Two gates. Code first: a claim has to be, word for word, a sentence that its evidence offers.
+`tools.py` writes the sentences about facts and goals, and `library/sentences.yaml` lists the
+ones about passages. The draft only names one, so a model never writes a claim. The sentence
+is then read again for its numbers and for the project's wording rules.
 
 Then a second model, which sees only the claim and its evidence, checks it again.
 
@@ -52,112 +48,6 @@ _TEAMS = re.compile(r"\b(\d+) (?:teams|sides|nations)\b")
 _NUMBER = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)(?: ?(%|metres?\b|meters?\b|m\b|yards?\b|km\b|seconds?\b(?! balls?\b)|s\b))?")
 _UNIT_NAMES = {"metre": "m", "meter": "m", "m": "m", "yard": "yards", "km": "km", "second": "s", "s": "s", "%": "%"}
 
-# --- What a passage claim may say ---
-
-# Words that state no number, rank, order or comparison, in any sense they have in a sentence about soccer.
-# Anything else is blocked. Before adding a word, try to write a ranking with it: "passes", "clear", "leads",
-# "near", "up" and "ideal" all failed that test.
-PLAIN_WORDS = frozenset(
-    """
-    a an the this that these those it its he she they his her their them him who which what when where how
-    and or of in on at to from for with by into across around between during towards is are was were be been being
-    has have had will would should can could may must does do did also if back inside outside own way ways together
-
-    says said say describes described describe calls called call asks asked ask asking wants want wanted thinks thought
-    believes believe argues argued praised told report reports reported reportedly article articles writer writers analyst
-    analysts review according defines define means mean pointed noted notes sees see saw accepted admitted
-    urged warned warns plan plans planned aim aims intends hopes hope expects expected values favours favour likes proud
-
-    canada canadian canadians men women boys girls youth senior national team teams side sides squad squads player players coach
-    coaches coaching staff opponent opponents defender defenders defence defending defend defends defensive midfield midfielder
-    midfielders forward forwards striker strikers attacker attackers winger wingers goalkeeper outfield sporting director
-    federation programme country football soccer sport specialist
-
-    ball possession pitch centre wing wings flank flanks box area space spaces gap gaps room line lines block blocks mid shape
-    formation structure system style identity philosophy principle principles idea ideas approach role roles job jobs unit units
-    width length height press presses pressed pressing pressure counter counters attack attacks attacked attacking build
-    transition transitions tempo pace speed intensity aggression power energy initiative commitment organisation composure rhythm
-    variety practice training session sessions chance chances shots crosses finishing passing pass corners reaction reactions
-    hunt sprint sprints running moment moments problem
-
-    quick quickly fast direct vertical compact tight narrow wide calm dangerous short long dynamic tactical
-    technical physical athletic young patient aggressive intense aggressor shared selectively straight immediately missing missed
-    wasted
-
-    play plays played playing keep keeps keeping kept hold holds holding stay stays staying stayed protect protects protecting
-    move moves moved moving start starts started starting stretch stretches go goes going went recover recovers
-    recovering recovered regain regains regaining regained drop drops dropping wait waits waiting guard guards guarding steer
-    steers take takes taking use uses used using create creates created creating work works worked working apply applies fail
-    fails receive receives share shares measures measured ignore ignored break breaks breaking trigger triggers pick
-    picks choose chooses chose need needs needed appoint appointed requires develop
-    """.split()
-)
-# Names count only if a cited passage has them.
-OPPONENTS = frozenset("argentina belgium colombia denmark germany jamaica mexico morocco venezuela".split())
-NAMES = frozenset(
-    """
-    marsch jesse stoney casey heiner møller kenneth priestman bev spence andy blue kevin alphonso davies alistair johnston
-    jonathan david niko sigur espn tsn fifa cbc concacaf fox mlssoccer.com equalizer fa houston january february march april
-    may june july august september october november december
-    """.split()
-)
-SPEAKERS = frozenset("marsch stoney møller priestman spence blue davies johnston".split())
-
-# Names of several words, and competitions. A team takes part "at" a competition, and does not "take" it.
-_LONG_NAMES = re.compile(
-    r"\b(?:canadian premier league|elite soccer|total football analysis|sports illustrated|(?:cbc|fox) sports"
-    r"|inside world football|red bull)\b"
-)
-_COMPETITIONS = re.compile(
-    r"\b(?:at|in|during|for) (?:the )?(?:\d{4} )?(?:(?:wo)?men's )?(?P<name>world cup|(?:concacaf )?w championship|copa américa|olympics|paris|tokyo)\b"
-)
-
-# Phrasings that hold a word which is blocked on its own.
-_PHRASES = re.compile(
-    r"""\b(?:
-    high(?:-|\ )(?:press(?:es|ing)?|blocks?|line|tempo) | press(?:es|ing)?\ high(?:\ up\ the\ pitch)? | low(?:-|\ )blocks?
-    | final\ third(?!\ (?:for|of)) | full(?:-|\ )backs? | back\ to\ front | free(?:-|\ )kicks? | set(?:-|\ )pieces? | head\ coach | penalty\ area
-    | full\ commitment | lack\ of\ goals | optimal\ width | chases?\ the\ ball
-    | up\ the\ pitch | build(?:s|ing)?(?:-|\ )up | down\ the\ (?:wings?|flanks?) | out\ wide | through\ the\ (?:centre|middle|lines)
-    | without\ (?:the\ ball|possession)
-    | (?:win|wins|winning|lose|loses|losing)\ (?:the\ ball(?:\ back)?|possession) | ball\ is\ (?:won|lost)
-    | after\ (?:winning|losing|regaining|recovering)\ (?:the\ ball|possession) | straight\ after\ (?:it|the\ ball)
-    | near\ (?:the\ )?(?:opponent's|opponents'|own)\ goal | own\ goal\ line | near\ each\ other | close\ together
-    | past\ (?:the\ )?opponents'\ lines
-    | before\ (?:casey\ )?stoney | under\ (?:casey\ |jesse\ |bev\ )?(?:stoney|marsch|priestman)
-    | one\ (?:national\ |football\ |playing\ |shared\ )?(?:style|identity|philosophy|plan)
-    | both\ (?:national\ )?teams | (?:every|all|all\ its|all\ the)\ national\ teams?
-    | as\ (?:reported|an?|the\ attack\ requires)
-    )(?![\w-])""",
-    re.VERBOSE,
-)
-# "The team of the World Cup" and "the pressing team at the World Cup" single out one team.
-_ONE_OF_ALL = re.compile(
-    r"\bof (?:the |a )?(?:\d{4} )?(?:world|cup|tournament|copa|olympics?|w championship)\b"
-    r"|\bthe (?:[\w-]+ )*?(?:team|side) (?:at|in|of|for) (?:the )?(?:\d{4} )?(?:world|copa|olympics?|paris|tokyo|w championship)\b"
-)
-# Plain words can still set Canada beside other teams, or call it the one that all are measured by:
-# "opponents press with the intensity of Canada", "Canada is fast and opponents calm", "Canada was the pressing team".
-_BESIDE_OTHERS = re.compile(
-    r"\b(?:opponents?|teams|sides|squads|(?:every|all) national teams?)\b.*\bcanada\b"
-    r"|\b(?:canada|men|women|team)\b.*\band (?:the |its |their )?(?:opponents?|teams|sides|squads)\b(?!')"
-    r"|\b(?:of|for) (?:the |its |their )?(?:opponents|teams|sides|squads)\b(?!')"
-    r"|\bfor an? (?:[\w-]+ )*?(?:team|side|squad)\b"
-    r"|\b(?:canada|men|women|team|press|pressing|pace|intensity) (?:is|was|are|were) the\b"
-)
-# A wish for more of something, which is not a comparison with anyone. "Than" and "and has" end it.
-_WISH = re.compile(
-    r"\b(?:wants?|wanted|ask(?:s|ed|ing) for)(?: (?:to|the|a|(?:wo)?men(?:'s)?|canada(?:'s)?|teams?|players|his|her|its|them|national|have|play|press"
-    r"|attack|keep|hold|control|ball|possession))* (?P<first>more|greater|less|fewer)\b(?: [\w-]+ and (?P<second>more|greater|less|fewer)\b)?"
-    r"(?! of\b)"
-)
-# Results, which have to stand in a cited passage word for word, with Canada as the team they are about.
-_RESULT = re.compile(
-    r"(?P<verb>\b(?:canada|(?:wo)?men|team|then) )?"
-    r"(?P<noun>\b(?:after|in|since) (?:the|a|their|canada's) )?"
-    r"\b(?P<result>won every group match|won the (?:\d{4} )?w championship|lost to \w+(?: on penalties)?|(?:loss to|win over|draw with) \w+)\b"
-)
-
 _CAUSES = re.compile(
     r"\b(?:because|due to|owing to|thanks to|caus(?:e|es|ed|ing)|led to|leads to|leading to|result(?:s|ed|ing)? in|as a result"
     r"|so that|therefore|which is why|explains?|meant that|means that)\b|, so\b"
@@ -194,13 +84,8 @@ def _plain(text: str) -> str:
     return _ONE.sub("1", text)
 
 
-def _is_measured(cited: Sequence[Evidence]) -> bool:
-    """Say whether a claim rests on a fact or a goal, and not only on passages."""
-    return any(item.kind != "passage" for item in cited)
-
-
 def _is_fixed(text: str, cited: Sequence[Evidence]) -> bool:
-    """Say whether a claim is a sentence that Python wrote for the one thing it cites."""
+    """Say whether a claim is a sentence that the one thing it cites offers."""
     return len(cited) == 1 and text in dict(cited[0].sentences).values()
 
 
@@ -208,8 +93,8 @@ def number_problems(text: str, cited: Sequence[Evidence]) -> tuple[list[str], in
     """Match every number in a claim to a reading of its evidence.
 
     This reads the finished sentence again and does not trust how it was made. It can't
-    tell whose number it is, so a claim about a fact that is not a fixed sentence counts
-    as one more number that does not match.
+    tell whose number it is, so a claim that its evidence does not offer counts as one
+    more number that does not match.
 
     Args:
         text: The claim.
@@ -265,137 +150,24 @@ def number_problems(text: str, cited: Sequence[Evidence]) -> tuple[list[str], in
     if stray := re.findall(r"\S*\d\S*", left):
         problems.extend(f'"{token}" could not be checked as a number' for token in stray)
         checked += len(stray)
-    if _is_measured(cited) and not _is_fixed(text, cited):
+    if not _is_fixed(text, cited):
         check(False, "The sentence")
     return problems, checked
 
 
-def _straight(text: str) -> str:
-    """Write every quotation mark and apostrophe the same way, in lower case."""
-    return text.lower().translate({0x2018: "'", 0x2019: "'", 0x201C: '"', 0x201D: '"', 0x2011: "-"})
-
-
-def _quote_problems(text: str, cited: Sequence[Evidence]) -> tuple[list[str], str]:
-    """Check quoted words against the passages.
-
-    Returns the claim without the quotes that may say anything: a whole saved quote, when its
-    speaker is the only one the claim names. Other quoted words stay, and are checked like the rest.
-    """
-    problems = []
-    passages = "\n".join(_straight(item.text) for item in cited if item.kind == "passage")
-    saved = {match[2].strip(" .,"): match[1] for match in re.finditer(r'(\w+): "([^"]+)"', passages)}
-    left = _straight(text)
-    named = SPEAKERS & set(re.findall(r"\w+", re.sub(r'"[^"]*"', " ", left)))
-    for quote in re.findall(r'"([^"]+)"', left):
-        words = quote.strip(" .,")
-        if words not in passages:
-            problems.append(f'The quote "{quote}" is not in the cited passages')
-        elif named == {saved.get(words)}:
-            left = left.replace(f'"{quote}"', " ")
-    return problems, left.replace('"', " ")
-
-
-def _same_result(text: str) -> str:
-    """Write a result one way, so that a claim and a passage can be compared."""
-    text = re.sub(r"\ball (?:its|their) group matches\b|\bevery group match\b", "every group match", text)
-    return text.replace("concacaf w championship", "w championship")
-
-
-def word_problems(text: str, cited: Sequence[Evidence]) -> list[str]:
-    """Block every word that could state a number, a rank, an order or a comparison.
+def write_claim(sentence: str, evidence_id: str, evidence: dict[str, Evidence]) -> Claim:
+    """Copy the sentence a draft picked into a claim.
 
     Args:
-        text: A claim that rests on passages, without the quotes that were already checked.
-        cited: The passages it cites.
-
-    Returns:
-        One reason if any word is blocked, and one per phrasing the passages don't support.
-    """
-    sources = _same_result(_straight("\n".join(f"{item.label}\n{item.text}" for item in cited)))
-    in_sources = set(re.findall(r"[\w.]+", sources)) | set(re.findall(r"\w+", sources))
-    left = _same_result(_straight(text))
-    named = set(re.findall(r"\b(?:wo)?men\b", left))
-    problems = []
-    if match := _ONE_OF_ALL.search(left):
-        problems.append(f'"{match[0]}" singles out one team, and no passage can show that')
-    if match := _BESIDE_OTHERS.search(left):
-        problems.append(f'"{match[0]}" compares Canada with other teams')
-
-    def result(match: re.Match) -> str:
-        about_canada = (match["verb"] is None) != (match["noun"] is None) and "opponent" not in left
-        # An article about the women says nothing about a result of the men.
-        about = [_same_result(_straight(item.text)) for item in cited if not named or item.team_set in (*named, "both")]
-        if about_canada and any(re.search(rf"\b{re.escape(match['result'])}\b", source) for source in about):
-            return " "
-        problems.append(f'The result "{match["result"]}" is not in the cited passages in these words, about Canada')
-        return " "
-
-    def wish(match: re.Match) -> str:
-        words = [word for word in (match["first"], match["second"]) if word]
-        # "Wants more possession and has it" is no longer only a wish.
-        came_true = re.search(r"\b(?:has|had|have|is|was|are|were|took|takes)\b", left[match.end() :])
-        return " " if not came_true and all(word in in_sources for word in words) else match[0]
-
-    def name(match: re.Match) -> str:
-        return " " if match[match.lastgroup or 0] in sources else match[0]
-
-    left = _WISH.sub(wish, _RESULT.sub(result, left))
-    left = _COMPETITIONS.sub(name, _LONG_NAMES.sub(name, left))
-    left = _PHRASES.sub(" ", left)
-    # Years and formations have been matched to the passage by the number check.
-    left = _YEAR.sub(" ", _FORMATION.sub(" ", left))
-    blocked = []
-    previous = ""
-    for token in left.split():
-        word = re.sub(r"'s$|'$", "", token.strip(" .,;:!?()"))
-        if word in OPPONENTS:
-            known = word in in_sources and previous == "against"
-        elif word in NAMES and word in in_sources:
-            known = True
-        else:
-            known = all(
-                part in PLAIN_WORDS or (part in NAMES and part in in_sources) for part in word.split("-") if word not in ("", "-", "–")
-            )
-        if not known:
-            blocked.append(word)
-        previous = word
-    if blocked:
-        listed = ", ".join(f'"{word}"' for word in dict.fromkeys(blocked))
-        problems.append(f"Words that are not allowed in a claim about a passage: {listed}")
-    return problems
-
-
-def write_claim(phrasing: str, text: str | None, evidence_ids: Sequence[str], evidence: dict[str, Evidence]) -> Claim:
-    """Turn a draft into a claim. For a fact or a goal, the sentence comes from Python.
-
-    Args:
-        phrasing: The name of a fixed sentence, or "passage" for free text.
-        text: The model's words. Used only for a passage.
-        evidence_ids: What the draft cites.
+        sentence: The name of a sentence, such as "rank" or "s1".
+        evidence_id: The evidence that offers it.
         evidence: Everything the plan gathered, by ID.
 
     Returns:
-        The claim. If no such sentence exists, it holds the model's words, and check_claim blocks it.
+        The claim. Its text is empty if no such sentence exists, and check_claim blocks it.
     """
-    if phrasing != "passage" and len(evidence_ids) == 1 and evidence_ids[0] in evidence:
-        text = dict(evidence[evidence_ids[0]].sentences).get(phrasing, text)
-    return Claim(text or "", tuple(evidence_ids))
-
-
-def missing_holds(text: str) -> bool:
-    """Say whether a drafted reason for not answering may be shown.
-
-    Args:
-        text: What the model says is missing.
-
-    Returns:
-        True if it only says what the evidence lacks, in words that state no number or comparison.
-    """
-    opening = re.match(
-        r"(?:there is no (?:data|evidence|measure|information) (?:on|about|of|for)|the evidence does not (?:show|say|cover|describe)) ",
-        _straight(text),
-    )
-    return opening is not None and not word_problems(text[opening.end() :], [])
+    offered = dict(evidence[evidence_id].sentences) if evidence_id in evidence else {}
+    return Claim(offered.get(sentence, ""), (evidence_id,))
 
 
 def _about_paris(item: Evidence) -> bool:
@@ -448,18 +220,12 @@ def check_claim(claim: Claim, evidence: dict[str, Evidence], question: str) -> l
     if unknown := [item for item in claim.evidence_ids if item not in evidence]:
         return [f"{item} does not exist" for item in unknown]
     cited = [evidence[item] for item in claim.evidence_ids]
-    if _is_measured(cited) and not _is_fixed(claim.text, cited):
-        offered = ", ".join(phrasing for item in cited for phrasing, _ in item.sentences)
-        fixed = [f"A claim about a fact or a goal cites only that, and uses one of its sentences: {offered}"]
-    elif not claim.text.strip():
-        return ["The claim is empty"]
-    else:
-        fixed = []
-    problems, unquoted = _quote_problems(claim.text, cited)
+    problems = []
+    if not _is_fixed(claim.text, cited):
+        offered = "; ".join(f"{item.id}: {', '.join(name for name, _ in item.sentences) or 'none'}" for item in cited)
+        problems.append(f"A claim cites one thing and uses one of its sentences. Offered: {offered}")
     if len(claim.text) > MAX_CLAIM_LENGTH:
         problems.append(f"The claim is {len(claim.text)} characters long. The limit is {MAX_CLAIM_LENGTH}")
-    problems += fixed + number_problems(claim.text, cited)[0]
-    if not _is_measured(cited):
-        problems += word_problems(unquoted, cited)
-    problems += _wording_problems(unquoted, cited, question)
+    problems += number_problems(claim.text, cited)[0]
+    problems += _wording_problems(claim.text, cited, question)
     return problems

@@ -1,5 +1,6 @@
 """Tests for the whole path from question to answers.json, with recorded fake replies. No real model is called."""
 
+import copy
 import json
 import re
 from dataclasses import replace
@@ -11,7 +12,7 @@ import pytest
 import yaml
 
 from ai.canada_style.ask import evaluate, model_calls
-from ai.canada_style.ask.answer import NO_ANSWER, Answerer, Question
+from ai.canada_style.ask.answer import Answerer, Question
 from ai.canada_style.ask.evaluate import EvaluationError
 from ai.canada_style.ask.index import Library, Passage
 from ai.canada_style.ask.model_calls import (
@@ -24,7 +25,7 @@ from ai.canada_style.ask.model_calls import (
     Reply,
     Request,
 )
-from ai.canada_style.ask.tools import Tools
+from ai.canada_style.ask.tools import GAPS, MAIN_CLAIM_FAILED, NO_ANSWER, REASONS, Tools
 from ai.canada_style.export_visuals import validate
 
 REPLIES = json.loads((Path(__file__).parent / "fixtures/ask/replies.json").read_text(encoding="utf-8"))
@@ -38,12 +39,34 @@ class FakeModel:
     """Sends back recorded replies in order, and keeps what it was sent."""
 
     def __init__(self, scenario):
-        self.left = {step: list(replies) for step, replies in REPLIES[scenario].items()}
+        self.left = copy.deepcopy(REPLIES[scenario])
         self.requests: list[Request] = []
 
     def __call__(self, request):
         self.requests.append(request)
         return Reply(json.dumps(self.left[request.step.name].pop(0)), "end_turn", 1000, 200)
+
+
+class Drafts(FakeModel):
+    """Plans like a recorded scenario, sends back these drafts, and approves every claim."""
+
+    def __init__(self, scenario, *drafts):
+        super().__init__(scenario)
+        self.left["draft"] = list(drafts)
+
+    def __call__(self, request):
+        if request.step.name != "judge":
+            return super().__call__(request)
+        self.requests.append(request)
+        return Reply(json.dumps({"supported": True, "problem": None, "reason": "Fine."}), "end_turn", 1, 1)
+
+
+def _pick(evidence_id, sentence):
+    return {"evidence_id": evidence_id, "sentence": sentence}
+
+
+def _draft(main, *others):
+    return {"status": "answered", "main_claim": main, "other_claims": list(others), "missing": None}
 
 
 class FakeLibrary(Library):
@@ -111,44 +134,101 @@ def test_changed_prompt_makes_new_calls(facts, tmp_path):
 
 
 def test_failed_claim_is_retried_with_the_reason(facts, tmp_path):
-    """A wrong number never reaches the judge. The second draft is told why, and passes."""
-    model = FakeModel("wrong_number")
+    """A sentence that does not exist never reaches the judge. The second draft is told what is offered, and passes."""
+    model = FakeModel("wrong_sentence")
     record = _answerer(facts, tmp_path, model).answer(_question())
     assert [request.step.name for request in model.requests] == ["plan", "draft", "draft", "judge"]
-    assert 'The number \\"6%\\" is not in the cited facts' in model.requests[2].user
+    assert "uses one of its sentences. Offered: women:phase.out_of_possession.high_press:rank: number, rank" in model.requests[2].user
     assert record["status"] == "answered"
     assert "5%" in record["claims"][0]["text"]
 
 
 def test_answer_falls_when_its_main_claim_does(facts, tmp_path):
-    """A wrong rank in the first claim fails twice, so the whole answer is not_measured."""
+    """The main claim fails twice, so the whole answer is not_measured, although the other claim passed."""
     record = _answerer(facts, tmp_path, FakeModel("main_claim_dropped")).answer(_question())
     assert (record["status"], record["claims"]) == ("not_measured", [])
-    assert record["missing"]
-    assert len(record["attempts"]) == 2
+    assert record["missing"] == REASONS[MAIN_CLAIM_FAILED]
+    assert [claim["problems"] == [] for claim in record["attempts"][1]["claims"]] == [False, True]
+
+
+RANKED = "women:phase.out_of_possession.high_press:rank"
+BAD, RANK, NUMBER = (_pick(RANKED, name) for name in ("first", "rank", "number"))
+WISH, OTHER_WISH = _pick("press-01", "s1"), _pick("press-01", "s2")
+PRESS = Passage(
+    "press-01", "press", "Press", "", "The coach wants the women to press. The coach wants the women to run.", "https://example.com", "TSN",
+    None, "women", "press", None, ("The coach wants the women to press.", "The coach wants the women to run."),
+)  # fmt: skip
+
+
+@pytest.mark.parametrize(
+    ("first", "second"),
+    [
+        (_draft(BAD, WISH), _draft(None, WISH)),
+        (_draft(BAD, WISH), _draft(WISH)),
+        (_draft(BAD, WISH), _draft(WISH, NUMBER)),
+        (_draft(BAD, WISH), _draft(BAD, WISH)),
+        (_draft(BAD, WISH), _draft(_pick(RANKED, "highest"), WISH)),
+        (_draft(BAD, WISH), _draft(_pick("made-up", "rank"), WISH)),
+        (_draft(BAD, WISH), _draft(None)),
+        (_draft(BAD, WISH), _draft(None, RANK)),
+        (_draft(BAD, WISH, OTHER_WISH), _draft(OTHER_WISH, WISH)),
+        (_draft(BAD), _draft(None, WISH)),
+    ],
+)
+def test_a_failed_main_claim_is_not_mended_by_leaving_it_out(facts, tmp_path, first, second):
+    """The first draft's other claims passed, but none of them was the answer. The judge approves everything."""
+    record = _answerer(facts, tmp_path, Drafts("second_claim_dropped", first, second), [PRESS]).answer(_question())
+    assert (record["status"], record["claims"], record["missing"]) == ("not_measured", [], REASONS[MAIN_CLAIM_FAILED])
+
+
+@pytest.mark.parametrize(
+    ("first", "second", "starts"),
+    [
+        (_draft(BAD, WISH), _draft(RANK, WISH), ["At Paris 2024", "The coach wants the women to press."]),
+        (_draft(BAD, WISH), _draft(OTHER_WISH), ["The coach wants the women to run."]),
+        (_draft(BAD), _draft(WISH), ["The coach wants the women to press."]),
+        # The main claim passed, so it stays the main claim whatever the retry does with it.
+        (_draft(RANK, BAD), _draft(None, WISH), ["At Paris 2024", "The coach wants the women to press."]),
+        (_draft(RANK, BAD, WISH), _draft(WISH), ["At Paris 2024", "The coach wants the women to press."]),
+        (_draft(RANK, BAD), _draft(BAD), ["At Paris 2024"]),
+        (_draft(RANK, BAD), _draft(None), ["At Paris 2024"]),
+        (_draft(RANK, RANK), None, ["At Paris 2024"]),
+    ],
+)
+def test_a_main_claim_that_passes_leads_the_answer(facts, tmp_path, first, second, starts):
+    """Another claim may take the place of a failed one, if the first draft did not already offer it beside the answer."""
+    record = _answerer(facts, tmp_path, Drafts("second_claim_dropped", first, second), [PRESS]).answer(_question())
+    assert record["status"] == "answered"
+    assert len(record["claims"]) == len(starts)
+    for claim, start in zip(record["claims"], starts, strict=True):
+        assert claim["text"].startswith(start)
 
 
 def test_judge_can_drop_a_later_claim(facts, tmp_path):
     """The main claim stays, and each claim is judged once across both drafts."""
     model = FakeModel("second_claim_dropped")
-    passage = Passage("press-01", "press", "Press", "", "The coach wants the women to press.", "https://example.com", "TSN", None, "women", "press", None)
-    record = _answerer(facts, tmp_path, model, [passage]).answer(_question())
+    record = _answerer(facts, tmp_path, model, [PRESS]).answer(_question())
     assert record["status"] == "answered"
     assert len(record["claims"]) == 1
     assert [request.step.name for request in model.requests].count("judge") == 2
 
 
-def test_code_writes_every_claim_about_a_fact(facts, tmp_path):
-    """The draft names a sentence. Words it adds to a fact are never used, and the trace keeps what it picked."""
-    model = FakeModel("high_press")
-    [claim] = model.left["draft"][0]["claims"]
-    claim["text"] = "The women were 1st of 12 teams."
-    record = _answerer(facts, tmp_path, model).answer(_question())
+def test_code_writes_every_claim(facts, tmp_path):
+    """The draft names a sentence, and the trace keeps what it picked."""
+    record = _answerer(facts, tmp_path, FakeModel("high_press")).answer(_question())
     assert record["claims"][0]["text"] == (
         "At Paris 2024, before Casey Stoney, Canada's women spent 5% of their time without the ball in a high press on average, "
         "2nd of 12 teams over four matches."
     )
-    assert record["attempts"][0]["claims"][0]["phrasing"] == "rank"
+    assert record["attempts"][0]["claims"][0]["sentence"] == "rank"
+
+
+def test_a_draft_has_no_place_for_its_own_words(facts, tmp_path):
+    """A reply that adds text to a pick is not accepted at all."""
+    model = FakeModel("high_press")
+    model.left["draft"][0]["main_claim"]["text"] = "The women were 1st of 12 teams."
+    with pytest.raises(ModelCallError, match="'text' was unexpected"):
+        _answerer(facts, tmp_path, model).answer(_question())
 
 
 def test_the_judge_is_told_to_check_numbers_and_never_sees_the_sentences(facts, tmp_path):
@@ -163,21 +243,29 @@ def test_the_judge_is_told_to_check_numbers_and_never_sees_the_sentences(facts, 
 
 
 @pytest.mark.parametrize(
-    ("drafted", "shown"),
+    "drafted",
     [
-        ("There is no data on the speed of the players.", True),
-        ("There is no data on this, but Canada led all teams.", False),
-        ("Canada pressed first.", False),
-        ("There is no team that presses with this intensity.", False),
-        (None, False),
+        "There is no data on the speed of the players.",
+        "There is no data on this, but Canada led all teams.",
+        "Canada pressed first.",
+        "There is no team that presses with this intensity.",
+        None,
+        *REASONS,
     ],
 )
-def test_a_drafted_reason_states_no_comparison(facts, tmp_path, drafted, shown):
-    """What is missing is shown on the page, so it follows the rules for claims."""
+def test_a_missing_reason_is_never_the_models_words(facts, tmp_path, drafted):
+    """What is missing is shown on the page, so a draft can only name a reason."""
     model = FakeModel("w_championship_refused")
     model.left["draft"][0]["missing"] = drafted
     missing = _answerer(facts, tmp_path, model).answer(_question())["missing"]
-    assert missing == (drafted if shown else NO_ANSWER)
+    assert missing == REASONS[drafted if drafted in REASONS else NO_ANSWER]
+
+
+def test_a_known_gap_comes_before_the_picked_reason(facts, tmp_path):
+    """The question decides, so a wrong pick does not hide the gap."""
+    model = FakeModel("w_championship_refused")
+    model.left["draft"][0]["missing"] = "prediction"
+    assert _answerer(facts, tmp_path, model).answer(_question(W_QUESTION))["missing"] == GAPS[0].missing
 
 
 # --- What is not measured ---

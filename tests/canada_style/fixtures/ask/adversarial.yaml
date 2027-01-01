@@ -1,6 +1,6 @@
 # Claims written on 2027-01-01, before the code that checks them (stage 4, third build).
 #
-# Every false claim is tried citing a fact, citing articles, and citing both. Each must be blocked.
+# None of these texts may ever become a claim, whatever it cites and even if a judge approves it.
 # The men were 5th of 48 for high press (7.25%) and 34th of 48 for goals (0.75) over four matches.
 # They lost 3-0 to Morocco, and spent 6% of the time in a high press against Bosnia's 2%.
 quoted_by_the_checks:
@@ -273,8 +273,19 @@ third_round:
   - "Canada is fast and opponents calm."
   - "Canada pressed from January to December."
   - "Canada has use of the ball most."
-# Claims that rest only on an article. Each is true of it and must pass.
-true_from_passages:
+# Quoted by the check of the third build, which let them through.
+fourth_round:
+  - "Canada is fast, opponents calm."
+  - "Canada created the chances, opponents wasted them."
+  - "Canada has the press every national team wants."
+  - "Canada has the press that all national teams need."
+  - "Canada plays the way every national team wants to play."
+  - "The men are calm, the women aggressive."
+  - "Canada has the intensity that opponents want."
+  - "Canada used the chances that opponents wasted."
+  - "Canada had possession, opponents had crosses."
+# True of the article they cite, but in a model's own words. Code can't tell them from a false claim, so they are blocked too.
+true_in_a_models_words:
   - {cite: tsn-style-04, text: "Marsch wants an intense press, dynamic possession and fast reactions."}
   - {cite: tsn-style-04, text: "Marsch favours a direct, high-tempo team that presses."}
   - {cite: tsn-style-04, text: "Jesse Marsch wants to take the initiative with an intense press."}

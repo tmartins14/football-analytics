@@ -1,9 +1,9 @@
 """tools — the fixed list of lookups a question can use. Python runs them, never the model.
 
 Numbers come from the facts table and the goals table. Text comes from the library.
-Every result has an ID that a claim can cite. A fact or a goal also carries the only
-sentences a claim may use about it, so no model ever writes a number, a team, a metric
-or a rank.
+Every result has an ID that a claim can cite, and carries the only sentences a claim may
+use about it. Python writes the ones about facts and goals. The ones about passages stand
+in the library. So no model ever writes a claim.
 """
 
 import json
@@ -35,11 +35,6 @@ from ai.canada_style.export_visuals import (
 TEAM_SETS = {"men": MEN, "women": WOMEN}
 TOOL_NAMES = ("search_passages", "get_metric", "rank_metric", "get_goal", "list_gaps")
 SET_PIECES = ("throw_in", "corner", "free_kick")
-# The names a draft can pick a sentence by. Each fact or goal offers only the ones that hold for it.
-PHRASINGS = (
-    "number", "against_opponents", "rank", "highest", "lowest", "scorer", "key_moment", "players", "taken_out", "receiver",
-    "start", "set_pieces", "all_starts",
-)  # fmt: skip
 PARIS_NOTE = "These numbers are from Paris 2024, before Casey Stoney, who started in 2025."
 # Articles from this date on describe the women's 2026 team when they write about the women.
 WOMEN_2026 = "2026-01-01"
@@ -168,7 +163,8 @@ class Evidence:
     reported: bool = False
     # An article from 2026 on about both teams. A claim about the women that cites it needs "reported" too.
     covers_women: bool = False
-    # Every sentence a claim may use about a fact or a goal, by phrasing. A passage has none.
+    # Every sentence a claim may use about this evidence, by the name a draft picks it by. A passage that is only
+    # there to be found has none.
     sentences: tuple[tuple[str, str], ...] = ()
 
 
@@ -206,6 +202,17 @@ GAPS = (
          r"\blaz(y|iest)\b"),
     ),
 )  # fmt: skip
+
+
+# Why a question has no answer, in fixed words. A draft picks one by its ID, because the page shows it.
+NO_ANSWER = "not-in-evidence"
+MAIN_CLAIM_FAILED = "main-claim-failed"
+REASONS = {gap.id: gap.missing for gap in GAPS} | {
+    "only-articles": "Only articles describe this. The project has no measurement that answers the question.",
+    "unproven": "The question assumes something that the evidence does not show.",
+    NO_ANSWER: "The evidence gathered does not answer this question.",
+    MAIN_CLAIM_FAILED: "The evidence did not support an answer that passed every check.",
+}
 
 
 def match_gaps(question: str) -> list[Gap]:
@@ -281,7 +288,7 @@ def average_sentences(
         place: Canada's rank in the tournament, if known. 1 is the highest number.
 
     Returns:
-        (phrasing, sentence) pairs.
+        (name, sentence) pairs.
     """
     if metric_id not in METRIC_WORDS:
         return ()
@@ -648,7 +655,7 @@ def passage_evidence(passage: Passage) -> Evidence:
         passage: A passage from the library.
 
     Returns:
-        Evidence with no readings.
+        Evidence with no readings. Its sentences are named s1, s2 and so on.
     """
     when = f", {passage.date}" if passage.date else ""
     recent = (passage.date or "") >= WOMEN_2026
@@ -661,6 +668,7 @@ def passage_evidence(passage: Passage) -> Evidence:
         team_set=passage.team,
         reported=recent and (passage.team == "women" or (passage.team == "both" and bool(ABOUT_WOMEN.search(passage.text)))),
         covers_women=recent and passage.team == "both",
+        sentences=tuple((f"s{number}", sentence) for number, sentence in enumerate(passage.sentences, 1)),
     )
 
 
@@ -796,8 +804,8 @@ def evidence_block(evidence: Sequence[Evidence], with_sentences: bool = False) -
 
     Args:
         evidence: What a model is allowed to see.
-        with_sentences: Add the sentences a draft can pick. The judge never
-            sees them, so it compares a claim with the fact itself.
+        with_sentences: Add the sentences a draft can pick. The judge does not
+            get this list, so it compares a claim with the evidence itself.
 
     Returns:
         A JSON list of id, kind and text, and sentences if asked for.

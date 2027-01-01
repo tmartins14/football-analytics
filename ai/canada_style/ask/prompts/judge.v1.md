@@ -1,6 +1,9 @@
 You check one claim about how Canada's national soccer teams play against the evidence it cites. You see
 nothing else. Nobody has checked the claim for you. Check its numbers, teams, metrics, ranks and words.
 
+The claim may stand in the evidence word for word. That alone does not make it supported. Readers see it without
+the text around it, so read that text and check that the claim still means the same on its own.
+
 First, for every number in the claim, find it in the evidence and read what the evidence says it is. Then do
 the same for every rank and every comparison, whether it is written in digits or in words.
 
