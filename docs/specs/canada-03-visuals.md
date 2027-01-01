@@ -83,7 +83,8 @@ A pitch with a box for Canada and an outlined box for its opponents. Box height 
 - `extract_shapes.py` reads the "Defensive Line Height & Team Length" page of each report with `pdfplumber` and stores the page number.
 - FIFA prints three unlabelled numbers per block. The working reading is width, length, line height. Settle it without Tyler:
   1. **By rule:** the third number must fall from high to mid to low block for both teams in every match.
-  2. **By eye:** the builder renders one page as an image and matches the numbers to the arrows drawn on it. The checker does the same on a different match, without being told the builder's answer.
+  2. **By eye:** the builder renders one page as an image and matches the numbers to the arrows drawn on it.
+- The builder writes `block_shapes.json` once its own two checks pass. The checker then matches the numbers to the arrows on a different match's page. If it disagrees, the stage fails and the file is removed.
 - If either check fails, do not write `block_shapes.json`. The page then hides the chart.
 - Canada's values must match `fifa_shapes` in `control_values.json`.
 - Two sets: men, over the four matches without Qatar; women, over their four Paris 2024 matches from stage 1b. Convert to a 105 × 68 m pitch and state that assumption.
