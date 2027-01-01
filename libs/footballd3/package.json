@@ -1,6 +1,6 @@
 {
   "name": "footballd3",
-  "version": "0.1.3",
+  "version": "0.1.5",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -40,6 +40,9 @@
     "./actionFeed": "./components/actionFeed/actionFeed.js",
     "./goalMouthShotPanel": "./components/goalMouthShotPanel/goalMouthShotPanel.js",
     "./playerStatCards": "./components/playerStatCards/playerStatCards.js",
-    "./highlightReel": "./components/highlightReel/highlightReel.js"
+    "./highlightReel": "./components/highlightReel/highlightReel.js",
+    "./rankStrip": "./components/rankStrip/rankStrip.js",
+    "./blockShape": "./components/blockShape/blockShape.js",
+    "./momentMap": "./components/momentMap/momentMap.js"
   }
 }
