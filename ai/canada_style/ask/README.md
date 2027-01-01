@@ -1,0 +1,64 @@
+# ask
+
+Answers questions about what Canada intends and what happened, and cites every claim. Answers are saved, so
+the public page never calls a model. The spec is `docs/specs/canada-04-ask-the-match.md`.
+
+**Status: waiting for gate A.** No model has been called. `output/answers.json` and `EVAL.md` do not exist yet.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `make canada-answers DRY_RUN=1` | Prints how many questions would run and what they could cost. Needs no key |
+| `make canada-answers` | Runs the questions. The only command that calls a model |
+| `uv run python -m ai.canada_style.ask.index` | Rebuilds `passages.jsonl` and the search index after a library change |
+| `uv run python -m ai.canada_style.ask.index "a question"` | Shows the five passages the search finds |
+| `uv run python -m ai.canada_style.ask.evaluate --release-check` | Fails until Tyler has approved every answer |
+
+Run `make canada` first. The first search downloads the embedding model (67 MB) and DuckDB's `fts` extension.
+
+## How a question is answered
+
+1. **Plan** (`answer.py`): a model picks up to six lookups from the fixed list in `tools.py`. It can't write SQL.
+2. **Gather**: Python runs them. Text comes from the library, numbers from the facts and goals tables.
+3. **Draft**: a model writes one to four claims, each with the IDs it rests on, or says what is missing.
+4. **Check** (`check.py`): code matches every number, rank and comparison word to a cited fact, and applies the
+   wording rules. A number found only in an article fails.
+5. **Judge**: a second model sees one claim and its evidence, and says whether the words go further.
+6. A failed claim gets one retry with the reasons, then it is dropped. If the first claim is dropped, the answer
+   becomes `not_measured`.
+
+`tools.py` also lists known gaps, such as pressing data for the women's 2026 team. A question that matches one
+can't be answered with a fact, whatever the model writes.
+
+## Cost
+
+- `model_calls.py` is the only code that reaches a model. It refuses until `approved_by` is `Tyler` in both
+  `questions.yaml` and `config.yaml`, and `ANTHROPIC_API_KEY` is set.
+- Before each call it adds today's logged cost (UTC) to the most the call could cost. If that passes the cap in
+  `config.yaml`, the run stops.
+- Every call is one line in `cache/ops_model_call.jsonl`. To query it:
+  `uv run python -c "import duckdb; duckdb.sql(\"select step, count(*), sum(cost_usd) from 'ai/canada_style/ask/cache/ops_model_call.jsonl' group by 1\").show()"`
+- An answer is saved under a hash of its question, evidence, prompts and models. The same hash makes no call.
+
+## Evaluation
+
+1. After gate A, `make canada-answers` runs the 20 open questions and writes `EVAL.md` and `claim_marks.yaml`.
+2. When the prompts are final, copy the hash that the dry run prints into `frozen_prompts` in `config.yaml`. The
+   next run includes the five holdouts. They run once: after that, other prompts are refused.
+3. Tyler marks each claim in `claim_marks.yaml`. Run the command again to score them. It makes no new calls.
+4. `output/answers.json` is written once all 25 have run and `expected_passages` is set. An approval in it is kept
+   only while that answer stays the same.
+
+"Right passage in the top five" searches with the question itself and no filter. It does not use the model's query.
+
+## Library
+
+`library/sources.yaml` has one entry per document. Other people's writing is a summary in fresh words with at most
+one quote of under 15 words. Match statistics are left out on purpose. Tyler's own notes are split into
+passages of up to 150 words.
+
+## Credits
+
+The number check is adapted from `reconcile.py` and the judge's prompt from `judge.v3.md` in
+[Matchproof](https://github.com/tmartins14/matchproof), MIT, Copyright (c) 2026 Tyler Martins.

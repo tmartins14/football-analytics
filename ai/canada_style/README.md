@@ -16,6 +16,7 @@ Run these from the repo root.
 | `make canada-moments` | Downloads the eight goals from StatsBomb open data, picks each key moment, rebuilds the tables and writes `output/moments.json` |
 | `uv run python -m ai.canada_style.extract_shapes` | Reads the team shape page in FIFA's reports for Canada's five men's matches into `data/team_shapes/readings.csv`, with page numbers. Run `make canada` first |
 | `uv run python -m ai.canada_style.export_visuals` | Writes `output/scorecard.json`, `output/rank_strips.json` and `output/block_shapes.json`. Run `make canada` first |
+| `make canada-answers` | Answers the evaluation questions with Claude, under a daily cap. Needs gate A. `DRY_RUN=1` only prints the estimate. See [`ask/README.md`](ask/README.md) |
 | `make canada-test` | Runs the unit tests on small fixtures, with no network |
 | `make canada-verify` | Compares four metrics with FIFA's PDFs, writes `output/fifa_check.json` and updates the manifest. Run `make canada` first |
 | `make canada-docs` | Builds the dbt docs site from the last run, including the lineage graph |
@@ -40,6 +41,7 @@ transform/marts     dim_match, dim_team, dim_metric, fct_team_match_metric, reje
                     dim_goal, fct_goal_action, fct_goal_moment
 build.py            runs the steps above           -> logs/<run_id>.jsonl, output/run_manifest.json
 verify_fifa.py      reads FIFA's PDFs (fifa_pdf.py) -> output/fifa_check.json
+ask/                library and facts table       -> ask/cache/ (in git), ask/EVAL.md, output/answers.json
 ```
 
 - **The grain** of `fct_team_match_metric` is one row per `match_id, team_id, metric_id, source_id`.
