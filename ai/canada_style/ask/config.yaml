@@ -1,0 +1,35 @@
+# Settings for `make canada-answers`, the only command that calls a model.
+#
+# Gate A. Tyler sets this to "Tyler" when he approves the library list, the models, the prices and the
+# daily cap below. The questions have their own approved_by in questions.yaml. Without both, no call is made.
+approved_by: null
+
+# Hard stop, in US dollars per UTC day. It counts the logged cost, plus the most the next call could cost.
+daily_cap_usd: 5.00
+
+models:
+  draft: {id: claude-sonnet-5-6, effort: medium}   # plans and drafts
+  judge: {id: claude-opus-5-6, effort: medium}     # sees only a claim and its evidence
+
+# The prompt file and the output limit for each step. The limit includes the model's thinking.
+steps:
+  plan: {model: draft, prompt: plan.v1, max_output_tokens: 4000}
+  draft: {model: draft, prompt: draft.v1, max_output_tokens: 6000}
+  judge: {model: judge, prompt: judge.v1, max_output_tokens: 3000}
+
+# US dollars per million tokens. A model with no price here is never called.
+prices:
+  claude-sonnet-5-6:
+    input: 2.00
+    output: 10.00
+    source: https://platform.claude.com/docs/en/about-claude/pricing
+    checked: 2027-01-01
+  claude-opus-5-6:
+    input: 4.00
+    output: 20.00
+    source: https://platform.claude.com/docs/en/about-claude/pricing
+    checked: 2027-01-01
+
+# Holdout questions stay locked while this is null. When the prompts are final, paste the hash that
+# `make canada-answers DRY_RUN=1` prints. The holdouts then run once.
+frozen_prompts: null
