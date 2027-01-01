@@ -38,6 +38,7 @@ Stages 1 to 2 built the facts table and the key moments. The page needs them as 
 - After Tyler's first look at gate B, `blockShape` and `momentMap` put the text beside the pitch on wide charts. The switch depends on the chart's width, not the window's. `momentMap` lists the steps beside the key moment too, as the mockup does, so the space is not empty.
 - The components add no outer padding, because the page supplies it. The screenshots now show each chart in a padded card on the page background.
 - After his second look, the "Key moment" and "Close second" labels in `momentMap` stay inside the pitch's lines. The label's width was a guess of 7.6 px per character, so it could run past the edge. It is now measured in the browser. The labels also keep clear of the key arrow and the badges, which moved the label in the four `moment-map-move` screenshots.
+- The tests for those label positions are now 30 small cases instead of 3. One of them passed the default 5-second limit on GitHub's runner. They check the same goals, widths and labels as before.
 
 ## Outcome
 
