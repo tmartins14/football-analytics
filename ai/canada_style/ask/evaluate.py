@@ -45,12 +45,12 @@ HOLDOUT_NAME = "holdout_run.json"
 QUESTION_COUNT = 25
 MAX_ANSWERS = 10
 
-# Guesses for the estimate, in tokens in and out. Real use is in the call log.
-TYPICAL_TOKENS = {"plan": (4_000, 800), "draft": (5_000, 1_500), "judge": (1_500, 500)}
+# Guesses for the estimate, in tokens in and out. A draft also gets the fixed sentences and the word list. Real use is in the call log.
+TYPICAL_TOKENS = {"plan": (4_000, 800), "draft": (7_000, 1_500), "judge": (2_000, 500)}
 TYPICAL_CALLS = {"plan": 1, "draft": 1.5, "judge": 3}
 MOST_CALLS = {"plan": 1, "draft": 2, "judge": 8}
 # The largest input expected for each step, for the upper figure.
-LARGEST_INPUT = {"plan": 8_000, "draft": 15_000, "judge": 5_000}
+LARGEST_INPUT = {"plan": 8_000, "draft": 17_000, "judge": 5_000}
 
 MARKS_HEADER = """\
 # Tyler marks each claim: supported: true or false. null means not marked yet.

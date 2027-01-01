@@ -1,7 +1,8 @@
 """answer — plans the lookups, gathers the evidence, drafts claims and checks them.
 
-Models choose lookups and write sentences. Python runs the lookups, checks the claims
-and decides what is kept. A saved answer is used again until its question, evidence,
+Models choose lookups, pick sentences about facts and write sentences about passages.
+Python runs the lookups, writes every sentence that holds a number, checks the claims and
+decides what is kept. A saved answer is used again until its question, evidence,
 prompts or models change.
 """
 
@@ -11,9 +12,10 @@ from collections.abc import Sequence
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
-from ai.canada_style.ask.check import Claim, check_claim, number_problems
+from ai.canada_style.ask.check import NAMES, OPPONENTS, PLAIN_WORDS, Claim, check_claim, missing_holds, write_claim
 from ai.canada_style.ask.model_calls import CACHE_DIR, ModelCaller
 from ai.canada_style.ask.tools import (
+    PHRASINGS,
     TOOL_NAMES,
     Evidence,
     Reading,
@@ -58,11 +60,19 @@ DRAFT_SCHEMA = _object(
         "status": {"type": "string", "enum": ["answered", "not_measured"]},
         "claims": {
             "type": "array",
-            "items": _object({"text": _TEXT, "evidence_ids": {"type": "array", "items": _TEXT}}),
+            "items": _object(
+                {
+                    "phrasing": {"type": "string", "enum": [*PHRASINGS, "passage"]},
+                    "text": _TEXT_OR_NULL,
+                    "evidence_ids": {"type": "array", "items": _TEXT},
+                }
+            ),
         },
         "missing": _TEXT_OR_NULL,
     }
 )
+# The words a claim about a passage may use. They are part of the message, so a draft can keep to them.
+PASSAGE_WORDS = " ".join([*sorted(PLAIN_WORDS), *sorted(NAMES | OPPONENTS)])
 JUDGE_SCHEMA = _object({"supported": {"type": "boolean"}, "problem": _TEXT_OR_NULL, "reason": _TEXT})
 
 
@@ -93,7 +103,9 @@ def evidence_to_json(evidence: Evidence) -> dict:
     Returns:
         Its fields.
     """
-    return asdict(evidence) | {"readings": [asdict(item) for item in evidence.readings], "standing": sorted(evidence.standing)}
+    return asdict(evidence) | {"readings": [asdict(item) for item in evidence.readings], "standing": sorted(evidence.standing)} | {
+        "sentences": [list(pair) for pair in evidence.sentences]
+    }
 
 
 def evidence_from_json(content: dict) -> Evidence:
@@ -106,7 +118,8 @@ def evidence_from_json(content: dict) -> Evidence:
         The evidence.
     """
     readings = tuple(Reading(**item) for item in content["readings"])
-    return Evidence(**content | {"readings": readings, "standing": frozenset(content["standing"])})
+    sentences = tuple((phrasing, text) for phrasing, text in content["sentences"])
+    return Evidence(**content | {"readings": readings, "standing": frozenset(content["standing"]), "sentences": sentences})
 
 
 def _data_block(name: str, content: object) -> str:
@@ -144,6 +157,7 @@ class Answerer:
             {
                 "question": question.text,
                 "evidence": [evidence_to_json(item) for item in evidence.values()],
+                "passage_words": PASSAGE_WORDS,
                 "prompts": [step.prompt for step in steps.values()],
                 "models": [[step.model, step.effort] for step in steps.values()],
             }
@@ -202,8 +216,9 @@ class Answerer:
         message = "\n\n".join(
             (
                 _data_block("question", question.text),
-                _data_block("evidence", evidence_block(list(evidence.values()))),
+                _data_block("evidence", evidence_block(list(evidence.values()), with_sentences=True)),
                 _data_block("known_gaps", gaps),
+                _data_block("passage_words", PASSAGE_WORDS),
             )
         )
         judged: dict[Claim, list[str]] = {}
@@ -214,10 +229,11 @@ class Answerer:
             if attempts:
                 user += "\n\n" + _data_block("earlier_attempt", attempts[-1]["claims"])
             draft = self.caller.call(question.id, "draft", user, DRAFT_SCHEMA, list(evidence))
-            claims = [Claim(item["text"], tuple(item["evidence_ids"])) for item in draft["claims"]][:MAX_CLAIMS]
+            drafted = draft["claims"][:MAX_CLAIMS]
+            claims = [write_claim(item["phrasing"], item["text"], item["evidence_ids"], evidence) for item in drafted]
             if draft["status"] == "not_measured" or not claims:
                 attempts.append({"status": "not_measured", "claims": [], "missing": draft["missing"]})
-                return "not_measured", [], self._missing(question, evidence, draft["missing"]), attempts
+                return "not_measured", [], self._missing(question, draft["missing"]), attempts
             for claim in claims:
                 if claim not in judged:
                     judged[claim] = self._check(question, claim, evidence)
@@ -225,8 +241,13 @@ class Answerer:
                 {
                     "status": "answered",
                     "claims": [
-                        {"text": claim.text, "evidence_ids": list(claim.evidence_ids), "problems": judged[claim]}
-                        for claim in claims
+                        {
+                            "phrasing": item["phrasing"],
+                            "text": claim.text,
+                            "evidence_ids": list(claim.evidence_ids),
+                            "problems": judged[claim],
+                        }
+                        for item, claim in zip(drafted, claims, strict=True)
                     ],
                     "missing": None,
                 }
@@ -235,7 +256,7 @@ class Answerer:
             if len(kept) == len(claims):
                 return "answered", kept, None, attempts
         if judged[claims[0]]:
-            return "not_measured", [], self._missing(question, evidence, MAIN_CLAIM_DROPPED), attempts
+            return "not_measured", [], self._missing(question, MAIN_CLAIM_DROPPED), attempts
         return "answered", kept, None, attempts
 
     def _check(self, question: Question, claim: Claim, evidence: dict[str, Evidence]) -> list[str]:
@@ -248,13 +269,13 @@ class Answerer:
         verdict = self.caller.call(question.id, "judge", user, JUDGE_SCHEMA, list(claim.evidence_ids))
         return [] if verdict["supported"] else [f"Judge, {verdict['problem'] or 'not supported'}: {verdict['reason']}"]
 
-    def _missing(self, question: Question, evidence: dict[str, Evidence], drafted: str | None) -> str:
-        """Say what is missing. A known gap has fixed wording, and a drafted reason may not add numbers."""
+    def _missing(self, question: Question, drafted: str | None) -> str:
+        """Say what is missing. A known gap has fixed wording, and a drafted reason keeps to the words for passages."""
         if gaps := match_gaps(question.text):
             return " ".join(gap.missing for gap in gaps)
-        if not drafted or number_problems(drafted, list(evidence.values()))[0]:
-            return NO_ANSWER
-        return drafted
+        if drafted == MAIN_CLAIM_DROPPED or (drafted and missing_holds(drafted)):
+            return drafted
+        return NO_ANSWER
 
 
 def receipts(record: dict, claim: dict) -> list[dict]:

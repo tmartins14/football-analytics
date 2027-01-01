@@ -11,7 +11,7 @@ import pytest
 import yaml
 
 from ai.canada_style.ask import evaluate, model_calls
-from ai.canada_style.ask.answer import Answerer, Question
+from ai.canada_style.ask.answer import NO_ANSWER, Answerer, Question
 from ai.canada_style.ask.evaluate import EvaluationError
 from ai.canada_style.ask.index import Library, Passage
 from ai.canada_style.ask.model_calls import (
@@ -131,10 +131,53 @@ def test_answer_falls_when_its_main_claim_does(facts, tmp_path):
 def test_judge_can_drop_a_later_claim(facts, tmp_path):
     """The main claim stays, and each claim is judged once across both drafts."""
     model = FakeModel("second_claim_dropped")
-    record = _answerer(facts, tmp_path, model).answer(_question())
+    passage = Passage("press-01", "press", "Press", "", "The coach wants the women to press.", "https://example.com", "TSN", None, "women", "press", None)
+    record = _answerer(facts, tmp_path, model, [passage]).answer(_question())
     assert record["status"] == "answered"
     assert len(record["claims"]) == 1
     assert [request.step.name for request in model.requests].count("judge") == 2
+
+
+def test_code_writes_every_claim_about_a_fact(facts, tmp_path):
+    """The draft names a sentence. Words it adds to a fact are never used, and the trace keeps what it picked."""
+    model = FakeModel("high_press")
+    [claim] = model.left["draft"][0]["claims"]
+    claim["text"] = "The women were 1st of 12 teams."
+    record = _answerer(facts, tmp_path, model).answer(_question())
+    assert record["claims"][0]["text"] == (
+        "At Paris 2024, before Casey Stoney, Canada's women spent 5% of their time without the ball in a high press on average, "
+        "2nd of 12 teams over four matches."
+    )
+    assert record["attempts"][0]["claims"][0]["phrasing"] == "rank"
+
+
+def test_the_judge_is_told_to_check_numbers_and_never_sees_the_sentences(facts, tmp_path):
+    """Otherwise it would compare the claim with itself."""
+    model = FakeModel("high_press")
+    _answerer(facts, tmp_path, model).answer(_question())
+    draft, judge = model.requests[1:]
+    assert '"sentences"' in draft.user and '"sentences"' not in judge.user
+    assert "already been matched" not in judge.step.prompt
+    for word in ("wrong_number", "wrong_team", "wrong_rank", "wrong_metric", "wrong_comparison"):
+        assert word in judge.step.prompt
+
+
+@pytest.mark.parametrize(
+    ("drafted", "shown"),
+    [
+        ("There is no data on the speed of the players.", True),
+        ("There is no data on this, but Canada led all teams.", False),
+        ("Canada pressed first.", False),
+        ("There is no team that presses with this intensity.", False),
+        (None, False),
+    ],
+)
+def test_a_drafted_reason_states_no_comparison(facts, tmp_path, drafted, shown):
+    """What is missing is shown on the page, so it follows the rules for claims."""
+    model = FakeModel("w_championship_refused")
+    model.left["draft"][0]["missing"] = drafted
+    missing = _answerer(facts, tmp_path, model).answer(_question())["missing"]
+    assert missing == (drafted if shown else NO_ANSWER)
 
 
 # --- What is not measured ---
@@ -311,6 +354,14 @@ def test_scores_and_answers_follow_the_contract(all_answers):
     assert len(content["answers"]) == 9
     assert not holdouts & {answer["question_id"] for answer in content["answers"]}
     assert {answer["approved_by"] for answer in content["answers"]} == {None}
+
+
+def test_number_score_counts_a_claim_python_did_not_write(all_answers):
+    """Every number in this claim is in the fact, and the claim is false. The score may not read 100%."""
+    questions, records = all_answers
+    claim = records["e6"]["claims"][0] | {"text": "At Paris 2024, before Casey Stoney, the women ranked first, over four matches."}
+    scores = _scores(questions, records | {"e6": records["e6"] | {"claims": [claim]}})
+    assert scores[1].value < 1 and not scores[1].met
 
 
 def test_approval_survives_only_an_unchanged_answer(all_answers):

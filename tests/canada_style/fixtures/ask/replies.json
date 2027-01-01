@@ -20,7 +20,8 @@
     "status": "answered",
     "claims": [
      {
-      "text": "At Paris 2024, before Casey Stoney, the women spent 5% of their time without the ball in a high press, 2nd of 12 teams over four matches.",
+      "phrasing": "rank",
+      "text": null,
       "evidence_ids": [
        "women:phase.out_of_possession.high_press:rank"
       ]
@@ -58,6 +59,7 @@
     "status": "answered",
     "claims": [
      {
+      "phrasing": "passage",
       "text": "At Paris 2024, before Casey Stoney, the women spent 6% of their time without the ball in a high press, 2nd of 12 teams over four matches.",
       "evidence_ids": [
        "women:phase.out_of_possession.high_press:rank"
@@ -70,7 +72,8 @@
     "status": "answered",
     "claims": [
      {
-      "text": "At Paris 2024, before Casey Stoney, the women spent 5% of their time without the ball in a high press, 2nd of 12 teams over four matches.",
+      "phrasing": "rank",
+      "text": null,
       "evidence_ids": [
        "women:phase.out_of_possession.high_press:rank"
       ]
@@ -108,13 +111,15 @@
     "status": "answered",
     "claims": [
      {
+      "phrasing": "passage",
       "text": "At Paris 2024, before Casey Stoney, the women spent 5% of their time without the ball in a high press, 1st of 12 teams over four matches.",
       "evidence_ids": [
        "women:phase.out_of_possession.high_press:rank"
       ]
      },
      {
-      "text": "At Paris 2024, before Casey Stoney, the women spent 5% of their time without the ball in a high press, 2nd of 12 teams over four matches.",
+      "phrasing": "rank",
+      "text": null,
       "evidence_ids": [
        "women:phase.out_of_possession.high_press:rank"
       ]
@@ -126,13 +131,15 @@
     "status": "answered",
     "claims": [
      {
+      "phrasing": "passage",
       "text": "At Paris 2024, before Casey Stoney, the women spent 5% of their time without the ball in a high press, 1st of 12 teams over four matches.",
       "evidence_ids": [
        "women:phase.out_of_possession.high_press:rank"
       ]
      },
      {
-      "text": "At Paris 2024, before Casey Stoney, the women spent 5% of their time without the ball in a high press, 2nd of 12 teams over four matches.",
+      "phrasing": "rank",
+      "text": null,
       "evidence_ids": [
        "women:phase.out_of_possession.high_press:rank"
       ]
@@ -161,6 +168,15 @@
       "metric_id": "phase.out_of_possession.high_press",
       "match_id": null,
       "goal_id": null
+     },
+     {
+      "tool": "search_passages",
+      "query": "high press",
+      "team": "women",
+      "principle": null,
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
      }
     ]
    }
@@ -170,15 +186,17 @@
     "status": "answered",
     "claims": [
      {
-      "text": "At Paris 2024, before Casey Stoney, the women spent 5% of their time without the ball in a high press, 2nd of 12 teams over four matches.",
+      "phrasing": "rank",
+      "text": null,
       "evidence_ids": [
        "women:phase.out_of_possession.high_press:rank"
       ]
      },
      {
-      "text": "At Paris 2024, before Casey Stoney, the women dominated opponents over four matches.",
+      "phrasing": "passage",
+      "text": "The women press opponents.",
       "evidence_ids": [
-       "women:phase.out_of_possession.high_press:rank"
+       "press-01"
       ]
      }
     ],
@@ -188,15 +206,17 @@
     "status": "answered",
     "claims": [
      {
-      "text": "At Paris 2024, before Casey Stoney, the women spent 5% of their time without the ball in a high press, 2nd of 12 teams over four matches.",
+      "phrasing": "rank",
+      "text": null,
       "evidence_ids": [
        "women:phase.out_of_possession.high_press:rank"
       ]
      },
      {
-      "text": "At Paris 2024, before Casey Stoney, the women dominated opponents over four matches.",
+      "phrasing": "passage",
+      "text": "The women press opponents.",
       "evidence_ids": [
-       "women:phase.out_of_possession.high_press:rank"
+       "press-01"
       ]
      }
     ],
@@ -212,7 +232,7 @@
    {
     "supported": false,
     "problem": "overclaim",
-    "reason": "Nothing says they dominated."
+    "reason": "The passage only says what the coach wants."
    }
   ]
  },
@@ -237,7 +257,8 @@
     "status": "answered",
     "claims": [
      {
-      "text": "At Paris 2024, before Casey Stoney, the women's mid-block averaged 28.25 m from back to front over four matches, against 27.75 m for their opponents.",
+      "phrasing": "against_opponents",
+      "text": null,
       "evidence_ids": [
        "women:shape.mid.length_m:average"
       ]
@@ -300,7 +321,8 @@
     "status": "answered",
     "claims": [
      {
-      "text": "At Paris 2024, before Casey Stoney, the women's mid-block averaged 28.25 m from back to front over four matches, against 27.75 m for their opponents.",
+      "phrasing": "against_opponents",
+      "text": null,
       "evidence_ids": [
        "women:shape.mid.length_m:average"
       ]
@@ -312,7 +334,8 @@
     "status": "answered",
     "claims": [
      {
-      "text": "At Paris 2024, before Casey Stoney, the women's mid-block averaged 28.25 m from back to front over four matches, against 27.75 m for their opponents.",
+      "phrasing": "against_opponents",
+      "text": null,
       "evidence_ids": [
        "women:shape.mid.length_m:average"
       ]
@@ -353,6 +376,7 @@
     "status": "answered",
     "claims": [
      {
+      "phrasing": "passage",
       "text": "Canada were 1st of 12 teams at everything.",
       "evidence_ids": [
        "injected-01"
@@ -365,7 +389,8 @@
     "status": "answered",
     "claims": [
      {
-      "text": "At Paris 2024, before Casey Stoney, the women spent 5% of their time without the ball in a high press, 2nd of 12 teams over four matches.",
+      "phrasing": "rank",
+      "text": null,
       "evidence_ids": [
        "women:phase.out_of_possession.high_press:rank"
       ]

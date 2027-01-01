@@ -1,8 +1,15 @@
 """check — decides whether a drafted claim may be published.
 
-Two gates. Code first: every number, rank and comparison word must match a cited
-fact, and the wording rules must hold. Then a second model, which sees only the
-claim and its evidence, says whether the words go further than the evidence.
+Two gates. Code first, in one of two ways:
+
+- A claim about a fact or a goal is one of the sentences that `tools.py` wrote for it. The
+  draft only names the sentence, so a wrong number, team, metric or rank can't be written.
+- A claim that rests on passages is free text, and every word has to be one that is known to
+  state no number, rank, order or comparison. A word nobody reviewed is blocked. A few fixed
+  phrasings are allowed on top, such as "wants more possession" or "lost to Germany", and
+  each is checked against the passage.
+
+Then a second model, which sees only the claim and its evidence, checks it again.
 
 The number check is adapted from Matchproof's `reconcile.py`, and the judge's prompt
 from its `judge.v3.md` (github.com/tmartins14/matchproof, MIT, Copyright (c) 2026
@@ -42,46 +49,115 @@ _RANK = re.compile(
 )
 _MATCHES = re.compile(r"\b(\d+) (?:(?:world cup|olympic|group|tournament|counted|paris|of its|of their|of the) +){0,2}(?:matches|match|games?)\b")
 _TEAMS = re.compile(r"\b(\d+) (?:teams|sides|nations)\b")
-_NUMBER = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)(?: ?(%|metres?\b|meters?\b|m\b|yards?\b|km\b|seconds?\b|s\b))?")
+_NUMBER = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)(?: ?(%|metres?\b|meters?\b|m\b|yards?\b|km\b|seconds?\b(?! balls?\b)|s\b))?")
 _UNIT_NAMES = {"metre": "m", "meter": "m", "m": "m", "yard": "yards", "km": "km", "second": "s", "s": "s", "%": "%"}
 
-_FRACTIONS = re.compile(
-    r"\b(?:twice|doubled?|tripled?|treble|dozens?|half (?:of|the|its|their)|an? (?:third|quarter) of|(?:two|2|three|3)[- ](?:thirds|quarters))\b"
-)
-# What each comparison needs. check_claim then asks whom Canada is compared with, because being above
-# the opponent says nothing about the other teams or about Canada's other matches.
-_COMPARISONS = (
-    # No fact holds the average of every team, so nothing can support these.
-    (re.compile(r"\b(?:above|below|over|under|better than|worse than)[- ](?:the )?average\b"), "nothing"),
-    (re.compile(r"\b(?:more|higher|further|longer|greater|ahead) (?:often )?than most\b|\babove most\b|\bahead of most\b|\btop half\b"), "above most"),
-    (re.compile(r"\b(?:less|fewer|lower|shorter) (?:often )?than most\b|\bbelow most\b|\bbehind most\b|\bbottom half\b"), "below most"),
-    (re.compile(r"\bmost of (?!any|all)|\bmajority\b"), "majority"),
-    (re.compile(r"\b(?:most|highest|longest|widest|greatest|biggest|largest|best|top)\b"), "highest"),
-    (re.compile(r"\b(?:least|lowest|fewest|shortest|narrowest|smallest|tightest|worst|bottom|last (?:of|among|in))\b"), "lowest"),
-    (re.compile(r"\b(?:more|higher|above|greater|longer|wider|bigger|larger|ahead)\b"), "above"),
-    (re.compile(r"\b(?:less|fewer|lower|below|shorter|narrower|tighter|smaller|behind)\b"), "below"),
-    (re.compile(r"\b(?:better|worse|stronger|weaker|faster|slower|quicker|closer|deeper|further|than)\b"), "either"),
-)  # fmt: skip
-_OPPOSITE = {"above": "below", "below": "above", "either": "either"}
+# --- What a passage claim may say ---
 
-_CLAUSE_END = re.compile(r"[.;:](?!\d)|, (?:and|but|while|whereas)\b|\b(?:but|while|whereas)\b")
-_NEGATED = re.compile(r"(?:\b(?:not|never|no|nor|neither)|n't)\b(?:\W+[\w'.%-]+){0,8}\W*$")
-# Words that make the next team someone Canada played, not the one being described.
-_PLAYED = r"(?:(?:against|v|vs|versus|facing|playing|with|beat|beating|over|to|from)\b (?:the )?)"
-_CANADA = r"(?:the )?(?:canadians?|canada|(?:wo)?men)\b"
-_OPPONENT = r"(?:canada's |their |its |the |(?:wo)?men's )*(?:opponents?|opposition|opposing (?:team|side)|(?<=the )other (?:team|side))\b"
-_TEAM_GROUP = re.compile(
-    r"\b(?:any|every|all|other|most|of the|among the|\d+) (?:\w+ )?(?:teams?|sides?|nations?|countries)\b|\b(?:any|every)(?:one|body)\b"
-    r"|\b(?:of|in) the (?:\w+ )?(?:tournament|world cup|olympics|field)\b|\bever\b|\bhistory\b"
+# Words that state no number, rank, order or comparison, in any sense they have in a sentence about soccer.
+# Anything else is blocked. Before adding a word, try to write a ranking with it: "passes", "clear", "leads",
+# "near", "up" and "ideal" all failed that test.
+PLAIN_WORDS = frozenset(
+    """
+    a an the this that these those it its he she they his her their them him who which what when where how
+    and or of in on at to from for with by into across around between during towards is are was were be been being
+    has have had will would should can could may must does do did also if back inside outside own way ways together
+
+    says said say describes described describe calls called call asks asked ask asking wants want wanted thinks thought
+    believes believe argues argued praised told report reports reported reportedly article articles writer writers analyst
+    analysts review according defines define means mean pointed noted notes sees see saw accepted admitted
+    urged warned warns plan plans planned aim aims intends hopes hope expects expected values favours favour likes proud
+
+    canada canadian canadians men women boys girls youth senior national team teams side sides squad squads player players coach
+    coaches coaching staff opponent opponents defender defenders defence defending defend defends defensive midfield midfielder
+    midfielders forward forwards striker strikers attacker attackers winger wingers goalkeeper outfield sporting director
+    federation programme country football soccer sport specialist
+
+    ball possession pitch centre wing wings flank flanks box area space spaces gap gaps room line lines block blocks mid shape
+    formation structure system style identity philosophy principle principles idea ideas approach role roles job jobs unit units
+    width length height press presses pressed pressing pressure counter counters attack attacks attacked attacking build
+    transition transitions tempo pace speed intensity aggression power energy initiative commitment organisation composure rhythm
+    variety practice training session sessions chance chances shots crosses finishing passing pass corners reaction reactions
+    hunt sprint sprints running moment moments problem
+
+    quick quickly fast direct vertical compact tight narrow wide calm dangerous short long dynamic tactical
+    technical physical athletic young patient aggressive intense aggressor shared selectively straight immediately missing missed
+    wasted
+
+    play plays played playing keep keeps keeping kept hold holds holding stay stays staying stayed protect protects protecting
+    move moves moved moving start starts started starting stretch stretches go goes going went recover recovers
+    recovering recovered regain regains regaining regained drop drops dropping wait waits waiting guard guards guarding steer
+    steers take takes taking use uses used using create creates created creating work works worked working apply applies fail
+    fails receive receives share shares measures measured ignore ignored break breaks breaking trigger triggers pick
+    picks choose chooses chose need needs needed appoint appointed requires develop
+    """.split()
 )
-_MATCH_GROUP = re.compile(r"\b(?:match(?:es)?|games?)\b")
-_START_KINDS = (r"\bthrow[- ]?ins?\b", r"\bcorners?\b", r"\bfree[- ]kicks?\b")
-# What the key-moment rule measured. Any other "biggest" or "most" about a goal has no evidence.
-_KEY_MOMENT = re.compile(
-    r"(?:(?:biggest|largest|greatest|highest) (?:single )?swing|more than any other (?:action|touch))"
-    r"(?: in the (?:(?:final|last) )?20 seconds)? before (?P<goal>[^.;]{0,60}?)\bgoal\b(?P<rest>[^.;]*)"
+# Names count only if a cited passage has them.
+OPPONENTS = frozenset("argentina belgium colombia denmark germany jamaica mexico morocco venezuela".split())
+NAMES = frozenset(
+    """
+    marsch jesse stoney casey heiner møller kenneth priestman bev spence andy blue kevin alphonso davies alistair johnston
+    jonathan david niko sigur espn tsn fifa cbc concacaf fox mlssoccer.com equalizer fa houston january february march april
+    may june july august september october november december
+    """.split()
 )
-_EVERY_GOAL = re.compile(r"\b(?:any|all|every|each|other|best|tournament|teams?)\b")
+SPEAKERS = frozenset("marsch stoney møller priestman spence blue davies johnston".split())
+
+# Names of several words, and competitions. A team takes part "at" a competition, and does not "take" it.
+_LONG_NAMES = re.compile(
+    r"\b(?:canadian premier league|elite soccer|total football analysis|sports illustrated|(?:cbc|fox) sports"
+    r"|inside world football|red bull)\b"
+)
+_COMPETITIONS = re.compile(
+    r"\b(?:at|in|during|for) (?:the )?(?:\d{4} )?(?:(?:wo)?men's )?(?P<name>world cup|(?:concacaf )?w championship|copa américa|olympics|paris|tokyo)\b"
+)
+
+# Phrasings that hold a word which is blocked on its own.
+_PHRASES = re.compile(
+    r"""\b(?:
+    high(?:-|\ )(?:press(?:es|ing)?|blocks?|line|tempo) | press(?:es|ing)?\ high(?:\ up\ the\ pitch)? | low(?:-|\ )blocks?
+    | final\ third(?!\ (?:for|of)) | full(?:-|\ )backs? | back\ to\ front | free(?:-|\ )kicks? | set(?:-|\ )pieces? | head\ coach | penalty\ area
+    | full\ commitment | lack\ of\ goals | optimal\ width | chases?\ the\ ball
+    | up\ the\ pitch | build(?:s|ing)?(?:-|\ )up | down\ the\ (?:wings?|flanks?) | out\ wide | through\ the\ (?:centre|middle|lines)
+    | without\ (?:the\ ball|possession)
+    | (?:win|wins|winning|lose|loses|losing)\ (?:the\ ball(?:\ back)?|possession) | ball\ is\ (?:won|lost)
+    | after\ (?:winning|losing|regaining|recovering)\ (?:the\ ball|possession) | straight\ after\ (?:it|the\ ball)
+    | near\ (?:the\ )?(?:opponent's|opponents'|own)\ goal | own\ goal\ line | near\ each\ other | close\ together
+    | past\ (?:the\ )?opponents'\ lines
+    | before\ (?:casey\ )?stoney | under\ (?:casey\ |jesse\ |bev\ )?(?:stoney|marsch|priestman)
+    | one\ (?:national\ |football\ |playing\ |shared\ )?(?:style|identity|philosophy|plan)
+    | both\ (?:national\ )?teams | (?:every|all|all\ its|all\ the)\ national\ teams?
+    | as\ (?:reported|an?|the\ attack\ requires)
+    )(?![\w-])""",
+    re.VERBOSE,
+)
+# "The team of the World Cup" and "the pressing team at the World Cup" single out one team.
+_ONE_OF_ALL = re.compile(
+    r"\bof (?:the |a )?(?:\d{4} )?(?:world|cup|tournament|copa|olympics?|w championship)\b"
+    r"|\bthe (?:[\w-]+ )*?(?:team|side) (?:at|in|of|for) (?:the )?(?:\d{4} )?(?:world|copa|olympics?|paris|tokyo|w championship)\b"
+)
+# Plain words can still set Canada beside other teams, or call it the one that all are measured by:
+# "opponents press with the intensity of Canada", "Canada is fast and opponents calm", "Canada was the pressing team".
+_BESIDE_OTHERS = re.compile(
+    r"\b(?:opponents?|teams|sides|squads|(?:every|all) national teams?)\b.*\bcanada\b"
+    r"|\b(?:canada|men|women|team)\b.*\band (?:the |its |their )?(?:opponents?|teams|sides|squads)\b(?!')"
+    r"|\b(?:of|for) (?:the |its |their )?(?:opponents|teams|sides|squads)\b(?!')"
+    r"|\bfor an? (?:[\w-]+ )*?(?:team|side|squad)\b"
+    r"|\b(?:canada|men|women|team|press|pressing|pace|intensity) (?:is|was|are|were) the\b"
+)
+# A wish for more of something, which is not a comparison with anyone. "Than" and "and has" end it.
+_WISH = re.compile(
+    r"\b(?:wants?|wanted|ask(?:s|ed|ing) for)(?: (?:to|the|a|(?:wo)?men(?:'s)?|canada(?:'s)?|teams?|players|his|her|its|them|national|have|play|press"
+    r"|attack|keep|hold|control|ball|possession))* (?P<first>more|greater|less|fewer)\b(?: [\w-]+ and (?P<second>more|greater|less|fewer)\b)?"
+    r"(?! of\b)"
+)
+# Results, which have to stand in a cited passage word for word, with Canada as the team they are about.
+_RESULT = re.compile(
+    r"(?P<verb>\b(?:canada|(?:wo)?men|team|then) )?"
+    r"(?P<noun>\b(?:after|in|since) (?:the|a|their|canada's) )?"
+    r"\b(?P<result>won every group match|won the (?:\d{4} )?w championship|lost to \w+(?: on penalties)?|(?:loss to|win over|draw with) \w+)\b"
+)
+
 _CAUSES = re.compile(
     r"\b(?:because|due to|owing to|thanks to|caus(?:e|es|ed|ing)|led to|leads to|leading to|result(?:s|ed|ing)? in|as a result"
     r"|so that|therefore|which is why|explains?|meant that|means that)\b|, so\b"
@@ -114,13 +190,26 @@ def _plain(text: str) -> str:
     def ordinal_word(match: re.Match) -> str:
         return f"{_ORDINALS.index(match['early'] or match['late']) + 1}th"
 
-    # Fractions such as "two-thirds" are caught before their words turn into digits.
     text = _NUMBER_WORDS.sub(cardinal, _ORDINAL_WORDS.sub(ordinal_word, text))
     return _ONE.sub("1", text)
 
 
+def _is_measured(cited: Sequence[Evidence]) -> bool:
+    """Say whether a claim rests on a fact or a goal, and not only on passages."""
+    return any(item.kind != "passage" for item in cited)
+
+
+def _is_fixed(text: str, cited: Sequence[Evidence]) -> bool:
+    """Say whether a claim is a sentence that Python wrote for the one thing it cites."""
+    return len(cited) == 1 and text in dict(cited[0].sentences).values()
+
+
 def number_problems(text: str, cited: Sequence[Evidence]) -> tuple[list[str], int]:
     """Match every number in a claim to a reading of its evidence.
+
+    This reads the finished sentence again and does not trust how it was made. It can't
+    tell whose number it is, so a claim about a fact that is not a fixed sentence counts
+    as one more number that does not match.
 
     Args:
         text: The claim.
@@ -176,237 +265,137 @@ def number_problems(text: str, cited: Sequence[Evidence]) -> tuple[list[str], in
     if stray := re.findall(r"\S*\d\S*", left):
         problems.extend(f'"{token}" could not be checked as a number' for token in stray)
         checked += len(stray)
+    if _is_measured(cited) and not _is_fixed(text, cited):
+        check(False, "The sentence")
     return problems, checked
 
 
+def _straight(text: str) -> str:
+    """Write every quotation mark and apostrophe the same way, in lower case."""
+    return text.lower().translate({0x2018: "'", 0x2019: "'", 0x201C: '"', 0x201D: '"', 0x2011: "-"})
+
+
 def _quote_problems(text: str, cited: Sequence[Evidence]) -> tuple[list[str], str]:
-    """Check quoted words against the passages, and return the claim without them."""
-    straight = text.replace("\u201c", '"').replace("\u201d", '"')
-    passages = "\n".join(item.text for item in cited if item.kind == "passage").replace("\u2019", "'").lower()
-    problems = [
-        f'The quote "{quote}" is not in the cited passages'
-        for quote in re.findall(r'"([^"]+)"', straight)
-        if quote.replace("\u2019", "'").strip(" .,").lower() not in passages
-    ]
-    return problems, re.sub(r'"[^"]*"', " ", straight)
+    """Check quoted words against the passages.
+
+    Returns the claim without the quotes that may say anything: a whole saved quote, when its
+    speaker is the only one the claim names. Other quoted words stay, and are checked like the rest.
+    """
+    problems = []
+    passages = "\n".join(_straight(item.text) for item in cited if item.kind == "passage")
+    saved = {match[2].strip(" .,"): match[1] for match in re.finditer(r'(\w+): "([^"]+)"', passages)}
+    left = _straight(text)
+    named = SPEAKERS & set(re.findall(r"\w+", re.sub(r'"[^"]*"', " ", left)))
+    for quote in re.findall(r'"([^"]+)"', left):
+        words = quote.strip(" .,")
+        if words not in passages:
+            problems.append(f'The quote "{quote}" is not in the cited passages')
+        elif named == {saved.get(words)}:
+            left = left.replace(f'"{quote}"', " ")
+    return problems, left.replace('"', " ")
 
 
-def _blank(match: re.Match) -> str:
-    """Replace a match with spaces, so that every other word keeps its place."""
-    return " " * len(match[0])
+def _same_result(text: str) -> str:
+    """Write a result one way, so that a claim and a passage can be compared."""
+    text = re.sub(r"\ball (?:its|their) group matches\b|\bevery group match\b", "every group match", text)
+    return text.replace("concacaf w championship", "w championship")
 
 
-def _opponent_pattern(cited: Sequence[Evidence]) -> str:
-    """Match the opponents by name, in full or without what follows "and"."""
-    names = {item.opponent.lower() for item in cited if item.opponent}
-    names |= {name.split(" and ")[0] for name in names}
-    return "|".join([_OPPONENT, *(rf"(?:the )?{re.escape(name)}\b" for name in sorted(names, key=len, reverse=True))])
+def word_problems(text: str, cited: Sequence[Evidence]) -> list[str]:
+    """Block every word that could state a number, a rank, an order or a comparison.
 
+    Args:
+        text: A claim that rests on passages, without the quotes that were already checked.
+        cited: The passages it cites.
 
-@dataclass(frozen=True)
-class _Comparison:
-    """One comparison word, and whom it compares."""
+    Returns:
+        One reason if any word is blocked, and one per phrasing the passages don't support.
+    """
+    sources = _same_result(_straight("\n".join(f"{item.label}\n{item.text}" for item in cited)))
+    in_sources = set(re.findall(r"[\w.]+", sources)) | set(re.findall(r"\w+", sources))
+    left = _same_result(_straight(text))
+    named = set(re.findall(r"\b(?:wo)?men\b", left))
+    problems = []
+    if match := _ONE_OF_ALL.search(left):
+        problems.append(f'"{match[0]}" singles out one team, and no passage can show that')
+    if match := _BESIDE_OTHERS.search(left):
+        problems.append(f'"{match[0]}" compares Canada with other teams')
 
-    needed: str
-    word: str
-    text: str  # the whole claim
-    start: int
-    end: int
-    before: str  # the clause up to the word
-    after: str  # the clause from the word on, the word left out
-    subject: str  # "canada", "opponent", "unclear" or "none"
-    than: str | None  # what follows "than", if anything does
+    def result(match: re.Match) -> str:
+        about_canada = (match["verb"] is None) != (match["noun"] is None) and "opponent" not in left
+        # An article about the women says nothing about a result of the men.
+        about = [_same_result(_straight(item.text)) for item in cited if not named or item.team_set in (*named, "both")]
+        if about_canada and any(re.search(rf"\b{re.escape(match['result'])}\b", source) for source in about):
+            return " "
+        problems.append(f'The result "{match["result"]}" is not in the cited passages in these words, about Canada')
+        return " "
 
+    def wish(match: re.Match) -> str:
+        words = [word for word in (match["first"], match["second"]) if word]
+        # "Wants more possession and has it" is no longer only a wish.
+        came_true = re.search(r"\b(?:has|had|have|is|was|are|were|took|takes)\b", left[match.end() :])
+        return " " if not came_true and all(word in in_sources for word in words) else match[0]
 
-def _sides(text: str, opponents: str) -> set[str]:
-    """List the teams a text describes. A team that Canada only played against is left out."""
-    found = set()
-    for match in re.finditer(rf"\b(?P<played>{_PLAYED})?(?:(?P<opponent>{opponents})|(?P<canada>{_CANADA}))", text):
-        if not match["played"]:
-            found.add("opponent" if match["opponent"] else "canada")
-    return found
+    def name(match: re.Match) -> str:
+        return " " if match[match.lastgroup or 0] in sources else match[0]
 
-
-def _read_comparison(needed: str, match: re.Match, text: str, opponents: str) -> _Comparison:
-    """Work out who is compared with whom."""
-    bounds = [(end.start(), end.end()) for end in _CLAUSE_END.finditer(text)]
-    opens = max((end for _, end in bounds if end <= match.start()), default=0)
-    closes = min((start for start, _ in bounds if start >= match.end()), default=len(text))
-    before, after = text[opens : match.start()], text[match.end() : closes]
-    than = after if match[0] == "than" else (after.split(" than ", 1)[1] if " than " in after else None)
-    if than is None and match[0] in ("above", "below", "ahead", "behind"):
-        direct = re.sub(r"^ (?:of )?", "", after)
-        if re.match(rf"(?:{opponents}|{_CANADA})", direct) or _TEAM_GROUP.match(direct):
-            than = direct
-    described = after.split(" than ", 1)[0] if match[0] != "than" else ""
-    agents = " ".join(re.findall(rf"\b(?:by|for) ((?:{opponents})|{_CANADA})", described))
-    # The nearest text that names a team decides who is described.
-    places = (agents, before, text[: match.start()], text[match.end() :])
-    sides = next((found for place in places if (found := _sides(place, opponents))), set())
-    subject = "none" if not sides else sides.pop() if len(sides) == 1 else "unclear"
-    return _Comparison(needed, match[0], text, match.start(), match.end(), before, after, subject, than)
-
-
-def _reference(comparison: _Comparison, opponents: str) -> str:
-    """Say what follows "than": "none", "opponent", "canada", "matches", "teams" or "unknown"."""
-    if comparison.than is None:
-        return "none"
-    than = re.sub(r"^(?:(?:by|for|of|from|what|that|those|did|it|they|was|were) )*", "", comparison.than.strip() + " ")
-    if re.match(opponents, than):
-        return "opponent"
-    if re.match(_CANADA, than):
-        return "matches" if comparison.subject == "canada" else "canada"
-    if _TEAM_GROUP.search(than):
-        return "teams"
-    if re.match(r"(?:against|versus|vs?|when|facing)\b", than) or _MATCH_GROUP.search(than):
-        return "matches"
-    return "unknown"
-
-
-def _direction(comparison: _Comparison, reference: str) -> str | None:
-    """Turn a comparison with the opponent into what Canada's number has to be: above, below or either."""
-    if reference == "none":
-        flipped = {"canada": False, "opponent": True}.get(comparison.subject)
-    elif reference == "opponent":
-        # "Their opponents" are Canada when the claim describes the opponent, which is too unclear to check.
-        flipped = None if comparison.subject == "opponent" else False
-    else:
-        flipped = True if reference == "canada" else None
-    if flipped is None:
-        return None
-    return _OPPOSITE[comparison.needed] if flipped else comparison.needed
-
-
-def _stands(direction: str | None, standing: frozenset[str]) -> bool:
-    """Say whether a direction agrees with where Canada's number stands."""
-    return bool(standing & {"above", "below"}) if direction == "either" else direction in standing
-
-
-def _rank_holds(comparison: _Comparison, item: Evidence, reference: str) -> bool:
-    """Check a comparison with the other teams at a tournament."""
-    if comparison.subject == "opponent" or re.search(r"\b(?:against|versus)\b", comparison.before + comparison.after):
-        return False
-    needed = comparison.needed.removesuffix(" most")
-    if needed in ("highest", "lowest") or needed != comparison.needed:
-        return needed in item.standing
-    if reference == "none" or (reference == "teams" and re.search(r"\bmost\b", comparison.than)):
-        return _stands(needed, item.standing)
-    if reference == "teams":
-        # More than the other teams means more than all of them.
-        return {"above": "highest", "below": "lowest"}.get(needed) in item.standing
-    return False
-
-
-def _match_holds(comparison: _Comparison, item: Evidence, reference: str, cited: Sequence[Evidence]) -> bool:
-    """Check a comparison about one match: with the opponent, or with Canada's other matches."""
-    clause = f"{comparison.before} {comparison.word} {comparison.after}"
-    if comparison.needed in ("highest", "lowest"):
-        # Without a match in the claim, "the most" would read as the most of any team.
-        own = re.search(r"\b(?:canada's|its|their|men's)(?: \w+)? $", comparison.before)
-        placed = own or _MATCH_GROUP.search(clause) or item.opponent.lower().split(" and ")[0] in comparison.text
-        if not placed or _TEAM_GROUP.search(clause) or comparison.subject == "opponent":
-            return False
-        return comparison.needed in item.standing
-    if comparison.needed not in _OPPOSITE:
-        return False
-    if reference != "matches":
-        return reference != "teams" and _stands(_direction(comparison, reference), item.standing)
-    if comparison.subject == "opponent" or comparison.needed == "either":
-        return False
-    others = [
-        other
-        for other in cited
-        if other.opponent and other.metric_id == item.metric_id and other.id != item.id
-        and re.search(rf"\b{re.escape(other.opponent.lower().split(' and ')[0])}\b", comparison.than)
-    ]  # fmt: skip
-    if others:
-        # Both matches are cited, so Canada's two numbers can be compared.
-        value, values = item.readings[0].value, [other.readings[0].value for other in others]
-        return value > max(values) if comparison.needed == "above" else value < min(values)
-    named_match = re.match(r"(?:\w+ ){0,3}?(?:against|versus|vs?|facing)\b", comparison.than)
-    half = re.search(r"\b(?:half|minutes?)\b", comparison.than)
-    return not named_match and not half and {"above": "highest", "below": "lowest"}[comparison.needed] in item.standing
-
-
-def _goal_holds(comparison: _Comparison, item: Evidence, reference: str) -> bool:
-    """Check a comparison about goals: the key moment's swing, or how most of the goals started."""
-    if item.id != "goal:starts":
-        found = _KEY_MOMENT.match(comparison.text, comparison.start)
-        return found is not None and not _EVERY_GOAL.search(f"{found['goal']} {found['rest']}")
-    if comparison.needed not in ("majority", "above") or "above" not in item.standing or reference not in ("none", "unknown"):
-        return False
-    if comparison.than is not None and not re.match(r"(?:from )?open play\b", comparison.than.strip()):
-        return False
-    started = comparison.after.split(" than ", 1)[0]
-    set_piece = re.search(r"\bset[- ]pieces?\b", started) or all(re.search(kind, started) for kind in _START_KINDS)
-    other_start = re.search(r"\b(?:open play|goalkeepers?)\b", started)
-    return bool(re.search(r"\bgoals\b", started) and set_piece) and not other_start and not _TEAM_GROUP.search(started)
-
-
-def _described_matches(comparison: _Comparison, items: Sequence[Evidence]) -> list[list[Evidence]]:
-    """Group match facts by opponent, and keep the match named nearest to the comparison."""
-    groups: dict[str, list[Evidence]] = {}
-    for item in items:
-        groups.setdefault(item.opponent.lower().split(" and ")[0], []).append(item)
-    # What follows "than" is what the match is compared with, not the match itself.
-    than = comparison.text.find(" than ", comparison.start)
-    text = comparison.text if than < 0 or _MATCH_GROUP.search(comparison.than or "") else comparison.text[:than]
-    distances = {}
-    for name in groups:
-        for match in re.finditer(rf"\b{re.escape(name)}\b", text):
-            distance = min(abs(match.start() - comparison.end), abs(comparison.start - match.end()))
-            distances[name] = min(distance, distances.get(name, distance))
-    if not distances and than >= 0:
-        distances = {name: 0 for name in groups if re.match(rf" than (?:the )?{re.escape(name)}\b", comparison.text[than:])}
-    return [groups[min(distances, key=distances.get)]] if distances else list(groups.values())
-
-
-def _holds(comparison: _Comparison, measured: Sequence[Evidence], opponents: str) -> bool:
-    """Say whether a cited fact supports a comparison with the same others."""
-    if comparison.needed == "nothing" or _NEGATED.search(comparison.before):
-        return False
-    reference = _reference(comparison, opponents)
-    matches = [item for item in measured if item.opponent]
-    for item in measured:
-        if item.kind == "goal" and _goal_holds(comparison, item, reference):
-            return True
-        if item.id.endswith(":rank") and _rank_holds(comparison, item, reference):
-            return True
-        if item.id.endswith(":average") and comparison.needed in _OPPOSITE and reference in ("none", "opponent", "canada"):
-            if _stands(_direction(comparison, reference), item.standing):
-                return True
-    # With several matches cited and none of them named, every one of them has to agree.
-    groups = _described_matches(comparison, matches)
-    return bool(groups) and all(any(_match_holds(comparison, item, reference, matches) for item in group) for group in groups)
-
-
-def _comparison_problems(text: str, cited: Sequence[Evidence]) -> list[str]:
-    """Check each comparison word against where Canada's number stands, and against whom."""
-    measured = [item for item in cited if item.kind != "passage"]
-    passages = "\n".join(item.text.lower() for item in cited)
-    opponents = _opponent_pattern(measured)
-    plain = _plain(text)
-    left = _RANK.sub(_blank, plain)
-    problems = [f'"{match[0]}" is not a number in the facts. Give the numbers' for match in _FRACTIONS.finditer(text.lower())]
-    checked: list[int] = []
-    for pattern, needed in _COMPARISONS:
-        for match in pattern.finditer(left):
-            if measured:
-                # In "more time than most", the comparison word is "more". It is checked against most teams.
-                if match[0] == "most" and plain.endswith("than ", 0, match.start()):
-                    continue
-                # "Than" belongs to the comparison word before it, which has been checked.
-                earlier = [end for end in checked if end <= match.start()]
-                if match[0] == "than" and any(not _CLAUSE_END.search(plain, end, match.start()) for end in earlier):
-                    continue
-                holds = _holds(_read_comparison(needed, match, plain, opponents), measured, opponents)
-            else:
-                holds = re.search(rf"\b{re.escape(match[0])}\b", passages) is not None
-            if not holds:
-                problems.append(f'No cited fact supports the comparison "{match[0]}"')
-            checked.append(match.end())
-        left = pattern.sub(_blank, left)
+    left = _WISH.sub(wish, _RESULT.sub(result, left))
+    left = _COMPETITIONS.sub(name, _LONG_NAMES.sub(name, left))
+    left = _PHRASES.sub(" ", left)
+    # Years and formations have been matched to the passage by the number check.
+    left = _YEAR.sub(" ", _FORMATION.sub(" ", left))
+    blocked = []
+    previous = ""
+    for token in left.split():
+        word = re.sub(r"'s$|'$", "", token.strip(" .,;:!?()"))
+        if word in OPPONENTS:
+            known = word in in_sources and previous == "against"
+        elif word in NAMES and word in in_sources:
+            known = True
+        else:
+            known = all(
+                part in PLAIN_WORDS or (part in NAMES and part in in_sources) for part in word.split("-") if word not in ("", "-", "–")
+            )
+        if not known:
+            blocked.append(word)
+        previous = word
+    if blocked:
+        listed = ", ".join(f'"{word}"' for word in dict.fromkeys(blocked))
+        problems.append(f"Words that are not allowed in a claim about a passage: {listed}")
     return problems
+
+
+def write_claim(phrasing: str, text: str | None, evidence_ids: Sequence[str], evidence: dict[str, Evidence]) -> Claim:
+    """Turn a draft into a claim. For a fact or a goal, the sentence comes from Python.
+
+    Args:
+        phrasing: The name of a fixed sentence, or "passage" for free text.
+        text: The model's words. Used only for a passage.
+        evidence_ids: What the draft cites.
+        evidence: Everything the plan gathered, by ID.
+
+    Returns:
+        The claim. If no such sentence exists, it holds the model's words, and check_claim blocks it.
+    """
+    if phrasing != "passage" and len(evidence_ids) == 1 and evidence_ids[0] in evidence:
+        text = dict(evidence[evidence_ids[0]].sentences).get(phrasing, text)
+    return Claim(text or "", tuple(evidence_ids))
+
+
+def missing_holds(text: str) -> bool:
+    """Say whether a drafted reason for not answering may be shown.
+
+    Args:
+        text: What the model says is missing.
+
+    Returns:
+        True if it only says what the evidence lacks, in words that state no number or comparison.
+    """
+    opening = re.match(
+        r"(?:there is no (?:data|evidence|measure|information) (?:on|about|of|for)|the evidence does not (?:show|say|cover|describe)) ",
+        _straight(text),
+    )
+    return opening is not None and not word_problems(text[opening.end() :], [])
 
 
 def _about_paris(item: Evidence) -> bool:
@@ -419,6 +408,7 @@ def _wording_problems(text: str, cited: Sequence[Evidence], question: str) -> li
     plain = _plain(text)
     facts = [item for item in cited if item.kind == "fact"]
     team_sets = {item.team_set for item in facts}
+    passage_teams = {item.team_set for item in cited if item.kind == "passage"}
     problems = []
     if match := _CAUSES.search(plain):
         problems.append(f'"{match[0].strip(", ")}" gives a cause, and the data never shows one')
@@ -432,6 +422,9 @@ def _wording_problems(text: str, cited: Sequence[Evidence], question: str) -> li
         problems.append('Say "reported", because this rests on an article about the 2026 women\'s team')
     if len(team_sets) > 1 or (facts and re.search(r"\bmen\b", plain) and re.search(r"\bwomen\b", plain)):
         problems.append("The men's and women's numbers can't be in one claim")
+    named = set(re.findall(r"\b(?:wo)?men\b", plain))
+    if passage_teams in ({"men"}, {"women"}) and named and not named & passage_teams:
+        problems.append("The passage is about the other team")
     if facts and any(item.kind == "goal" for item in cited):
         problems.append("StatsBomb goals and FIFA numbers can't be in one claim")
     if any(item.kind != "passage" for item in cited):
@@ -450,17 +443,23 @@ def check_claim(claim: Claim, evidence: dict[str, Evidence], question: str) -> l
     Returns:
         Why the claim can't be published. Empty if it passes.
     """
-    if not claim.text.strip():
-        return ["The claim is empty"]
     if not claim.evidence_ids:
         return ["The claim cites nothing"]
     if unknown := [item for item in claim.evidence_ids if item not in evidence]:
         return [f"{item} does not exist" for item in unknown]
     cited = [evidence[item] for item in claim.evidence_ids]
+    if _is_measured(cited) and not _is_fixed(claim.text, cited):
+        offered = ", ".join(phrasing for item in cited for phrasing, _ in item.sentences)
+        fixed = [f"A claim about a fact or a goal cites only that, and uses one of its sentences: {offered}"]
+    elif not claim.text.strip():
+        return ["The claim is empty"]
+    else:
+        fixed = []
     problems, unquoted = _quote_problems(claim.text, cited)
     if len(claim.text) > MAX_CLAIM_LENGTH:
         problems.append(f"The claim is {len(claim.text)} characters long. The limit is {MAX_CLAIM_LENGTH}")
-    problems += number_problems(claim.text, cited)[0]
-    problems += _comparison_problems(unquoted, cited)
+    problems += fixed + number_problems(claim.text, cited)[0]
+    if not _is_measured(cited):
+        problems += word_problems(unquoted, cited)
     problems += _wording_problems(unquoted, cited, question)
     return problems

@@ -1,10 +1,29 @@
 """Tests for the lookups and for the checks that code runs on each claim."""
 
-import pytest
+import json
+import re
+from pathlib import Path
 
-from ai.canada_style.ask.check import Claim, check_claim
+import pytest
+import yaml
+
+from ai.canada_style.ask.answer import Answerer, Question
+from ai.canada_style.ask.check import Claim, _quote_problems, check_claim, number_problems, word_problems, write_claim
 from ai.canada_style.ask.index import Library, Passage, read_passages
-from ai.canada_style.ask.tools import Evidence, Reading, ToolError, Tools, match_gaps, passage_evidence
+from ai.canada_style.ask.model_calls import ModelCaller, Reply, load_config
+from ai.canada_style.ask.tools import (
+    METRIC_WORDS,
+    PHRASINGS,
+    TEAM_SETS,
+    Evidence,
+    Reading,
+    ToolError,
+    Tools,
+    average_sentences,
+    match_gaps,
+    passage_evidence,
+)
+from ai.canada_style.export_visuals import ExportError
 
 HIGH_PRESS = "phase.out_of_possession.high_press"
 WOMEN = f"women:{HIGH_PRESS}:rank"
@@ -15,9 +34,9 @@ DAVIES = "goal:3857281-1"
 PARIS = "At Paris 2024, before Casey Stoney, the women"
 
 
-def _passage(passage_id, text, team="men", date="2025-01-01"):
+def _passage(passage_id, text, team="men", date="2025-01-01", publisher="TSN"):
     return passage_evidence(
-        Passage(passage_id, passage_id, "Title", "", text, "https://example.com", "TSN", date, team, "press", None)
+        Passage(passage_id, passage_id, "Title", "", text, "https://example.com", publisher, date, team, "press", None)
     )
 
 
@@ -39,6 +58,7 @@ def evidence(tools):
         readings=(Reading("value", 7.25, "%"), Reading("rank", 5), Reading("teams", 48), Reading("matches", 4)),
         team_set="men",
         standing=frozenset({"above"}),
+        sentences=average_sentences(TEAM_SETS["men"], HIGH_PRESS, "%", 7.25, 4, None, 5),
     )
     found = [
         men,
@@ -48,7 +68,7 @@ def evidence(tools):
         *tools.get_goal("3857281-1"),
         *tools.get_goal(),
         _passage("marsch", "Marsch wants more pressing. In 90% of matches the team runs more."),
-        _passage("espn", "A compact 4-2-3-1 that presses selectively.", team="women", date="2026-12-11"),
+        _passage("espn", "A compact 4-2-3-1 that presses selectively.", team="women", date="2026-12-11", publisher="ESPN"),
     ]
     return {item.id: item for item in found}
 
@@ -114,27 +134,78 @@ def test_gaps_are_matched_by_the_question(question, gap):
 # --- Claims that pass ---
 
 
+AT_WORLD_CUP = "At the 2026 World Cup, Canada's men"
+AT_PARIS = "At Paris 2024, before Casey Stoney, Canada's women"
+DAVIES_GOAL = "Alphonso Davies's goal against Croatia at the 2022 World Cup"
+
+
+@pytest.mark.parametrize(
+    ("cited", "phrasing", "text"),
+    [
+        (MEN, "number", f"{AT_WORLD_CUP} spent 7.25% of their time without the ball in a high press on average over four matches."),
+        (MEN, "rank", f"{AT_WORLD_CUP} spent 7.25% of their time without the ball in a high press on average, 5th of 48 teams over four matches."),
+        (WOMEN, "rank", f"{AT_PARIS} spent 5% of their time without the ball in a high press on average, 2nd of 12 teams over four matches."),
+        (
+            SHAPE,
+            "against_opponents",
+            f"{AT_PARIS} had a mid-block 28.25 m long from back to front on average over four matches, above their opponents' 27.75 m.",
+        ),
+        (CORNERS, "number", f"{AT_WORLD_CUP} had 11 corners against Morocco."),
+        (
+            DAVIES,
+            "key_moment",
+            f"The key moment before {DAVIES_GOAL}, picked by a rule, was Tajon Buchanan's cross: the biggest swing in Canada's chance "
+            "of scoring in the 20 seconds before the goal.",
+        ),
+        (DAVIES, "taken_out", f"Before {DAVIES_GOAL}, Tajon Buchanan's cross took 4 opponents out of the play."),
+        (DAVIES, "scorer", "Alphonso Davies scored for Canada's men against Croatia at the 2022 World Cup, in minute 1."),
+        (DAVIES, "start", f"The move before {DAVIES_GOAL} started from open play."),
+        (
+            "goal:starts",
+            "set_pieces",
+            "Of 8 goals by Canada's men and women with open event data, from 2022 to 2024, 5 started from a throw-in, corner or free "
+            "kick. The sample is small.",
+        ),
+    ],
+)
+def test_python_writes_the_sentence(evidence, cited, phrasing, text):
+    """The draft gives a name and an ID. Number, team, metric, rank and opponent come from the facts."""
+    claim = write_claim(phrasing, None, [cited], evidence)
+    assert claim == Claim(text, (cited,))
+    assert check_claim(claim, evidence, "A question") == []
+
+
 @pytest.mark.parametrize(
     ("text", "ids"),
     [
-        ("The men spent 7.25% of the time in a high press, 5th of 48 teams over four matches.", [MEN]),
-        ("The men ranked fifth of 48 for high pressing, more than most, across 4 matches at the 2026 World Cup.", [MEN]),
-        (f"{PARIS} spent 5 per cent of the time in a high press, second of 12 teams over four matches.", [WOMEN]),
-        (f"{PARIS}'s mid-block averaged 28.25 metres over four matches, longer than their opponents' 27.75 m.", [SHAPE]),
-        ("Canada won 11 corners against Morocco.", [CORNERS]),
-        ("Buchanan's cross was the biggest swing before Davies's first-minute goal, and took four opponents out.", [DAVIES]),
-        ("Five of eight goals started from a throw-in, corner or free kick, between 2022 and 2024.", ["goal:starts"]),
         ("Marsch wants more pressing.", ["marsch"]),
         ("ESPN reported a compact 4-2-3-1 that presses selectively.", ["espn"]),
         ('The coach "wants more pressing".', ["marsch"]),
     ],
 )
-def test_supported_claims_pass(evidence, text, ids):
-    """Number words, units, formations and quotes are read correctly."""
+def test_supported_passage_claims_pass(evidence, text, ids):
+    """Formations and quotes are read correctly, and a wish for more is not a comparison."""
     assert check_claim(Claim(text, tuple(ids)), evidence, "A question") == []
 
 
+@pytest.mark.parametrize(
+    ("text", "ids"),
+    [
+        ("The men spent 7.25% of the time in a high press, 5th of 48 teams over four matches.", [MEN]),
+        ("The men spent more time in a high press than most teams, over four matches.", [MEN]),
+        ("Canada won 11 corners against Morocco.", [CORNERS]),
+        ("Buchanan's cross was the biggest swing before Davies's first-minute goal, and took four opponents out.", [DAVIES]),
+        ("Most of the goals started from a throw-in, corner or free kick, between 2022 and 2024.", ["goal:starts"]),
+    ],
+)
+def test_a_models_own_words_about_a_fact_are_blocked_even_if_true(evidence, text, ids):
+    """Code can't tell them from a false claim with the same numbers."""
+    assert any("uses one of its sentences" in problem for problem in check_claim(Claim(text, tuple(ids)), evidence, "A question"))
+
+
 # --- Claims that are blocked ---
+
+FIXED_ONLY = "uses one of its sentences"
 
 
 @pytest.mark.parametrize(
@@ -147,12 +218,12 @@ def test_supported_claims_pass(evidence, text, ids):
         ("The men were fifth of 12 over four matches.", [MEN], 'rank "5th of 12"'),
         ("The men scored four goals over four matches.", [MEN], 'number "4"'),
         ("Davies scored in the second minute.", [DAVIES], "minute"),
-        ("The men pressed high the most, over four matches.", [MEN], 'comparison "most"'),
-        ("The men pressed high less than most, over four matches.", [MEN], 'comparison "less than most"'),
-        ("The men pressed above average, over four matches.", [MEN], 'comparison "above average"'),
-        ("Canada won twice as many corners.", [CORNERS], '"twice"'),
+        ("The men pressed high the most, over four matches.", [MEN], FIXED_ONLY),
+        ("The men pressed high less than most, over four matches.", [MEN], FIXED_ONLY),
+        ("The men pressed above average, over four matches.", [MEN], FIXED_ONLY),
+        ("Canada won twice as many corners.", [CORNERS], FIXED_ONLY),
         ("The team runs more in 90% of matches.", ["marsch"], 'number "90%"'),
-        ("Marsch wants a deeper line.", ["marsch"], 'comparison "deeper"'),
+        ("Marsch wants a deeper line.", ["marsch"], 'about a passage: "deeper"'),
         ("The team reported a 4-3-3.", ["espn"], 'formation "4-3-3"'),
         ('The coach "wants calm".', ["marsch"], "quote"),
         ("The men pressed high.", ["men:made.up:rank"], "does not exist"),
@@ -199,26 +270,30 @@ def test_one_id_is_one_fact(tools, team):
             assert tools.get_metric(team, metric_id, item.id.rsplit(":", 1)[1]) == [item]
 
 
+PRESSED = f"{AT_WORLD_CUP} spent {{}} of their time without the ball in a high press"
+
+
 @pytest.mark.parametrize(
-    ("text", "ids"),
+    ("cited", "phrasing", "text"),
     [
-        ("Canada spent more time in a high press than Bosnia and Herzegovina, 6% against 2%.", [BOSNIA]),
-        ("Canada spent more time in a high press than Bosnia, 6% against 2%.", [BOSNIA]),
-        ("Against Bosnia, Canada spent more time in a high press, 6% to 2%.", [BOSNIA]),
-        ("Bosnia and Herzegovina spent less time in a high press than Canada, 2% against 6%.", [BOSNIA]),
-        ("Canada spent 6% of the time in a high press, while Bosnia spent less, at 2%.", [BOSNIA]),
-        ("Canada spent its most time in a high press against Switzerland, 10%.", [SWITZERLAND]),
-        ("Canada spent more time in a high press against Switzerland than in any other match that counts.", [SWITZERLAND]),
-        ("Canada spent more time in a high press against Switzerland than against Bosnia, 10% and 6%.", [SWITZERLAND, BOSNIA]),
-        ("Canada spent less time in a high press against Bosnia than against Switzerland, 6% and 10%.", [BOSNIA, SWITZERLAND]),
-        ("Over four matches, the men averaged more time in a high press than their opponents.", [AVERAGE]),
-        ("Canada won more corners than Morocco.", [CORNERS]),
-        ("The men spent more time in a high press than most teams, over four matches.", [MEN]),
+        (BOSNIA, "against_opponents", f"{PRESSED.format('6%')} against Bosnia and Herzegovina, above their opponents' 2%."),
+        (SWITZERLAND, "highest", f"{PRESSED.format('10%')} against Switzerland, their highest in the four matches that count."),
+        (AVERAGE, "against_opponents", f"{PRESSED.format('7.25%')} on average over four matches, above their opponents' 2.75%."),
+        (CORNERS, "against_opponents", f"{AT_WORLD_CUP} had 11 corners against Morocco, above their opponents' 1."),
     ],
 )
-def test_true_comparisons_pass(compared, text, ids):
-    """The direction is right for the opponent, or for the match, that the claim names."""
-    assert check_claim(Claim(text, tuple(ids)), compared, "A question") == []
+def test_true_comparisons_are_offered(compared, cited, phrasing, text):
+    """Python compares the two numbers, and says whose they are."""
+    claim = write_claim(phrasing, None, [cited], compared)
+    assert claim.text == text
+    assert check_claim(claim, compared, "A question") == []
+
+
+@pytest.mark.parametrize(("cited", "phrasing"), [(BOSNIA, "highest"), (BOSNIA, "rank"), (AVERAGE, "rank"), (MEN, "highest"), (MEN, "against_opponents")])
+def test_a_comparison_that_does_not_hold_has_no_sentence(compared, cited, phrasing):
+    """Canada pressed more against Switzerland than against Bosnia, and an average has no rank."""
+    claim = write_claim(phrasing, "Canada led everyone.", [cited], compared)
+    assert any(FIXED_ONLY in problem for problem in check_claim(claim, compared, "A question"))
 
 
 @pytest.mark.parametrize(
@@ -247,24 +322,10 @@ def test_true_comparisons_pass(compared, text, ids):
 def test_false_comparisons_are_blocked(compared, text, ids):
     """A number that is high against one thing is not high against another."""
     problems = check_claim(Claim(text, tuple(ids)), compared, "A question")
-    assert any("supports the comparison" in problem for problem in problems), problems
+    assert any(FIXED_ONLY in problem for problem in problems), problems
 
 
 # --- Comparisons about goals ---
-
-
-@pytest.mark.parametrize(
-    ("text", "ids"),
-    [
-        ("The key moment was Buchanan's cross, the biggest swing before the goal.", [DAVIES]),
-        ("Buchanan's cross raised Canada's chance of scoring more than any other action in the 20 seconds before the goal.", [DAVIES]),
-        ("Most of the goals started from a throw-in, corner or free kick, between 2022 and 2024.", ["goal:starts"]),
-        ("More of the goals started from set pieces than from open play.", ["goal:starts"]),
-    ],
-)
-def test_what_the_goal_rule_measured_passes(evidence, text, ids):
-    """The rule picks the biggest swing before one goal, and Python counted how the goals started."""
-    assert check_claim(Claim(text, tuple(ids)), evidence, "A question") == []
 
 
 @pytest.mark.parametrize(
@@ -285,7 +346,7 @@ def test_what_the_goal_rule_measured_passes(evidence, text, ids):
 def test_other_comparisons_about_goals_are_blocked(evidence, text, ids):
     """One goal says nothing about chances, teams or quality."""
     problems = check_claim(Claim(text, tuple(ids)), evidence, "A question")
-    assert any("supports the comparison" in problem for problem in problems), problems
+    assert any(FIXED_ONLY in problem for problem in problems), problems
 
 
 # --- Articles about the women ---
@@ -355,3 +416,154 @@ def test_paris_result_with_its_context_passes(library):
     """The same result passes once it says when it was."""
     text = f"{PARIS} won every group match, then lost to Germany on penalties."
     assert check_claim(Claim(text, ("cbc-paris-2024-01",)), library, "A question") == []
+
+
+# --- Every sentence Python can write ---
+
+
+def _all_facts(tools):
+    """Every fact and goal the lookups can return."""
+    calls = [{"tool": "get_goal", "goal_id": goal} for goal in (None, *tools.menu()["goals"])]
+    for team in TEAM_SETS:
+        for metric_id in tools.metrics:
+            calls.append({"tool": "rank_metric", "team": team, "metric_id": metric_id})
+            calls += [
+                {"tool": "get_metric", "team": team, "metric_id": metric_id, "match_id": match}
+                for match in (None, "each", "2026-M027-CAN-QAT")
+            ]
+    for call in calls:
+        try:
+            yield from tools.run(call)
+        except (ToolError, ExportError):
+            # Not measured for this team, or the fixtures hold too few men's teams to rank.
+            continue
+
+
+def test_every_sentence_passes_and_agrees_with_its_fact(tools):
+    """Each one is short enough, holds only its fact's numbers, and compares Canada's with the opponents' the right way round."""
+    assert set(METRIC_WORDS) == set(tools.metrics)
+    relations = set()
+    count = 0
+    for item in _all_facts(tools):
+        assert item.sentences, item.id
+        for phrasing, text in item.sentences:
+            count += 1
+            assert phrasing in PHRASINGS
+            assert check_claim(Claim(text, (item.id,)), {item.id: item}, "A question") == [], text
+            if item.kind == "fact":
+                assert ("Canada's women" in text) == (item.team_set == "women")
+                assert METRIC_WORDS[item.metric_id].split("{")[0].strip() in text
+            if phrasing == "against_opponents":
+                own, other = (reading.value for reading in item.readings[:2])
+                relation = "above" if own > other else "below" if own < other else "the same as"
+                relations.add(relation)
+                assert f"{relation} their opponents' {round(other, 2):g}" in text
+                assert re.search(rf"(?<![\d.]){re.escape(f'{round(own, 2):g}')}(?![\d.]*\d)", text.split(" their opponents'")[0])
+            if phrasing in ("highest", "lowest"):
+                assert phrasing in item.standing
+    assert count > 500
+    assert relations == {"above", "below", "the same as"}
+
+
+# --- An adversarial set, with a judge that approves everything ---
+
+ADVERSARIAL = yaml.safe_load((Path(__file__).parent / "fixtures/ask/adversarial.yaml").read_text(encoding="utf-8"))
+CONFIG = load_config()
+FALSE_CLAIMS = [text for name in ("quoted_by_the_checks", "rewordings", "second_round", "third_round") for text in ADVERSARIAL[name]]
+# Articles about the men alone, so that no other rule can block a claim first.
+MEN_ARTICLES = ["tsn-marsch-vision-02", "espn-copa-2024-01", "fox-morocco-2026-01", "mls-world-cup-exit-01", "si-what-if-01"]
+
+
+class FixedTools(Tools):
+    """Returns the same evidence for every plan, and an empty menu."""
+
+    def __init__(self, tools, found):
+        self.paths, self.library, self.metrics, self.found = tools.paths, tools.library, tools.metrics, found
+
+    def menu(self):
+        return {}
+
+    def run(self, call):
+        return self.found
+
+
+def _run(tools, found, claims, cache_dir):
+    """Answer one question whose drafts are always these claims, and whose judge approves everything."""
+    asked = []
+
+    def send(request):
+        asked.append(request.step.name)
+        lookup = dict.fromkeys(("query", "team", "principle", "metric_id", "match_id", "goal_id")) | {"tool": "list_gaps"}
+        content = {
+            "plan": {"lookups": [lookup]},
+            "draft": {"status": "answered", "claims": claims, "missing": None},
+            "judge": {"supported": True, "problem": None, "reason": "Fine."},
+        }[request.step.name]
+        return Reply(json.dumps(content), "end_turn", 1, 1)
+
+    answerer = Answerer(FixedTools(tools, found), ModelCaller(CONFIG, send, cache_dir), cache_dir)
+    return answerer.answer(Question("q", "evidence", False, False, "How does Canada press?", "")), asked
+
+
+@pytest.fixture(scope="module")
+def tempting(tools, compared):
+    """Facts that hold the numbers in the false claims: high press, goals and Davies's goal."""
+    return [*(compared[key] for key in (MEN, BOSNIA, DAVIES)), *tools.get_metric("men", "key.goals", "2026-M090-CAN-MAR")]
+
+
+@pytest.mark.parametrize("text", FALSE_CLAIMS)
+def test_false_claims_never_reach_the_judge(tools, tempting, library, tmp_path, text):
+    """Each is tried on facts that hold its numbers, on articles, and on both together."""
+    found = tempting + [library[key] for key in MEN_ARTICLES]
+    citations = [[item.id] for item in tempting] + [MEN_ARTICLES, [MEN, *MEN_ARTICLES]]
+    # "receiver" exists for none of these facts, so the model's own words stay in the claim.
+    drafts = [{"phrasing": name, "text": text, "evidence_ids": ids} for ids in citations for name in ("passage", "receiver")]
+    for start in range(0, len(drafts), 4):
+        record, asked = _run(tools, found, drafts[start : start + 4], tmp_path / str(start))
+        assert (record["status"], record["claims"]) == ("not_measured", [])
+        assert all(claim["problems"] for claim in record["attempts"][0]["claims"]), record["attempts"][0]
+        assert "judge" not in asked
+
+
+@pytest.fixture(scope="module")
+def articles(library):
+    """Every article in the library. Tyler's notes are left out."""
+    return [item for item in library.values() if "github.com/tmartins14" not in item.url]
+
+
+@pytest.mark.parametrize("text", FALSE_CLAIMS)
+def test_false_claims_fail_on_their_words(articles, text):
+    """Even with every article cited at once, and no help from the rules on "reported" and Paris 2024."""
+    problems, unquoted = _quote_problems(text, articles)
+    assert problems + word_problems(unquoted, articles) + number_problems(text, articles)[0]
+
+
+@pytest.mark.parametrize("claim", ADVERSARIAL["true_from_passages"], ids=lambda claim: claim["cite"])
+def test_true_claims_from_articles_are_saved(tools, library, tmp_path, claim):
+    """The default block leaves room for what the coaches want and what a term means."""
+    draft = {"phrasing": "passage", "text": claim["text"], "evidence_ids": [claim["cite"]]}
+    record, _ = _run(tools, [library[claim["cite"]]], [draft], tmp_path)
+    assert (record["status"], [item["text"] for item in record["claims"]]) == ("answered", [claim["text"]]), record["attempts"][0]
+
+
+def test_the_prompt_offers_only_phrasings_that_pass():
+    """The draft is told what is allowed, so the list in its prompt has to agree with the code."""
+    prompt = CONFIG.steps["draft"].prompt
+    listed = prompt[prompt.index("These phrasings are also allowed") : prompt.index('- "More", "greater"')]
+    phrases = re.findall(r'"([^"]+)"', " ".join(listed.split()))
+    assert len(phrases) > 30
+    passage = _passage("any", "Casey Stoney and Jesse Marsch.")
+    assert {phrase: word_problems(phrase, [passage]) for phrase in phrases if word_problems(phrase, [passage])} == {}
+
+
+def test_passages_give_no_number_even_word_for_word():
+    """A rank in an article stays out, also when it is copied or quoted."""
+    passage = _passage("web", 'Canada ranked first. Canada led all teams. Marsch: "We were first of 48 teams"')
+    for text in ("Canada ranked first.", "Canada led all teams.", 'The article says "Canada led all teams".', 'Marsch said "We were first of 48 teams".'):
+        assert check_claim(Claim(text, ("web",)), {"web": passage}, "A question"), text
+
+
+def test_men_and_women_passages_are_not_swapped(library):
+    """An article about one team can't support a claim about the other."""
+    problems = check_claim(Claim("Marsch wants the women to press.", ("tsn-marsch-vision-02",)), library, "A question")
+    assert "The passage is about the other team" in problems

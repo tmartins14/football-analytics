@@ -1,7 +1,9 @@
 """tools — the fixed list of lookups a question can use. Python runs them, never the model.
 
 Numbers come from the facts table and the goals table. Text comes from the library.
-Every result has an ID that a claim can cite, and the readings a claim may state.
+Every result has an ID that a claim can cite. A fact or a goal also carries the only
+sentences a claim may use about it, so no model ever writes a number, a team, a metric
+or a rank.
 """
 
 import json
@@ -33,10 +35,99 @@ from ai.canada_style.export_visuals import (
 TEAM_SETS = {"men": MEN, "women": WOMEN}
 TOOL_NAMES = ("search_passages", "get_metric", "rank_metric", "get_goal", "list_gaps")
 SET_PIECES = ("throw_in", "corner", "free_kick")
+# The names a draft can pick a sentence by. Each fact or goal offers only the ones that hold for it.
+PHRASINGS = (
+    "number", "against_opponents", "rank", "highest", "lowest", "scorer", "key_moment", "players", "taken_out", "receiver",
+    "start", "set_pieces", "all_starts",
+)  # fmt: skip
 PARIS_NOTE = "These numbers are from Paris 2024, before Casey Stoney, who started in 2025."
 # Articles from this date on describe the women's 2026 team when they write about the women.
 WOMEN_2026 = "2026-01-01"
 ABOUT_WOMEN = re.compile(r"\b(?:women|woman|girls|(?:can)?wnt|stoney)\b", re.IGNORECASE)
+
+
+# What each metric says Canada did. {v} is the number with its unit, {per} is where "a match" goes in an average, and
+# {s} is the ending for any number but 1.
+_SPENT = {
+    "spent {v} of their time without the ball in": {
+        "phase.out_of_possession.high_press": "a high press",
+        "phase.out_of_possession.mid_press": "a mid-press",
+        "phase.out_of_possession.low_press": "a low press",
+        "phase.out_of_possession.high_block": "a high block",
+        "phase.out_of_possession.mid_block": "a mid-block",
+        "phase.out_of_possession.low_block": "a low block",
+        "phase.out_of_possession.counter_press": "a counter-press",
+        "phase.out_of_possession.defensive_transition": "defensive transition",
+        "phase.out_of_possession.recovery": "recovery",
+    },
+    "spent {v} of their possession in": {
+        "phase.in_possession.attacking_transition": "attacking transition",
+        "phase.in_possession.build_up_opposed": "opposed build-up",
+        "phase.in_possession.build_up_unopposed": "unopposed build-up",
+        "phase.in_possession.counter_attack": "counter-attacks",
+        "phase.in_possession.final_third": "the final third",
+        "phase.in_possession.long_ball": "the long-ball phase",
+        "phase.in_possession.progression": "the progression phase",
+        "phase.in_possession.set_piece": "set pieces",
+    },
+}
+_COUNTED = {
+    "key.ball_progressions": "ball progression{s}",
+    "key.completed_line_breaks": "completed line break{s}",
+    "key.crosses": "cross{es}",
+    "key.defensive_line_breaks": "defensive line break{s}",
+    "key.forced_turnovers": "forced turnover{s}",
+    "key.goals": "goal{s}",
+    "key.receptions_in_the_final_third": "reception{s}{per} in the final third",
+    "key.second_balls": "second ball{s}",
+    "key.xg_expected_goals": "expected goals (xG)",
+    "pressure.direct_pressures": "direct pressure{s}",
+    "pressure.forced_turnovers": "forced turnover{s}",
+    "pressure.pressing_direction_inside": "pressure{s}{per} towards the inside",
+    "pressure.pressing_direction_outside": "pressure{s}{per} towards the outside",
+    "pressure.pushing_on": "pushing-on action{s}",
+    "pressure.pushing_on_into_pressing": "action{s}{per} of pushing on into pressing",
+    "pressure.total_pressures": "pressure{s}",
+    "set_play.corners_delivery_style.driven": "driven corner{s}",
+    "set_play.corners_delivery_style.inswing": "inswinging corner{s}",
+    "set_play.corners_delivery_style.lofted": "lofted corner{s}",
+    "set_play.corners_delivery_style.outswing": "outswinging corner{s}",
+    "set_play.corners_delivery_type.direct_to_area": "corner{s}{per} sent straight into the area",
+    "set_play.corners_delivery_type.edge_of_penalty_area": "corner{s}{per} sent to the edge of the penalty area",
+    "set_play.corners_delivery_type.short": "short corner{s}",
+    "set_play.free_kicks.direct": "direct free kick{s}",
+    "set_play.free_kicks.direct_off_target": "direct free kick{s}{per} off target",
+    "set_play.free_kicks.direct_on_target": "direct free kick{s}{per} on target",
+    "set_play.free_kicks.indirect": "indirect free kick{s}",
+    "set_play.summary.total_corners": "corner{s}",
+    "set_play.summary.total_free_kicks": "free kick{s}",
+    "set_play.summary.total_penalties": "penalt{ies|y}",
+    "set_play.summary.total_set_plays": "set play{s}",
+    "set_play.summary.total_throw_ins": "throw-in{s}",
+}
+METRIC_WORDS = (
+    {metric_id: f"{start} {phase}" for start, phases in _SPENT.items() for metric_id, phase in phases.items()}
+    | {metric_id: f"had {{v}} {noun if '{per}' in noun else noun + '{per}'}" for metric_id, noun in _COUNTED.items()}
+    | {
+        f"shape.{block}.{part}": f"had a {name} {{v}} {words}"
+        for block, name in (("high", "high block"), ("mid", "mid-block"), ("low", "low block"))
+        for part, words in (
+            ("length_m", "long from back to front"),
+            ("width_m", "wide"),
+            ("line_height_m", "from their own goal line, measured at its last line"),
+        )
+    }
+    | {
+        PRESSURES: "had {v} pressures, scaled to an even share of the ball,",
+        "key.pass_completion": "completed {v} of their passes",
+        "key.possession": "had {v} of possession",
+        "key.total_distance_covered": "covered {v}{per}",
+        "key.zone_4_low_speed_sprinting_20_25_km_h": "covered {v} in low-speed sprints{per}",
+        "pressure.avg_pressure_duration_s": "kept up each pressure for {v}",
+        "pressure.ball_recovery_time_s": "took {v} to recover the ball",
+    }
+)
+_START_WORDS = {"throw_in": "a throw-in", "corner": "a corner", "free_kick": "a free kick", "goalkeeper": "the goalkeeper"}
 
 
 class ToolError(ValueError):
@@ -68,7 +159,7 @@ class Evidence:
     team_set: str | None = None
     metric_id: str | None = None
     # Canada's number against the others its text names: "highest", "lowest", "above", "below".
-    # An average is held against the opponents' average, and a rank against the other teams. For one
+    # Python picks the sentences from it. An average is held against the opponents' average, and a rank against the other teams. For one
     # match, above and below are against the opponent, and highest and lowest are among Canada's matches.
     standing: frozenset[str] = frozenset()
     # Canada's opponent, for a fact about one match.
@@ -77,6 +168,8 @@ class Evidence:
     reported: bool = False
     # An article from 2026 on about both teams. A claim about the women that cites it needs "reported" too.
     covers_women: bool = False
+    # Every sentence a claim may use about a fact or a goal, by phrasing. A passage has none.
+    sentences: tuple[tuple[str, str], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -145,6 +238,75 @@ def _standing(value: float, others: Sequence[float]) -> frozenset[str]:
     if higher > lower:
         found.add("below")
     return frozenset(found) if others else frozenset()
+
+
+def _opening(team_set: TeamSet) -> str:
+    """Say which tournament and team a sentence is about."""
+    when = "At the 2026 World Cup" if team_set is MEN else "At Paris 2024, before Casey Stoney"
+    return f"{when}, Canada's {team_set.key}"
+
+
+def _did(metric_id: str, value: float, unit: str, per: str = "") -> str:
+    """Write what Canada did, with the number in place."""
+    words = METRIC_WORDS[metric_id]
+    one = value == 1
+    words = re.sub(r"\{(\w+)\|(\w+)\}", lambda match: match[2 if one else 1], words)
+    words = re.sub(r"\{(s|es)\}", "" if one else r"\1", words)
+    return words.replace("{v}", f"{_number(value)}{_sentence_unit(unit)}").replace("{per}", per)
+
+
+def _sentence_unit(unit: str) -> str:
+    """Write a unit after a number. "xG" is already in the metric's words."""
+    return "" if unit == "xG" else _unit(unit)
+
+
+def _above_or_below(value: float, other: float, unit: str) -> str:
+    """Compare Canada with its opponent or opponents, in one of three fixed ways."""
+    relation = "above" if value > other else "below" if value < other else "the same as"
+    return f"{relation} their opponents' {_number(other)}{_sentence_unit(unit)}"
+
+
+def average_sentences(
+    team_set: TeamSet, metric_id: str, unit: str, value: float, matches: int, opponent: float | None, place: int | None
+) -> tuple[tuple[str, str], ...]:
+    """Write every sentence a claim may use about an average.
+
+    Args:
+        team_set: Canada's men or women.
+        metric_id: A metric on the menu.
+        unit: Its unit.
+        value: Canada's average, rounded to two decimals.
+        matches: How many matches it covers.
+        opponent: The opponents' average in the same matches, if known.
+        place: Canada's rank in the tournament, if known. 1 is the highest number.
+
+    Returns:
+        (phrasing, sentence) pairs.
+    """
+    if metric_id not in METRIC_WORDS:
+        return ()
+    did = f"{_opening(team_set)} {_did(metric_id, value, unit, ' a match')} on average"
+    over = f"over {spelled(matches)} matches"
+    found = [("number", f"{did} {over}.")]
+    if opponent is not None:
+        found.append(("against_opponents", f"{did} {over}, {_above_or_below(value, opponent, unit)}."))
+    if place is not None:
+        end = ", counting from the longest time" if unit == "s" else ""
+        found.append(("rank", f"{did}, {ordinal(place)} of {team_set.size} teams {over}{end}."))
+    return tuple(found)
+
+
+def spelled(count: int) -> str:
+    """Write a small count as a word, for a sentence.
+
+    Args:
+        count: A whole number.
+
+    Returns:
+        The word up to nine, and digits from ten.
+    """
+    words = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine")
+    return words[count] if count < len(words) else str(count)
 
 
 class Tools:
@@ -319,6 +481,7 @@ class Tools:
             text=(
                 f"Canada's {team_set.key}, {team_set.tournament}: {label} averaged {_number(value)}{_unit(unit)} over "
                 f"{len(rows)} matches. Their opponents averaged {_number(opponent)}{_unit(unit)} in the same matches."
+                + _meaning(metric_id)
                 + _notes(team_set)
             ),
             readings=(
@@ -329,6 +492,7 @@ class Tools:
             team_set=team_set.key,
             metric_id=metric_id,
             standing=_standing(value, [opponent]) - {"highest", "lowest"},
+            sentences=average_sentences(team_set, metric_id, unit, value, len(rows), opponent, None),
         )
 
     def _one_match(self, team_set: TeamSet, metric_id: str, row: dict, counted: list[dict]) -> Evidence:
@@ -346,10 +510,22 @@ class Tools:
                 text += f" That was Canada's {extreme} in the {len(counted)} matches that count."
                 standing |= {extreme}
             readings.append(Reading("matches", len(counted)))
+        text += _meaning(metric_id)
         if row["match_id"] == EXCLUDED_MATCH:
             text += f" {EXCLUDED_REASON}"
         elif team_set is WOMEN:
             text += f" {PARIS_NOTE}"
+        opponent = next(name for name in row["name"].split(" v ") if name != "Canada")
+        sentences = []
+        if metric_id in METRIC_WORDS:
+            did = f"{_opening(team_set)} {_did(metric_id, row['value'], unit)} against {opponent}"
+            end = ". This match is left out of every average." if row["match_id"] == EXCLUDED_MATCH else "."
+            sentences = [("number", did + end), ("against_opponents", f"{did}, {_above_or_below(row['value'], row['opponent'], unit)}{end}")]
+            sentences += [
+                (extreme, f"{did}, their {extreme} in the {spelled(len(counted))} matches that count{end}")
+                for extreme in ("highest", "lowest")
+                if extreme in standing
+            ]
         return Evidence(
             kind="fact",
             id=f"{team_set.key}:{metric_id}:{row['match_id']}",
@@ -360,7 +536,8 @@ class Tools:
             team_set=team_set.key,
             metric_id=metric_id,
             standing=standing,
-            opponent=next(name for name in row["name"].split(" v ") if name != "Canada"),
+            opponent=opponent,
+            sentences=tuple(sentences),
         )
 
     def rank_metric(self, team: str | None, metric_id: str | None) -> list[Evidence]:
@@ -407,6 +584,7 @@ class Tools:
                 text=(
                     f"Canada's {team_set.key}, {team_set.tournament}: {label} averaged {_number(value)}{_unit(unit)} over "
                     f"{matches} matches, {ordinal(rank)} of {team_set.size} teams, where 1st is the highest number."
+                    + _meaning(metric_id)
                     + _notes(team_set)
                 ),
                 readings=(
@@ -418,6 +596,7 @@ class Tools:
                 team_set=team_set.key,
                 metric_id=metric_id,
                 standing=_standing(value, [other for key, other in averages.items() if key != team_set.canada]),
+                sentences=average_sentences(team_set, metric_id, unit, round(value, 2), matches, None, rank),
             )
         ]
 
@@ -495,6 +674,13 @@ def _unit(unit: str) -> str:
     return {"%": "%", "count": ""}.get(unit, f" {unit}")
 
 
+def _meaning(metric_id: str) -> str:
+    """Say what a percentage for a phase of play is a share of."""
+    if metric_id.startswith("phase.out_of_possession."):
+        return " This is a share of the time without the ball."
+    return " This is a share of possession." if metric_id.startswith("phase.in_possession.") else ""
+
+
 def _notes(team_set: TeamSet) -> str:
     """Return the limits that travel with an average."""
     return f" Canada v Qatar is left out. {EXCLUDED_REASON}" if team_set is MEN else f" {PARIS_NOTE}"
@@ -530,7 +716,45 @@ def _goal_evidence(goal: dict) -> Evidence:
         ),
         readings=tuple(readings),
         team_set=team,
+        sentences=_goal_sentences(goal, team),
     )
+
+
+def _goal_sentences(goal: dict, team: str) -> tuple[tuple[str, str], ...]:
+    """Write every sentence a claim may use about one goal. None of them gives a cause."""
+    competition, year = goal["competition"].rsplit(" ", 1)
+    match = f"against {goal['opponent']} at the {year} {competition}"
+    own_goal = goal["scorer"] == "own goal"
+    this_goal = f"the own goal {match}" if own_goal else f"{goal['scorer']}'s goal {match}"
+    action = f"{goal['player']}'s {goal['category'].replace('_', ' ').replace('throw in', 'throw-in')}"
+    at_moment = f"At the key moment before {this_goal}" if goal["off_ball"] == "360" else f"At the shot for {this_goal}"
+    scored = f"An own goal counted for Canada's {team}" if own_goal else f"{goal['scorer']} scored for Canada's {team}"
+    found = [
+        ("scorer", f"{scored} {match}, in minute {goal['minute']}."),
+        ("start", f"The move before {this_goal} started from {_start(goal['start_type'])}."),
+        (
+            "key_moment",
+            f"The key moment before {this_goal}, picked by a rule, was {action}: the biggest swing in Canada's chance of "
+            "scoring in the 20 seconds before the goal.",
+        ),
+        (
+            "players",
+            f"{at_moment}, the camera showed {goal['visible']} players. Of those, {goal['goal_side']} were opponents nearer the "
+            "goal line than the ball, goalkeeper included.",
+        ),
+    ]
+    if goal["bypassed"] is not None:
+        found.append(("taken_out", f"Before {this_goal}, {action} took {goal['bypassed']} opponents out of the play."))
+    if goal["space"] is not None:
+        found.append(
+            ("receiver", f"Before {this_goal}, {action} found a receiver {_number(goal['space'])} yards from the nearest visible opponent.")
+        )
+    return tuple(found)
+
+
+def _start(start_type: str) -> str:
+    """Write how a move started, with its article."""
+    return _START_WORDS.get(start_type, start_type.replace("_", " "))
 
 
 def _goal_starts(goals: list[dict]) -> Evidence:
@@ -538,6 +762,9 @@ def _goal_starts(goals: list[dict]) -> Evidence:
     counts = Counter(goal["start_type"] for goal in goals)
     set_pieces = sum(counts[start] for start in SET_PIECES)
     competitions = sorted({goal["competition"] for goal in goals}, key=lambda name: name[-4:])
+    opening = f"Of {len(goals)} goals by Canada's men and women with open event data, from {competitions[0][-4:]} to {competitions[-1][-4:]}"
+    starts = [f"{count} from {_start(start)}" for start, count in sorted(counts.items())]
+    starts[0] = starts[0].replace(" from", " started from", 1)
     listed = ", ".join(f"{count} from {start.replace('_', ' ')}" for start, count in sorted(counts.items()))
     return Evidence(
         kind="goal",
@@ -555,19 +782,29 @@ def _goal_starts(goals: list[dict]) -> Evidence:
             *(Reading("count", count) for count in sorted(set(counts.values()))),
         ),
         standing=frozenset({"above"}) if set_pieces * 2 > len(goals) else frozenset(),
+        sentences=(
+            ("set_pieces", f"{opening}, {set_pieces} started from a throw-in, corner or free kick. The sample is small."),
+            ("all_starts", f"{opening}, {', '.join(starts[:-1])} and {starts[-1]}. The sample is small."),
+        ),
     )
 
 
-def evidence_block(evidence: Sequence[Evidence]) -> str:
+def evidence_block(evidence: Sequence[Evidence], with_sentences: bool = False) -> str:
     """Write evidence as JSON for a prompt.
 
     "<" is escaped, so text from a passage can't close the block it sits in.
 
     Args:
         evidence: What a model is allowed to see.
+        with_sentences: Add the sentences a draft can pick. The judge never
+            sees them, so it compares a claim with the fact itself.
 
     Returns:
-        A JSON list of id, kind and text.
+        A JSON list of id, kind and text, and sentences if asked for.
     """
-    content = [{"id": item.id, "kind": item.kind, "text": item.text} for item in evidence]
+    content = [
+        {"id": item.id, "kind": item.kind, "text": item.text}
+        | ({"sentences": dict(item.sentences)} if with_sentences and item.sentences else {})
+        for item in evidence
+    ]
     return json.dumps(content, ensure_ascii=False, indent=1).replace("<", "\\u003c")
