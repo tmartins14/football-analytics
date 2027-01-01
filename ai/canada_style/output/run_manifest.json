@@ -1,0 +1,31 @@
+{
+  "contract_version": "1.0.0",
+  "run_id": "20261231T185647Z-cc16a3b",
+  "commit": "cc16a3bc6a2bd02de24b951aff26c31c3f007981",
+  "finished_at": "2026-12-31T18:56:52+00:00",
+  "rows_by_family": {
+    "key": 2704,
+    "phase": 3536,
+    "pressure": 1872,
+    "set_play": 3328
+  },
+  "rejected": [
+    {
+      "reason": "possession_in_contest",
+      "rows": 104
+    },
+    {
+      "reason": "two_numbers_in_one_cell",
+      "rows": 624
+    }
+  ],
+  "tests": {
+    "passed": 66,
+    "failed": 0,
+    "skipped": 0
+  },
+  "conflicts": [],
+  "pending": [
+    "55 metric definitions have not been checked against FIFA's wording"
+  ]
+}

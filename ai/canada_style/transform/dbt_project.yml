@@ -1,0 +1,41 @@
+name: canada_style
+version: "1.0.0"
+config-version: 2
+require-dbt-version: [">=1.12.0", "<2.0.0"]
+profile: canada_style
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: target
+clean-targets: ["target"]
+
+flags:
+  send_anonymous_usage_stats: false
+
+# build.py passes absolute paths. These defaults suit running dbt from this folder.
+vars:
+  raw_dir: "../data/raw"
+  control_values_path: "../contracts/control_values.json"
+  fifa_check_path: "../output/fifa_check.json"
+
+models:
+  canada_style:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+
+seeds:
+  canada_style:
+    +quote_columns: false
+    metric_definitions:
+      +column_types:
+        metric_id: varchar
+        label: varchar
+        definition: varchar
+        unit: varchar
+        principle: varchar
+        higher_means: varchar
+        definition_status: varchar

@@ -17,6 +17,9 @@ dependencies = [
     "pydantic>=2.13.4",
     "socceraction>=1.5.3",
     "multimethod<2.0",  # pandera 0.17.2 (via socceraction) breaks on multimethod>=2.0 (removed `overload`)
+    "dbt-duckdb>=1.12,<2",
+    "dbt-core>=1.12,<2",
+    "pdfplumber>=0.11.11",
 ]
 
 [dependency-groups]

@@ -1,0 +1,5 @@
+version: 2
+
+seeds:
+  - name: metric_definitions
+    description: One row per metric, edited by hand. dim_metric describes and tests the columns.
