@@ -80,6 +80,20 @@ describe("createBlockShape", () => {
     expect(boxInMetres(container, "opponents").line).toBeCloseTo(35.75);
   });
 
+  it("puts the text beside the pitch from 880 px, and around it below that", () => {
+    const wide = mount({ width: 1100 }).container;
+    const text = wide.select(".block-shape-text");
+    expect(text.selectAll("button").size()).toBe(3);
+    expect(text.select(".block-shape-caption").empty()).toBe(false);
+    expect(text.select("svg").empty()).toBe(true);
+    expect(Number(wide.select("svg").attr("width"))).toBeLessThanOrEqual(1100 - 260);
+
+    const { container, update } = mount({ width: 1100 });
+    update({ width: 879 });
+    expect(container.select(".block-shape-text").empty()).toBe(true);
+    expect(container.style("display")).not.toBe("flex");
+  });
+
   it("is titled as an average and states the pitch size", () => {
     const { container } = mount();
     expect(container.select(".block-shape-title").text()).toBe("Average block: mid block");

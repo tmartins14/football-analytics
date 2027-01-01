@@ -51,10 +51,14 @@ describe("createMomentMap, the move", () => {
   });
 
   it("shows the full pitch when the move starts in Canada's half, and half otherwise", () => {
-    const [, , fullWidth] = viewBox(mount().container);
+    const [fullX, , fullWidth, fullHeight] = viewBox(mount().container);
     const actions = DAVIES.actions.slice(7);
-    const [, , halfWidth] = viewBox(mount({}, change({ actions })).container);
-    expect(halfWidth).toBeLessThan(fullWidth * 0.6);
+    const [halfX, , halfWidth, halfHeight] = viewBox(mount({}, change({ actions })).container);
+    // The two are drawn at different scales, so compare their shapes.
+    expect(fullX).toBe(0);
+    expect(fullWidth).toBeGreaterThan(fullHeight);
+    expect(halfX).toBeGreaterThan(0);
+    expect(halfWidth).toBeLessThan(halfHeight);
   });
 
   it("marks a close call more lightly and says so", () => {
@@ -121,6 +125,30 @@ describe("createMomentMap, the key moment", () => {
     const { container } = mount({ view: "moment" }, NO_POSITIONS);
     expect(container.selectAll(".ff-player, .ff-actor, .ff-keeper, .ff-ball").size()).toBe(0);
     expect(container.select(".moment-map-note").text()).toBe("No player positions in the data for this goal.");
+  });
+});
+
+describe("createMomentMap, wide charts", () => {
+  const isBeside = (container) => !container.select(".moment-map-row").empty();
+
+  it("puts the text beside the pitch, and the steps in both views", () => {
+    for (const view of ["move", "moment"]) {
+      const { container } = mount({ view, width: 1100 });
+      const text = container.select(".moment-map-text");
+      expect(text.select(".moment-map-why").empty()).toBe(false);
+      expect(text.selectAll(".moment-map-steps li").size()).toBe(12);
+      expect(container.select(".moment-map-figure .moment-map-pitch").empty()).toBe(false);
+      expect(viewBox(container)[2]).toBeLessThanOrEqual(1100 - 260);
+    }
+  });
+
+  it("switches at 880 px for a full pitch and 640 px for a half pitch", () => {
+    expect(isBeside(mount({ width: 880 }).container)).toBe(true);
+    expect(isBeside(mount({ width: 879 }).container)).toBe(false);
+    expect(isBeside(mount({ view: "moment", width: 640 }).container)).toBe(true);
+    const narrow = mount({ view: "moment", width: 639 }).container;
+    expect(isBeside(narrow)).toBe(false);
+    expect(narrow.select(".moment-map-steps").empty()).toBe(true);
   });
 });
 

@@ -6,7 +6,7 @@ What was the key moment in this goal? One goal, in two views:
    labelled. On a close call the runner-up is drawn more lightly, and the text says so.
 2. **The key moment.** Player positions, when the data has them.
 
-Under the pitch are the reason, how the move started, the seconds in possession, the steps and
+Under the pitch, or beside it on a wide chart, are the reason, how the move started, the seconds in possession, the steps and
 the source link. The tournament and year are always in the title.
 
 ## Usage
@@ -35,7 +35,7 @@ is a real one.
 | `shot_frame` | "Players at the shot": the data only has positions then, so the view is named after the shot and draws the shot |
 | `not_available` | "The key moment": the action alone, and a sentence saying there are no positions |
 
-Only players in the data are drawn. The note under the pitch says how many of the 22 are visible.
+Only players in the data are drawn. The note says how many of the 22 are visible.
 
 ## Pitch
 
@@ -44,6 +44,15 @@ Only players in the data are drawn. The note under the pitch says how many of th
   stay readable on a phone.
 - The half pitch is a full `pitch.js` pitch, cropped. Its own half mode shows the other end.
 
+## Layout
+
+The text sits to the right of the pitch from 640 px of chart width for a half pitch, and from
+880 px for a full one. Below that it is under the pitch. Beside the pitch, the numbered steps are
+listed in both views. Under it, they are listed only with the move.
+
+The chart adds no outer padding. Put it in an element without padding of its own, such as a plain
+`div` inside the card, because the default `width` counts the container's padding.
+
 ## Config reference
 
 | Option | Default | Description |
@@ -51,7 +60,7 @@ Only players in the data are drawn. The note under the pitch says how many of th
 | `view` | `"move"` | `"move"` or `"moment"` |
 | `theme` | `"light"` | `"light"` or `"dark"` |
 | `teamColor` | mockup red | Canada's color. Pass it from the site's kit system |
-| `width` | container width | Width in pixels. Works from 340. The pitch stops growing at 868 |
+| `width` | container width | Width in pixels. Works from 340. A full pitch is at most 868 wide |
 | `onViewChange` | `null` | `onViewChange(view)`, called when the reader switches view |
 
 ## Returns
@@ -62,7 +71,7 @@ redraws, keeping what you leave out. Call `pause()` before removing the chart.
 ## Playback
 
 The Play button uses `playAnimation.js`. Every step gets the same time, because the contract has
-no clock for each action, and a line under the chart says so. The button is left out if the
+no clock for each action, and a line of text says so. The button is left out if the
 reader prefers reduced motion.
 
 `playAnimation.js` has fixed trail colors, including the brand rose. A style rule inside this

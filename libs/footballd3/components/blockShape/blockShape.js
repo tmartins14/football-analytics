@@ -7,6 +7,8 @@
  *
  * The data is an average over several matches, in metres. It is drawn on a pitch of
  * 105 × 68 m and is not a snapshot of any moment.
+ *
+ * The text sits around the pitch, or to its left when the chart is wide.
  */
 
 import * as d3 from "d3";
@@ -23,6 +25,10 @@ const PITCH_LENGTH_M = 105;
 const PITCH_WIDTH_M = 68;
 const PITCH_PADDING = 6;
 const MAX_PX_PER_YARD = 7;
+// From this chart width, the text sits beside the pitch.
+const WIDE_WIDTH = 880;
+const COLUMN_GAP = 28;
+const MIN_TEXT_WIDTH = 260;
 const TRANSITION_MS = 300;
 const BLOCK_LABELS = { high: "High block", mid: "Mid block", low: "Low block" };
 
@@ -133,9 +139,18 @@ export function createBlockShape(selection, data, config = {}) {
       .style("font-family", BODY_FONT)
       .style("font-size", "14px")
       .style("line-height", 1.5);
-    container.append("div").attr("class", "block-shape-title").style("font-weight", 600).style("font-size", "16px");
 
-    const buttons = container.append("div")
+    const wide = width >= WIDE_WIDTH;
+    container
+      .style("display", wide ? "flex" : null)
+      .style("gap", wide ? `${COLUMN_GAP}px` : null)
+      .style("align-items", wide ? "flex-start" : null);
+    const text = wide
+      ? container.append("div").attr("class", "block-shape-text").style("flex", "1 1 0").style("min-width", 0)
+      : container;
+    text.append("div").attr("class", "block-shape-title").style("font-weight", 600).style("font-size", "16px");
+
+    const buttons = text.append("div")
       .attr("role", "group")
       .attr("aria-label", "Choose a block")
       .style("display", "flex")
@@ -159,8 +174,9 @@ export function createBlockShape(selection, data, config = {}) {
       });
 
     const svg = container.append("svg");
+    const pitchWidth = wide ? width - COLUMN_GAP - MIN_TEXT_WIDTH : width;
     const pitch = createPitch(svg, {
-      pxPerYard: Math.min((width - PITCH_PADDING * 2) / 120, MAX_PX_PER_YARD),
+      pxPerYard: Math.min((pitchWidth - PITCH_PADDING * 2) / 120, MAX_PX_PER_YARD),
       padding: PITCH_PADDING,
       showGoals: false,
       theme: { background: theme.surface, lines: theme.pitch, lineWeight: 1 },
@@ -181,13 +197,13 @@ export function createBlockShape(selection, data, config = {}) {
       .attr("stroke-width", 2)
       .attr("stroke-dasharray", "6 4");
 
-    const list = container.append("ul")
+    const list = text.append("ul")
       .style("list-style", "none")
       .style("margin", "10px 0 0")
       .style("padding", 0);
     const canadaText = addLegendRow(list, theme, "canada", "Canada");
     const opponentsText = addLegendRow(list, theme, "opponents", "Their opponents");
-    container.append("p")
+    text.append("p")
       .attr("class", "block-shape-caption")
       .style("margin", "8px 0 0")
       .style("font-size", "13px")

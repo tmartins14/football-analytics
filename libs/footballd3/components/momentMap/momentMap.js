@@ -9,7 +9,7 @@
  *
  * Composes on pitch.js for the pitch, freezeFrame.js for the players and
  * playAnimation.js for the Play button. Canada attacks left to right, or upwards when the
- * chart is narrow.
+ * chart is narrow. The text sits under the pitch, or to its right when the chart is wide.
  */
 
 import * as d3 from "d3";
@@ -29,6 +29,10 @@ const PITCH_WIDTH = 80;
 const PADDING = 14;
 const MAX_PX_PER_YARD = 7;
 const NARROW_WIDTH = 560;
+// From these chart widths, the text sits beside the pitch. A half pitch needs less room.
+const WIDE_WIDTH = { half: 640, full: 880 };
+const COLUMN_GAP = 28;
+const MIN_TEXT_WIDTH = 260;
 // How much of Canada's half stays visible beside the halfway line, in pixels.
 const HALFWAY_MARGIN = 8;
 
@@ -120,14 +124,14 @@ function describeView(goal, view) {
  * one coordinate system, so nothing needs to be mirrored.
  *
  * @param {d3.Selection} svg - SVG to draw into.
- * @param {number} width - Chart width in pixels.
+ * @param {number} width - Width available in pixels.
+ * @param {boolean} upwards - True if Canada attacks upwards.
  * @param {boolean} full - True for the full pitch.
  * @param {Object} theme - Colors to use.
  * @returns {{ g: d3.Selection, px: Function, svg: d3.Selection, view: Object }} The
  *   pitch, with the visible area as `view: { x, y, width, height }`.
  */
-function drawPitch(svg, width, full, theme) {
-  const upwards = width < NARROW_WIDTH;
+function drawPitch(svg, width, upwards, full, theme) {
   const yardsAcross = upwards ? PITCH_WIDTH : full ? PITCH_LENGTH : PITCH_LENGTH / 2;
   const edges = upwards || full ? PADDING * 2 : PADDING + HALFWAY_MARGIN;
   const pitch = createPitch(svg, {
@@ -548,7 +552,7 @@ export function createMomentMap(selection, data, config = {}) {
     }
   }
 
-  function renderLegend() {
+  function renderLegend(parent) {
     const items = options.view === "move"
       ? [
         ["line", "Pass or shot"],
@@ -565,7 +569,7 @@ export function createMomentMap(selection, data, config = {}) {
           ...(goal.off_ball.source === "shot_frame" ? [["line", "The shot"]] : [["key", "The key moment"]]),
         ]
         : [];
-    const legend = container.append("div")
+    const legend = parent.append("div")
       .attr("class", "moment-map-legend")
       .style("display", "flex")
       .style("flex-wrap", "wrap")
@@ -598,9 +602,9 @@ export function createMomentMap(selection, data, config = {}) {
     }
   }
 
-  function renderDetails() {
+  function renderDetails(parent, wide) {
     const key = goal.actions.find((action) => action.order === goal.key_moment.action_order);
-    const paragraph = (className, text, color = theme.text) => container.append("p")
+    const paragraph = (className, text, color = theme.text) => parent.append("p")
       .attr("class", className)
       .style("margin", "10px 0 0")
       .style("max-width", "68ch")
@@ -630,8 +634,9 @@ export function createMomentMap(selection, data, config = {}) {
         + `Canada had been in possession for ${goal.seconds_in_possession} seconds when the ball went in.`,
     );
 
-    if (options.view === "move") {
-      container.append("ol")
+    // Beside the pitch there is room for the steps in both views.
+    if (options.view === "move" || wide) {
+      parent.append("ol")
         .attr("class", "moment-map-steps")
         .style("margin", "10px 0 0")
         .style("padding-left", "26px")
@@ -688,13 +693,28 @@ export function createMomentMap(selection, data, config = {}) {
       ? goal.actions.flatMap((action) => [action.start, action.end])
       : [framed.start, framed.end, ...goal.off_ball.players];
     const full = points.some((point) => point && point.x < PITCH_LENGTH / 2);
-    pitch = drawPitch(container.append("svg"), width, full, theme);
+    const wide = width >= WIDE_WIDTH[full ? "full" : "half"];
+    const pitchWidth = wide ? width - COLUMN_GAP - MIN_TEXT_WIDTH : width;
+    const row = wide
+      ? container.append("div")
+        .attr("class", "moment-map-row")
+        .style("display", "flex")
+        .style("gap", `${COLUMN_GAP}px`)
+        .style("align-items", "flex-start")
+      : container;
+    const figure = wide ? row.append("div").attr("class", "moment-map-figure") : container;
+    const details = wide
+      ? row.append("div").attr("class", "moment-map-text").style("flex", "1 1 0").style("min-width", 0)
+      : container;
+    pitch = drawPitch(figure.append("svg"), pitchWidth, width < NARROW_WIDTH, full, theme);
+    // The legend wraps at the width of the pitch.
+    if (wide) figure.style("flex", "none").style("width", `${pitch.view.width}px`);
     pitch.svg.attr("class", "moment-map-pitch").attr("aria-label", describeView(goal, options.view));
     if (options.view === "move") drawMove(pitch, goal, theme);
     else drawMoment(pitch, goal, theme);
 
-    renderLegend();
-    renderDetails();
+    renderLegend(figure);
+    renderDetails(details, wide);
   }
 
   /**
