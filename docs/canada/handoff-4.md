@@ -5,37 +5,37 @@ No model was called. Everything below was tested with recorded fake replies.
   spec's list: gate, prices, cap and log), `config.yaml`, `prompts/{plan,draft,judge}.v1.md`, `library/`, `cache/README.md`, `README.md`
 - `tests/canada_style/`: `conftest.py`, `test_ask_{library,check,answer}.py`, `fixtures/ask/` (`adversarial.yaml` is new)
 - Changed: `Makefile`, `pyproject.toml`, `uv.lock`, `ai/canada_style/README.md`
-
 ## Commands that work (exit 0, no API key)
 `make canada`, `make canada-test`, `make canada-answers DRY_RUN=1`, `bash scripts/check_docs.sh`, `bash scripts/check_tests.sh`
 ## Outputs
 - `ask/library/sources.yaml`: 49 (38 outside documents, 11 notes). `ask/library/passages.jsonl`: 229 (47 outside, 182 from notes)
 - `output/answers.json`, `ask/EVAL.md` and `ask/claim_marks.yaml` do not exist yet
-
 ## How claims are checked (fourth build, with fixes)
 - **The model never writes a claim.** It gives an evidence ID and a sentence name, and code copies the sentence. `tools.py`
-  writes the ones about facts and goals (1,412). `library/sentences.yaml` (new, not in the spec's list) holds the 134 about
+  writes the ones about facts and goals (1,412). `library/sentences.yaml` (new, like `voices.yaml` not in the spec's list) holds the 134 about
   passages. Any other text is blocked. What is `missing` comes from a fixed list too, `REASONS` in `tools.py`.
 - **Main claim:** it has its own field. If it fails, the retry must fix it or give a new one that passes. Leaving it out, or
-  moving up a claim the first draft offered beside it, gives `not_measured`.
+  moving up a claim the first draft offered beside it, gives `not_measured`, except in the swap below.
 - **Tests, with a judge that approves everything:** 273 false claims and 32 true ones in a model's words are blocked, and all
   134 library sentences are saved.
 - **Limits of the judge:** the spec shows it only the claim and its evidence. So it can't say whether a claim answers the question,
   and it can't compare a sentence with the web page. The first rests on the draft prompt and the claim marks, the second on gate A.
 - **Known gaps refuse in code, whatever is picked.** Of the 20 open questions only r1 to r4 match. The holdouts were not tried.
-
-## Pending: gate A
-- Approve the questions: set `approved_by: Tyler` in `questions.yaml`.
-- Approve the library, models, prices and US$5 cap: set `approved_by: Tyler` in `config.yaml`. Read `library/sentences.yaml` first:
-  its 134 sentences are all an article or note can add to an answer. 131 come from 47 outside passages, 3 from two notes.
-- All 131 were read again for one match or group told as something wider. Six were reworded, one each in `tsn-style-03`,
-  `si-what-if-01`, `mls-marsch-start-01`, `cbc-set-pieces-01`, `tsn-stoney-clinical-01` and `fifa-olympic-press-01`.
-- All 131 were then checked for when, which match, who and whose view. Five were reworded (`tfa-copa-2024-01` 2, `espn-copa-2024-01` 1, `goal-morocco-2026-01` 2).
-- Pages compared on 2027-01-01: all 38 outside pages opened, 131 sentences compared. All 38 summaries were rewritten: 3 statements
-  that their page did not support are gone, and 1 moved to the page that says it. Sentences with statistics, ranks or causes stay searchable but can't be picked.
-- Read the new `draft.v1.md` and `judge.v1.md`. The estimate for the 20 open questions is about US$2.15.
+## Whose voice counts (Tyler's request with gate A)
+- `library/voices.yaml` gives all 134 sentences a voice: 57 canada, 39 writer, 31 definition, 3 report, 3 notes, 1 opponent.
+- **Search:** `WRITER_WEIGHT` in `index.py` (0.95) holds back the 11 passages that only offer writers' or opponents' views.
+- **Code:** a writer's or opponent's view can't lead an answer if the evidence has a fact, a goal or a Canada sentence about the
+  same team. If that is the main claim's only problem, the retry may swap it with a claim offered beside it. Left to the
+  prompt: articles on the women's 2026 team, and a Canada sentence in the writer's own passage.
+- **Top five for the nine open proposals:** still 7 of 9, and six lists are the same. i1 lost `tfa-copa-2024-01` for
+  `tsn-stoney-identity-01`. b5 moved `espn-women-2027-01` from 1st to 3rd and lost `iwf-w-final-01` for a note on xG that can't be
+  picked. b6 lost `iwf-w-final-01` for `cbc-paris-2024-01`. The last two fifth places are worse matches.
+## Pending: gate A, approved by Tyler on 2027-01-01 and not yet recorded
+- The coordinator sets `approved_by: Tyler` in `questions.yaml` and `config.yaml`, and `expected_passages`, once this change is checked.
+- `draft.v1.md` changed after the approval. All 131 outside sentences were compared with their pages on 2027-01-01, and none changed since.
+- The estimate for the 20 open questions is about US$2.15.
 - Read `METRIC_WORDS` in `tools.py` (how FIFA's metrics are worded). Their 64 definitions are still pending.
-- Set `expected_passages` in `questions.yaml`. Proposals, made after seeing the search results for the open questions.
+- `expected_passages`: proposals, made after seeing the search results for the open questions.
   Holdouts were not searched: i1 `tsn-style-02`; i2 `tsn-style-01`; i3 `tsn-style-03`; i4 `tsn-style-04`; i5 `fifa-efi-explained-01`; i6 `tsn-style-05`;
   b1 `tsn-style-01`; b2 `tsn-marsch-vision-01`; b4 `tsn-style-02`; b5 `tsn-style-01`; b6 `tsn-world-cup-lessons-01`;
   b7 `tsn-style-01`. b3 and the e and r questions need none.
@@ -55,5 +55,5 @@ No model was called. Everything below was tested with recorded fake replies.
 - **The call log is `ask/cache/ops_model_call.jsonl`**, not a table. The cap is counted from it, by UTC day. Commit it after a run.
 - **Known gaps are matched by words in the question** (`GAPS`), written with the questions in view. The refusal score partly measures them.
   "How does Canada play under Stoney?" is refused too, although articles describe it.
-- **Editing a summary means editing `sentences.yaml` too**, then `uv run python -m ai.canada_style.ask.index`. It stops if they differ.
+- **Editing a summary means editing `sentences.yaml` and `voices.yaml` too** (voices go by order), then `uv run python -m ai.canada_style.ask.index`. It stops if they differ.
 - **"Reported" follows the passage text.** Any 2026 article that mentions the women needs it, also in a claim about both teams.

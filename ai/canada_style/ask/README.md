@@ -3,7 +3,7 @@
 Answers questions about what Canada intends and what happened, and cites every claim. Answers are saved, so
 the public page never calls a model. The spec is `docs/specs/canada-04-ask-the-match.md`.
 
-**Status: waiting for gate A.** No model has been called. `output/answers.json` and `EVAL.md` do not exist yet.
+**Status: Tyler approved gate A on 2027-01-01, and the approval is not recorded yet.** No model has been called. `output/answers.json` and `EVAL.md` do not exist yet.
 
 ## Commands
 
@@ -31,15 +31,33 @@ Run `make canada` first. The first search downloads the embedding model (67 MB) 
    does not see the question, so it can't say whether a true claim answers it.
 6. A failed claim gets one retry with the reasons, then it is dropped. The main claim has its own field. If it
    fails, the retry has to fix it or give a new one. Leaving it out, or moving up a claim that was offered beside
-   it, makes the answer `not_measured`. A main claim that passed stays if the retry changes it or leaves it out.
+   it, makes the answer `not_measured`. The one exception is under "Whose voice counts". A main claim that passed stays if the retry changes it or leaves it out.
    If the retry returns `not_measured`, the whole answer is dropped, also when the main claim had passed.
 
 `tools.py` also lists known gaps, such as pressing data for the women's 2026 team. A question that matches one
 is never answered: every claim is blocked, whether it cites a fact, a goal or an article. What the page shows as missing comes from `REASONS`.
 
 To offer another sentence about an article, write it into the summary in `sources.yaml`, compare it with the page,
-add it to `sentences.yaml` and rebuild the passages. The rules are at the top of that file. To offer another
+add it to `sentences.yaml`, give it a voice in `voices.yaml` and rebuild the passages. The rules are at the top of both files. To offer another
 sentence about a fact, add it in `tools.py`.
+
+## Whose voice counts
+
+Tyler asked that Canada's coaches and Canada Soccer weigh more than journalists. `library/voices.yaml` gives each
+sentence a voice: `canada`, `definition`, `writer`, `opponent`, `report` or `notes`. It is used in three places:
+
+- **Search:** a passage that only offers `writer` or `opponent` sentences has its score multiplied by `WRITER_WEIGHT`
+  (0.95, in `index.py`). One that both searches put first then scores as if both had put it fourth. All other passages
+  count in full, so definitions and notes are not held back.
+- **Draft:** the model sees each voice. `draft.v1.md` tells it to prefer Canada's voices on what Canada wants and facts on
+  what happened, and to use a writer's view as support or when nothing else answers.
+- **Code** (`lead_problems` in `check.py`): a `writer` or `opponent` sentence can't be the main claim when the evidence
+  has a fact, a goal or a `canada` sentence about the same team. It can stand beside one. If this is the main claim's only
+  problem, the retry may swap it with a claim that was offered beside it.
+
+Two cases are left to the prompt. An article about the women's 2026 team may lead, because that team has no measurements.
+And a `canada` sentence in the same passage does not count, because its neighbours could then never lead.
+The rule compares teams, not topics: it can't tell whether the Canada sentence answers the question.
 
 ## Cost
 

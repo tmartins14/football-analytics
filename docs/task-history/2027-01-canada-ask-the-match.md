@@ -14,7 +14,7 @@ tags: [canada, rag, claude, evaluation, duckdb]
 
 ## Summary
 
-A question answerer now finds text in a library and numbers in the facts table, picks finished sentences as cited claims and checks each one. No model writes a claim. It was built and tested with recorded fake replies. No model has been called, because gate A is not approved.
+A question answerer now finds text in a library and numbers in the facts table, picks finished sentences as cited claims and checks each one. No model writes a claim. It was built and tested with recorded fake replies. No model has been called, because the gate A approval is not recorded yet.
 
 ## Context
 
@@ -24,6 +24,7 @@ Stages 1 to 3 produced the numbers and the charts. The page also needs short ans
 
 - `library/`: 38 outside documents, opened and summarised, plus 11 of Tyler's notes, as 229 passages.
 - `library/sentences.yaml`: the 134 sentences about passages that an answer may show, each compared with its page.
+- `library/voices.yaml`: whose voice each of those sentences carries.
 - `index.py`: local embeddings and DuckDB keyword search, joined by reciprocal rank fusion.
 - `tools.py`: the five lookups, and a list of known gaps.
 - `answer.py`, `check.py`, `model_calls.py`: plan, gather, pick sentences, check, judge, one retry, saved answers, daily cap and call log.
@@ -41,6 +42,10 @@ Stages 1 to 3 produced the numbers and the charts. The page also needs short ans
 - A question that matches a known gap is refused in code, whatever is picked. Before, an article sentence could still answer it. Tyler approved this on 2027-01-01.
 - Six library sentences told one match or one group as something wider. They now name the match or the group, or say less.
 - Five more library sentences gave the wrong time, left the match unclear or said "the" where the page says "a". All 131 outside sentences were checked against their pages for this, and only wording changed.
+- With gate A, Tyler asked for more weight on Canada's coaches and Canada Soccer. Each sentence has a voice, set from what it says, because match reports also quote coaches.
+- The search holds back writers' passages instead of lifting Canada's, so definitions and notes do not lose to Canada's voices. The weight was chosen from the fusion formula, before its results were seen.
+- Code stops a writer's view from leading when a fact or a Canada sentence about the same team is in the evidence. Articles on the women's 2026 team are exempt, because nothing about that team was measured.
+- When that is a main claim's only problem, the retry may move up a claim offered beside it. Otherwise a draft with the right claims in the wrong order would be refused.
 - The judge can't say whether a claim answers the question, because the spec shows it only the claim and its evidence.
 - The first claims in `tests/canada_style/fixtures/ask/adversarial.yaml` were written before the code, and more were added to attack it. Each false one runs through the whole path with a judge that approves everything.
 - The judge checks numbers, teams, metrics and ranks too, and is no longer told that they have been checked.
@@ -52,7 +57,7 @@ Stages 1 to 3 produced the numbers and the charts. The page also needs short ans
 
 ## Outcome
 
-Waiting for gate A. Then: the open questions, the holdouts once, Tyler's marks, and `answers.json`.
+Tyler approved gate A on 2027-01-01, and the coordinator records it after the voices are checked. Then: the open questions, the holdouts once, Tyler's marks, and `answers.json`.
 
 ## Where to look for more
 
