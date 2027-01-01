@@ -15,5 +15,11 @@ models:
     description: team_defensive_pressure.csv unpivoted into the long shape.
   - name: stg_team_set_plays
     description: team_set_plays.csv in the long shape.
+  - name: stg_paris_matches
+    description: Paris 2024 matches in the columns of stg_matches. venue is null where a character could not be read.
+  - name: stg_paris_teams
+    description: Paris 2024 teams with the team set added.
+  - name: stg_paris_team_metrics
+    description: Paris 2024 values with numbers cast.
   - name: stg_team_metrics
-    description: All four stat files in one long table. Each row has a reject_reason, or null if it is kept.
+    description: Every stat row from every source in one long table. Each row has a reject_reason, or null if it is kept.

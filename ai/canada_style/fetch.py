@@ -2,6 +2,7 @@
 
 import csv
 import hashlib
+import http.client
 import json
 import os
 import time
@@ -63,7 +64,8 @@ def _download(url: str) -> bytes:
     try:
         with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
             return response.read()
-    except (urllib.error.URLError, TimeoutError) as error:
+    # HTTPException covers a connection cut part-way through a file.
+    except (urllib.error.URLError, TimeoutError, http.client.HTTPException) as error:
         raise FetchError(f"could not download {url}: {error}") from error
 
 

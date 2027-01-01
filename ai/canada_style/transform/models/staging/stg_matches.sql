@@ -6,6 +6,8 @@ with source as (
 typed as (
     select
         match_id,
+        'FIFA World Cup' as tournament,
+        2026 as tournament_year,
         try_cast(match_number as integer) as match_number,
         try_strptime(date, '%d %B %Y')::date as match_date,
         kickoff,

@@ -63,6 +63,8 @@ Not in these reports: xG. Do not load it or fill it in. Skip corners; the report
 
 - 26 matches, 12 teams and 52 team-match rows for every ranked metric.
 - The stage 1 row counts for `wc26_csv` have not changed.
+- For `fifa_pdf_oft24`, a missing value passes the completeness test only if `rejected_rows` holds a matching row with the reason. `wc26_csv` keeps the strict test.
+- The stage 1 `full_data` tests read Canada's five-match table and the match and team counts from `control_values.json`, not from numbers typed into the SQL.
 - Both teams' phases, pressures, turnovers and shapes in Canada's four matches match `paris_2024` in `control_values.json`.
 - The third shape number falls from high to mid to low block for every team in every match. If it doesn't, stop.
 - Canada's four-match averages: high press 5.0%, counter-press 13.75%, attacking transition 20.75%, counter-attack 1.0%, low block 10.5%, goals 1.25.

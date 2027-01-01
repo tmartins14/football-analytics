@@ -35,3 +35,30 @@ select
     'cast_failed' as reason
 from {{ ref('stg_match_teams') }}
 where score is null
+
+union all
+
+select
+    source_id,
+    'paris_matches' as source_table,
+    match_id,
+    null as team_id,
+    null as metric_id,
+    concat_ws(' | ', match_number_text, match_date_text, home_score_text, away_score_text) as value_text,
+    'cast_failed' as reason
+from {{ ref('stg_paris_matches') }}
+where cast_failed
+
+union all
+
+-- The match is kept with a blank venue.
+select
+    source_id,
+    'paris_matches' as source_table,
+    match_id,
+    null as team_id,
+    null as metric_id,
+    venue_text as value_text,
+    'unreadable_in_pdf' as reason
+from {{ ref('stg_paris_matches') }}
+where venue is null

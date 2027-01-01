@@ -24,6 +24,8 @@ from ai.canada_style.verify_fifa import check_match
 FIXTURES = Path(__file__).parent / "fixtures"
 FIXTURE_EXCLUDES = ("tag:release", "tag:full_data")
 MATCHES, TEAMS = 5, 2
+# Every build also loads the committed Paris 2024 CSVs: 26 matches, two teams each.
+PARIS_PAIRS = 26 * 2
 
 
 def _paths(folder: Path) -> Paths:
@@ -69,14 +71,16 @@ def test_manifest_follows_the_contract(built):
     assert written == manifest
     assert written["run_id"] == log.run_id
     assert written["rows_by_family"] == {
-        "key": 13 * pairs,
-        "phase": 17 * pairs,
-        "pressure": 9 * pairs,
+        "key": 13 * pairs + 4 * PARIS_PAIRS,
+        "phase": 17 * pairs + 17 * PARIS_PAIRS,
+        "pressure": 9 * pairs + 2 * PARIS_PAIRS,
         "set_play": 16 * pairs,
+        "shape": 9 * PARIS_PAIRS,
     }
     assert written["rejected"] == [
         {"reason": "possession_in_contest", "rows": MATCHES},
         {"reason": "two_numbers_in_one_cell", "rows": 3 * pairs},
+        {"reason": "unreadable_in_pdf", "rows": 1},  # the venue of 134624
     ]
     assert written["tests"]["passed"] > 0
     assert (written["tests"]["failed"], written["tests"]["skipped"]) == (0, 0)

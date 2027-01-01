@@ -1,6 +1,14 @@
 -- One row per match.
+with matches as (
+    select * from {{ ref('stg_matches') }}
+    union all by name
+    select * from {{ ref('stg_paris_matches') }}
+)
+
 select
     match_id,
+    tournament,
+    tournament_year,
     match_number,
     match_date,
     kickoff,
@@ -13,5 +21,5 @@ select
     penalty_result,
     source_url,
     source_id
-from {{ ref('stg_matches') }}
+from matches
 where not cast_failed

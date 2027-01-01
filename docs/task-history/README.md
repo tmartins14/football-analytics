@@ -19,6 +19,7 @@ to find what you need without opening every doc.
 | DATA-SPEC-v2: the tactical findings layer | in-progress | 2026-10-12 → ongoing | `libs/statsbomb`, `ai/match_summary` | [2026-10-data-spec-v2-tactical-findings.md](2026-10-data-spec-v2-tactical-findings.md) |
 | DATA-SPEC-v3: phase findings and player contribution | in-progress | 2026-10-16 → ongoing | `ai/match_summary` | [2026-10-data-spec-v3-phase-findings.md](2026-10-data-spec-v3-phase-findings.md) |
 | Canada stage 1: the facts table | done | 2026-12-31 | `ai/canada_style` | [2026-12-canada-facts-table.md](2026-12-canada-facts-table.md) |
+| Canada stage 1b: the women's Paris 2024 data | done | 2026-12-31 | `ai/canada_style` | [2026-12-canada-paris-2024.md](2026-12-canada-paris-2024.md) |
 
 ## For an agent landing here cold
 

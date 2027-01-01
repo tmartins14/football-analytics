@@ -1,4 +1,4 @@
--- Every stat row from the four stat files, each with a reject_reason or null.
+-- Every stat row from every source, each with a reject_reason or null.
 -- Rows without a reason go to fct_team_match_metric; the rest go to rejected_rows.
 -- A new source adds its own staging model and one more entry here.
 {% set stat_models = [
@@ -6,6 +6,7 @@
     ('team_phases', 'wc26_csv'),
     ('team_defensive_pressure', 'wc26_csv'),
     ('team_set_plays', 'wc26_csv'),
+    ('paris_team_metrics', 'fifa_pdf_oft24'),
 ] %}
 
 with unioned as (
@@ -24,6 +25,7 @@ select
     case
         when team_id = 'CONTEST' then 'possession_in_contest'
         when regexp_full_match(value_text, '\d+ \(\d+\)') then 'two_numbers_in_one_cell'
+        when source_id = 'fifa_pdf_oft24' and value_text is null then 'unreadable_in_pdf'
         when value is null then 'cast_failed'
         when source_page_text is not null and source_page is null then 'cast_failed'
     end as reject_reason
