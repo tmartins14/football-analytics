@@ -22,7 +22,6 @@ No model was called. Everything below was tested with recorded fake replies.
   134 library sentences are saved.
 - **Limits of the judge:** the spec shows it only the claim and its evidence. So it can't say whether a claim answers the question,
   and it can't compare a sentence with the web page. The first rests on the draft prompt and the claim marks, the second on gate A.
-
 - **Known gaps refuse in code, whatever is picked.** Of the 20 open questions only r1 to r4 match. The holdouts were not tried.
 
 ## Pending: gate A
@@ -31,6 +30,7 @@ No model was called. Everything below was tested with recorded fake replies.
   its 134 sentences are all an article or note can add to an answer. 131 come from 47 outside passages, 3 from two notes.
 - All 131 were read again for one match or group told as something wider. Six were reworded, one each in `tsn-style-03`,
   `si-what-if-01`, `mls-marsch-start-01`, `cbc-set-pieces-01`, `tsn-stoney-clinical-01` and `fifa-olympic-press-01`.
+- All 131 were then checked for when, which match, who and whose view. Five were reworded (`tfa-copa-2024-01` 2, `espn-copa-2024-01` 1, `goal-morocco-2026-01` 2).
 - Pages compared on 2027-01-01: all 38 outside pages opened, 131 sentences compared. All 38 summaries were rewritten: 3 statements
   that their page did not support are gone, and 1 moved to the page that says it. Sentences with statistics, ranks or causes stay searchable but can't be picked.
 - Read the new `draft.v1.md` and `judge.v1.md`. The estimate for the 20 open questions is about US$2.15.
