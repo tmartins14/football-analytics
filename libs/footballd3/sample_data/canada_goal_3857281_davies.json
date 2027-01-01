@@ -1,0 +1,320 @@
+{
+  "goal_id": "3857281-1",
+  "match_id": "3857281",
+  "team": "men",
+  "opponent": "Croatia",
+  "competition": "World Cup 2022",
+  "scorer": "Alphonso Davies",
+  "own_goal": false,
+  "minute_label": "1'",
+  "start_type": "open_play",
+  "seconds_in_possession": 45.4,
+  "evidence": "events_360",
+  "actions": [
+    {
+      "order": 1,
+      "type": "pass",
+      "by_canada": true,
+      "player": "Steven Vitória",
+      "start": {
+        "x": 21.4,
+        "y": 62.0
+      },
+      "end": {
+        "x": 33.3,
+        "y": 76.2
+      },
+      "label": "Vitória passes"
+    },
+    {
+      "order": 2,
+      "type": "carry",
+      "by_canada": true,
+      "player": "Tajon Buchanan",
+      "start": {
+        "x": 33.3,
+        "y": 76.2
+      },
+      "end": {
+        "x": 33.6,
+        "y": 74.7
+      },
+      "label": "Buchanan carries the ball"
+    },
+    {
+      "order": 3,
+      "type": "pass",
+      "by_canada": true,
+      "player": "Tajon Buchanan",
+      "start": {
+        "x": 33.6,
+        "y": 74.7
+      },
+      "end": {
+        "x": 15.5,
+        "y": 61.1
+      },
+      "label": "Buchanan passes"
+    },
+    {
+      "order": 4,
+      "type": "carry",
+      "by_canada": true,
+      "player": "Steven Vitória",
+      "start": {
+        "x": 15.5,
+        "y": 61.1
+      },
+      "end": {
+        "x": 13.8,
+        "y": 54.5
+      },
+      "label": "Vitória carries the ball"
+    },
+    {
+      "order": 5,
+      "type": "pass",
+      "by_canada": true,
+      "player": "Steven Vitória",
+      "start": {
+        "x": 13.8,
+        "y": 54.5
+      },
+      "end": {
+        "x": 3.9,
+        "y": 32.8
+      },
+      "label": "Vitória passes"
+    },
+    {
+      "order": 6,
+      "type": "carry",
+      "by_canada": true,
+      "player": "Milan Borjan",
+      "start": {
+        "x": 3.9,
+        "y": 32.8
+      },
+      "end": {
+        "x": 3.9,
+        "y": 32.8
+      },
+      "label": "Borjan carries the ball"
+    },
+    {
+      "order": 7,
+      "type": "pass",
+      "by_canada": true,
+      "player": "Milan Borjan",
+      "start": {
+        "x": 3.9,
+        "y": 32.8
+      },
+      "end": {
+        "x": 62.6,
+        "y": 55.4
+      },
+      "label": "Borjan passes"
+    },
+    {
+      "order": 8,
+      "type": "carry",
+      "by_canada": true,
+      "player": "Cyle Larin",
+      "start": {
+        "x": 62.6,
+        "y": 55.4
+      },
+      "end": {
+        "x": 66.8,
+        "y": 62.0
+      },
+      "label": "Larin carries the ball"
+    },
+    {
+      "order": 9,
+      "type": "pass",
+      "by_canada": true,
+      "player": "Cyle Larin",
+      "start": {
+        "x": 66.8,
+        "y": 62.0
+      },
+      "end": {
+        "x": 80.0,
+        "y": 76.2
+      },
+      "label": "Larin passes"
+    },
+    {
+      "order": 10,
+      "type": "carry",
+      "by_canada": true,
+      "player": "Tajon Buchanan",
+      "start": {
+        "x": 80.0,
+        "y": 76.2
+      },
+      "end": {
+        "x": 98.2,
+        "y": 67.0
+      },
+      "label": "Buchanan carries the ball"
+    },
+    {
+      "order": 11,
+      "type": "pass",
+      "by_canada": true,
+      "player": "Tajon Buchanan",
+      "start": {
+        "x": 98.2,
+        "y": 67.0
+      },
+      "end": {
+        "x": 109.6,
+        "y": 36.4
+      },
+      "label": "Buchanan crosses"
+    },
+    {
+      "order": 12,
+      "type": "shot",
+      "by_canada": true,
+      "player": "Alphonso Davies",
+      "start": {
+        "x": 109.6,
+        "y": 36.4
+      },
+      "end": {
+        "x": 120.0,
+        "y": 40.4
+      },
+      "label": "Davies scores"
+    }
+  ],
+  "key_moment": {
+    "action_order": 11,
+    "category": "cross",
+    "why": "Buchanan's cross raised Canada's chance of scoring more than any other action in the 20 seconds before the goal.",
+    "gain": 0.0785183,
+    "close_call": false,
+    "runner_up_order": null,
+    "picked_by": "rule"
+  },
+  "off_ball": {
+    "source": "360",
+    "visible_players": 15,
+    "players": [
+      {
+        "x": 74.8,
+        "y": 21.0,
+        "canada": true,
+        "on_ball": false,
+        "keeper": false
+      },
+      {
+        "x": 81.5,
+        "y": 52.2,
+        "canada": true,
+        "on_ball": false,
+        "keeper": false
+      },
+      {
+        "x": 83.9,
+        "y": 39.4,
+        "canada": false,
+        "on_ball": false,
+        "keeper": false
+      },
+      {
+        "x": 84.8,
+        "y": 41.9,
+        "canada": true,
+        "on_ball": false,
+        "keeper": false
+      },
+      {
+        "x": 86.7,
+        "y": 53.1,
+        "canada": false,
+        "on_ball": false,
+        "keeper": false
+      },
+      {
+        "x": 96.8,
+        "y": 45.9,
+        "canada": false,
+        "on_ball": false,
+        "keeper": false
+      },
+      {
+        "x": 97.5,
+        "y": 31.5,
+        "canada": true,
+        "on_ball": false,
+        "keeper": false
+      },
+      {
+        "x": 98.1,
+        "y": 59.4,
+        "canada": false,
+        "on_ball": false,
+        "keeper": false
+      },
+      {
+        "x": 98.2,
+        "y": 67.0,
+        "canada": true,
+        "on_ball": true,
+        "keeper": false
+      },
+      {
+        "x": 100.8,
+        "y": 33.1,
+        "canada": false,
+        "on_ball": false,
+        "keeper": false
+      },
+      {
+        "x": 101.2,
+        "y": 38.4,
+        "canada": true,
+        "on_ball": false,
+        "keeper": false
+      },
+      {
+        "x": 103.7,
+        "y": 60.3,
+        "canada": false,
+        "on_ball": false,
+        "keeper": false
+      },
+      {
+        "x": 104.5,
+        "y": 38.5,
+        "canada": false,
+        "on_ball": false,
+        "keeper": false
+      },
+      {
+        "x": 104.5,
+        "y": 52.9,
+        "canada": false,
+        "on_ball": false,
+        "keeper": false
+      },
+      {
+        "x": 106.1,
+        "y": 58.9,
+        "canada": true,
+        "on_ball": false,
+        "keeper": false
+      }
+    ],
+    "opponents_goal_side": 4,
+    "opponents_bypassed": 4,
+    "receiver_space": null,
+    "note": "At the start of the key moment. 15 of 22 players are visible. A player outside the camera view is unknown, not absent. The pass ended outside the view, so the receiver's space is not known."
+  },
+  "source_url": "https://github.com/statsbomb/open-data/blob/master/data/events/3857281.json"
+}

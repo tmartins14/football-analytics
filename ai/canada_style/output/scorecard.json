@@ -1,0 +1,85 @@
+{
+  "rows": [
+    {
+      "principle": "press",
+      "label": "Press",
+      "men": {
+        "status": "measured",
+        "headline": "Yes, through timing rather than volume",
+        "evidence": "5th of 48 for time in a high press, 23rd for pressures, adjusted for possession",
+        "metric_ids": [
+          "phase.out_of_possession.high_press",
+          "derived.pressures_per_50_opponent_possession"
+        ],
+        "source_url": "https://github.com/Alamyy/Worldcup26/tree/7cc05cdc046f505939bb27f5097e22f9a2cb8a7d/data/csv"
+      },
+      "women": {
+        "status": "measured",
+        "headline": "Yes, they pressed high",
+        "evidence": "2nd of 12 for time in a high press, 6th for counter-press",
+        "metric_ids": [
+          "phase.out_of_possession.high_press",
+          "phase.out_of_possession.counter_press"
+        ],
+        "source_url": "https://www.fifatrainingcentre.com/en/game/tournaments/olympic-football-tournament/2024/post-match-summary-reports-women.php"
+      }
+    },
+    {
+      "principle": "attack_quickly",
+      "label": "Attack quickly",
+      "men": {
+        "status": "measured",
+        "headline": "Half: the breaks came, the goals didn't",
+        "evidence": "8th for time in attacking transition, 34th for goals",
+        "metric_ids": [
+          "phase.in_possession.attacking_transition",
+          "key.goals"
+        ],
+        "source_url": "https://github.com/Alamyy/Worldcup26/tree/7cc05cdc046f505939bb27f5097e22f9a2cb8a7d/data/csv"
+      },
+      "women": {
+        "status": "measured",
+        "headline": "Not clearly",
+        "evidence": "7th of 12 for time in attacking transition, 9th for goals",
+        "metric_ids": [
+          "phase.in_possession.attacking_transition",
+          "key.goals"
+        ],
+        "source_url": "https://www.fifatrainingcentre.com/en/game/tournaments/olympic-football-tournament/2024/post-match-summary-reports-women.php"
+      }
+    },
+    {
+      "principle": "compact",
+      "label": "Stay compact",
+      "men": {
+        "status": "measured",
+        "headline": "Likely, and higher up the pitch",
+        "evidence": "As short as opponents in the mid block, with a line 5 m higher",
+        "metric_ids": [
+          "shape.mid.length_m",
+          "shape.mid.line_height_m"
+        ],
+        "source_url": "https://www.fifatrainingcentre.com/"
+      },
+      "women": {
+        "status": "measured",
+        "headline": "Yes, as compact as opponents",
+        "evidence": "28 m long in the mid block, opponents 28 m",
+        "metric_ids": [
+          "shape.mid.length_m"
+        ],
+        "source_url": "https://www.fifatrainingcentre.com/en/game/tournaments/olympic-football-tournament/2024/post-match-summary-reports-women.php"
+      }
+    }
+  ],
+  "metadata": {
+    "contract_version": "1.0.0",
+    "run_id": "20270101T170552Z-5b14b09",
+    "matches": 8,
+    "excluded": [
+      "Canada v Qatar, 2026 World Cup"
+    ],
+    "reason": "Qatar had two players sent off, so the match is left out for both teams.",
+    "source": "FIFA Training Centre via Worldcup26 (CC BY 4.0), and FIFA's match reports"
+  }
+}
