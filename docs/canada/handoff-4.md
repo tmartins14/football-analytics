@@ -10,7 +10,6 @@ No model was called. Everything below was tested with recorded fake replies.
 - Changed: `Makefile`, `pyproject.toml`, `uv.lock`, `ai/canada_style/README.md`
 
 ## Commands that work (exit 0, no API key)
-
 `make canada`, `make canada-test`, `make canada-answers DRY_RUN=1`, `bash scripts/check_docs.sh`, `bash scripts/check_tests.sh`
 
 ## Outputs
@@ -32,8 +31,7 @@ No model was called. Everything below was tested with recorded fake replies.
 - Approve the library, models, prices and US$5 cap: set `approved_by: Tyler` in `config.yaml`. Since the first check, 36 of
   the 38 outside summaries are rewritten and six FIFA dates are filled in (11 Nov 2022).
 - Read the new `draft.v1.md` and `judge.v1.md`. The estimate for the 20 open questions is about US$2.27.
-- Read the fixed sentences. They put FIFA's metrics into words, and the 64 metric definitions are still pending. The words are
-  in `METRIC_WORDS` in `tools.py`, and examples in `test_python_writes_the_sentence`.
+- Read how FIFA's metrics are worded, in `METRIC_WORDS` in `tools.py`. Their 64 definitions are still pending.
 - Set `expected_passages` in `questions.yaml`. Proposals, made after seeing the search results for the open questions.
   Holdouts were not searched: i1 `tsn-style-02`; i2 `tsn-style-01`; i3 `tsn-style-03`; i4 `tsn-style-04`; i5 `fifa-efi-explained-01`; i6 `tsn-style-05`;
   b1 `tsn-style-01`; b2 `tsn-marsch-vision-01`; b4 `tsn-style-02`; b5 `tsn-style-01`; b6 `tsn-world-cup-lessons-01`;
@@ -45,7 +43,7 @@ No model was called. Everything below was tested with recorded fake replies.
 - Could not be opened: two Canada Soccer pages on Heiner-Møller's appointment (403), MLSsoccer on the September 2024
   win over the USA (504), The Analyst on the Copa América 2024 semi-finals (403).
 - Three of the 14 notes are byte-for-byte copies, so 11 are indexed: `epv.md`, `obso.md`, `skillcorner_progressive_passing.md`.
-- Only the free part of the Elite Soccer page was read. Total Football Analysis is dated by its page data, 1 July 2024.
+- Only the free part of the Elite Soccer page was read.
 
 ## What the next stage would trip over
 
