@@ -9,11 +9,11 @@ Contract version: 1.0.0
 | 1b | `claude/canada-01b-paris-2024` | c6b5c37 | done | PASS | https://github.com/tmartins14/football-analytics/pull/43 | none |
 | 2 | `claude/canada-02-key-moments` | 2936c29 | done | PASS | https://github.com/tmartins14/football-analytics/pull/44 | none |
 | 3 | `claude/canada-03-visuals` | 2151c2b | done | PASS | https://github.com/tmartins14/football-analytics/pull/45 | none; B approved and C cleared 2027-01-01 |
-| 4 | `claude/canada-04-ask-the-match` | 64eedfe | stopped after the third build | FAIL (third) | | A |
+| 4 | `claude/canada-04-ask-the-match` | 64eedfe | fourth try running | FAIL (third) | | A |
 
 Left out for lack of data: none
 
-Next action: stopped. Stage 4 failed a third check, so Tyler decides how to go on. Claims about facts now pass, because Python writes them. Two problems are left: claims from articles can still set Canada beside other teams in some wordings (`check.py`, `_BESIDE_OTHERS`), and a failed main claim that the retry leaves out does not make the answer `not_measured` (`answer.py`, `draft.v1.md`). No API call was made.
+Next action: wait for the fourth stage 4 builder, then run the checker again, including the accuracy of every library sentence. If it fails again, stop and report to Tyler. No API call before gate A.
 
 Gate C cleared on 2027-01-01: Tyler published `footballd3` 0.1.5 to npm. The published files match `main` at 8fc9704.
 
@@ -21,6 +21,7 @@ Merge state on 2027-01-01: stages 1, 1b and 2 (pull request 46), the dark-mode f
 
 Decisions by Tyler:
 
+- 2027-01-01, stage 4, fourth try: claims from articles and notes use library sentences. The model picks sentences already written in the library and never writes its own. Every sentence that can be picked must be accurate to its source page and is checked before gate A. A failed main claim makes the answer `not_measured`, also when the retry leaves it out.
 - 2027-01-01, stage 4: a third try is allowed after two failures, with a stricter claim check. The model points to a fact, and code writes in the number, team, metric and rank. Comparisons use a fixed set of phrasings that code can verify, and anything else is blocked. The judge is told to check the numbers too.
 - 2027-01-01, gate B: Tyler approved the chart screenshots at 59b6a41.
 - 2027-01-01, gate B, second look: fix the "Key moment" label in `momentMap` so it never touches or crosses the pitch edge. Nothing else changes.
