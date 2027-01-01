@@ -45,7 +45,7 @@ Women's verdicts: "Yes, they pressed high" (2nd of 12), "Not clearly" (7th, goal
 - **The components add no outer padding.** Mount them in a plain `div` inside the card. The default width is the
   container's `clientWidth`, which counts its padding.
 - **The 340 px screenshots draw the charts at 282 px** (12 px page margin, 16 px card padding, both chosen here).
-- **The components do not watch their container or the theme.** Call `update({ width })` and `update({ theme })`.
+- **The components do not watch their container, theme or fonts.** Call `update({ width })`, `update({ theme })` or `update()`.
 - **`rankStrip` has a `principle` option**, so the Press and Attack quickly sections can each show their own rows.
 - **`metadata.excluded` is `["Canada v Qatar, 2026 World Cup"]`, not a match ID.** Captions show it only for the set
   whose `tournament` the text ends with.
@@ -54,7 +54,6 @@ Women's verdicts: "Yes, they pressed high" (2nd of 12), "Not clearly" (7th, goal
   pitch and five steps. The key moment is step 11, not 4.
 - **Under 560 px wide, `momentMap` turns the pitch** so that Canada attacks upwards.
 - **The four 2024 goals have positions only at the shot.** Their second view is called "Players at the shot".
-- **`momentMap` measures its labels when it draws.** If a wider font loads later, call `update()`.
 - **Play gives every step the same time**, because `moments.json` has no clock for each action. The chart says so.
 - **d3 tree-shaking can drop `d3-transition`**, which `freezeFrame` needs. Two components guard against it.
 - The men's compact `source_url` is FIFA Training Centre's home page. No hub page for the 2026 reports was found.
