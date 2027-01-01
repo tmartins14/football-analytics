@@ -38,6 +38,8 @@ Stages 1 to 3 produced the numbers and the charts. The page also needs short ans
 - The third version let a model write claims about passages from a list of reviewed words. "Canada is fast, opponents calm." still passed. Tyler decided that claims about passages must be library sentences too, picked by ID. The word list and the patterns are gone.
 - A sentence with a statistic, a rank or a cause can't be picked. It stays in the passage, so a search can find it.
 - The main claim has its own field in the draft. Before, a retry that left out a failed main claim was still saved as an answer.
+- A question that matches a known gap is refused in code, whatever is picked. Before, an article sentence could still answer it. Tyler approved this on 2027-01-01.
+- Six library sentences told one match or one group as something wider. They now name the match or the group, or say less.
 - The judge can't say whether a claim answers the question, because the spec shows it only the claim and its evidence.
 - The first claims in `tests/canada_style/fixtures/ask/adversarial.yaml` were written before the code, and more were added to attack it. Each false one runs through the whole path with a judge that approves everything.
 - The judge checks numbers, teams, metrics and ranks too, and is no longer told that they have been checked.
