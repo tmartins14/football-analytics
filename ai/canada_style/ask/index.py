@@ -1,6 +1,6 @@
 """index — turns the library into passages, and searches them.
 
-`sources.yaml` and `sentences.yaml` become `passages.jsonl` (in git). That becomes `index.duckdb` (not in
+`sources.yaml`, `sentences.yaml` and `voices.yaml` become `passages.jsonl` (in git). That becomes `index.duckdb` (not in
 git), which holds one embedding per passage and DuckDB's keyword index. The first
 build downloads the embedding model and DuckDB's `fts` extension, once.
 
@@ -14,8 +14,8 @@ import hashlib
 import json
 import re
 import sys
-from collections.abc import Callable, Sequence
-from dataclasses import dataclass
+from collections.abc import Callable, Mapping, Sequence
+from dataclasses import dataclass, replace
 from datetime import date
 from functools import cache
 from pathlib import Path
@@ -29,6 +29,7 @@ ASK_DIR = Path(__file__).resolve().parent
 REPO_DIR = ASK_DIR.parents[2]
 SOURCES_PATH = ASK_DIR / "library" / "sources.yaml"
 SENTENCES_PATH = ASK_DIR / "library" / "sentences.yaml"
+VOICES_PATH = ASK_DIR / "library" / "voices.yaml"
 PASSAGES_PATH = ASK_DIR / "library" / "passages.jsonl"
 INDEX_PATH = ASK_DIR / "library" / "index.duckdb"
 
@@ -40,6 +41,12 @@ TOP_K = 5
 # How many results each search hands to the fusion, and its usual constant.
 CANDIDATES = 20
 FUSION_K = 60
+# What a passage's score is multiplied by when it only offers what a journalist, an analyst or an opponent says. Tyler
+# wants Canada's own voices to weigh more. Only these passages are held back, so definitions and notes keep their place
+# beside Canada's voices. At 0.95, one that both searches put first scores as if both had put it fourth: a few
+# passages that match nearly as well can pass it, and it will usually still make the top five. Chosen from that sum, not
+# from search results.
+WRITER_WEIGHT = 0.95
 
 # A link to a file in this repo marks a source as one of Tyler's own notes.
 NOTES_URL = "https://github.com/tmartins14/football-analytics/blob/main/"
@@ -49,6 +56,10 @@ SOURCE_KEYS = {
 TEAMS = ("men", "women", "both")
 # "all" matches every filter. "context" is background, found only without a filter.
 PRINCIPLES = ("press", "attack_quickly", "compact", "all", "context")
+# Whose voice a sentence carries. voices.yaml says what each one means.
+VOICES = ("canada", "definition", "writer", "opponent", "report", "notes")
+# Someone's view of Canada from outside.
+OUTSIDE_VIEWS = frozenset({"writer", "opponent"})
 
 Embedder = Callable[[Sequence[str]], list[list[float]]]
 
@@ -74,6 +85,8 @@ class Passage:
     speaker: str | None
     # The sentences an answer may show, word for word from the text. Empty for a passage that is only searchable.
     sentences: tuple[str, ...] = ()
+    # Whose voice each of those sentences carries, in the same order.
+    voices: tuple[str, ...] = ()
 
 
 def load_sources(path: Path = SOURCES_PATH) -> list[dict]:
@@ -221,6 +234,55 @@ def make_passages(sources: list[dict], sentences: dict[str, list[str]], repo_dir
     return passages
 
 
+def load_voices(path: Path = VOICES_PATH) -> dict[str, list[str]]:
+    """Read voices.yaml.
+
+    Args:
+        path: The YAML file.
+
+    Returns:
+        The voice of each sentence in sentences.yaml, by passage ID.
+    """
+    return yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
+def add_voices(passages: list[Passage], voices: dict[str, list[str]]) -> list[Passage]:
+    """Give every sentence its voice.
+
+    Args:
+        passages: Result of make_passages.
+        voices: Result of load_voices.
+
+    Returns:
+        The same passages, with voices.
+
+    Raises:
+        LibraryError: A sentence has no voice, a voice has no sentence, or a
+            voice is unknown.
+    """
+    if unknown := set(voices) - {item.passage_id for item in passages}:
+        raise LibraryError(f"voices.yaml names passages that do not exist: {', '.join(sorted(unknown))}")
+    for item in passages:
+        found = voices.get(item.passage_id, [])
+        if len(found) != len(item.sentences):
+            raise LibraryError(f"{item.passage_id}: {len(item.sentences)} sentences and {len(found)} voices")
+        if wrong := set(found) - set(VOICES):
+            raise LibraryError(f"{item.passage_id}: unknown voice {', '.join(sorted(wrong))}")
+    return [replace(item, voices=tuple(voices.get(item.passage_id, ()))) for item in passages]
+
+
+def search_weight(passage: Passage) -> float:
+    """Say how much a passage counts in a search.
+
+    Args:
+        passage: A passage from the library.
+
+    Returns:
+        WRITER_WEIGHT if it offers nothing but views from outside Canada's teams, and 1 for every other passage.
+    """
+    return WRITER_WEIGHT if passage.voices and OUTSIDE_VIEWS.issuperset(passage.voices) else 1.0
+
+
 def write_passages(passages: list[Passage], path: Path = PASSAGES_PATH) -> None:
     """Write passages.jsonl.
 
@@ -241,7 +303,7 @@ def read_passages(path: Path = PASSAGES_PATH) -> list[Passage]:
         Every passage.
     """
     rows = (json.loads(line) for line in path.read_text(encoding="utf-8").splitlines())
-    return [Passage(**row | {"sentences": tuple(row["sentences"])}) for row in rows]
+    return [Passage(**row | {key: tuple(row[key]) for key in ("sentences", "voices")}) for row in rows]
 
 
 @cache
@@ -275,20 +337,22 @@ def _fingerprint(passages: list[Passage]) -> str:
     return hashlib.sha256(content.encode()).hexdigest()
 
 
-def fuse(rankings: Sequence[Sequence[str]], limit: int = TOP_K) -> list[str]:
+def fuse(rankings: Sequence[Sequence[str]], limit: int = TOP_K, weights: Mapping[str, float] | None = None) -> list[str]:
     """Combine rankings with reciprocal rank fusion.
 
     Args:
         rankings: Lists of IDs, best first.
         limit: How many IDs to return.
+        weights: What to multiply an ID's sum by. 1 for an ID that is not in it.
 
     Returns:
-        The IDs with the highest sum of 1 / (60 + rank). Ties go in ID order.
+        The IDs with the highest sum of 1 / (60 + rank), times their weight. Ties go in ID order.
     """
+    weights = weights or {}
     scores: dict[str, float] = {}
     for ranking in rankings:
         for rank, item in enumerate(ranking, 1):
-            scores[item] = scores.get(item, 0) + 1 / (FUSION_K + rank)
+            scores[item] = scores.get(item, 0) + weights.get(item, 1) / (FUSION_K + rank)
     return sorted(scores, key=lambda item: (-scores[item], item))[:limit]
 
 
@@ -367,7 +431,8 @@ class Library:
                 """,
                 {**filters, "query": query},
             ).fetchall()
-        found = fuse([[row[0] for row in by_meaning], [row[0] for row in by_keyword]])
+        weights = {key: search_weight(item) for key, item in self.passages.items()}
+        found = fuse([[row[0] for row in by_meaning], [row[0] for row in by_keyword]], weights=weights)
         return [self.passages[passage_id] for passage_id in found]
 
 
@@ -394,7 +459,7 @@ def main() -> int:
     query = parser.parse_args().query
     try:
         sources = load_sources()
-        passages = make_passages(sources, load_sentences())
+        passages = add_voices(make_passages(sources, load_sentences()), load_voices())
         write_passages(passages)
         library = Library(passages)
         library.build()

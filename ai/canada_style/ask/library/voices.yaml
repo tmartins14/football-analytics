@@ -1,0 +1,61 @@
+# Whose voice each sentence in sentences.yaml carries, in the same order as there. Change both files together.
+#
+# Tyler asked on 2027-01-01 that Canada's coaches and Canada Soccer weigh more than journalists. The voice comes from
+# what the sentence says, not from its article: a match report also quotes coaches.
+#
+# - canada: a Canada coach, player or Canada Soccer official speaking, or Canada Soccer's plans and decisions as reported
+# - definition: FIFA or The FA on what a term means, how a metric is measured or how a tactic works
+# - writer: what a journalist or analyst saw or thinks, also about what a Canada coach wants
+# - opponent: an opposing coach speaking about Canada
+# - report: a result or an event, told without a view
+# - notes: Tyler's own notes
+tsn-style-01: [canada, canada, canada, canada]
+tsn-style-02: [canada, canada, canada]
+tsn-style-03: [canada, canada, canada, canada, canada]
+tsn-style-04: [canada, canada, canada, canada]
+tsn-style-05: [canada, canada, canada]
+elite-soccer-marsch-01: [canada, canada, canada, canada, canada]
+tsn-heiner-moller-01: [canada, canada]  # s1 is an appointment, which is Canada Soccer's own decision
+tsn-marsch-vision-01: [canada, canada, canada]
+tsn-marsch-vision-02: [canada, canada, canada]
+mls-marsch-start-01: [canada, canada, canada, writer]
+si-nations-league-usa-01: [canada, canada, writer, writer]
+si-nations-league-mexico-01: [writer, writer, writer, writer]
+cbc-set-pieces-01: [canada, canada, canada]
+canpl-stoney-first-press-01: [canada, canada, canada, canada]
+equalizer-stoney-01: [writer, writer, canada, writer]  # s2 says what the team wanted, but in the writer's words
+tsn-stoney-identity-01: [canada, canada]
+tsn-stoney-clinical-01: [canada, canada, canada]
+espn-women-2027-01: [writer, writer, writer, writer]  # s4 holds a result, and the writer's view of the progress
+iwf-w-final-01: [writer, writer]
+concacaf-w-final-01: [report]
+cbc-paris-2024-01: [report, report]
+fifa-tokyo-canada-01: [writer, writer, canada]  # s3 is Bev Priestman, Canada's coach at the time
+fifa-olympic-press-01: [definition, definition, writer, writer]
+tfa-copa-2024-01: [writer, writer, writer]
+tfa-copa-2024-02: [writer, writer]
+espn-copa-2024-01: [writer, writer]
+fox-copa-2024-01: [canada, canada]
+mls-copa-2024-01: [writer, writer]
+cbc-copa-2024-01: [canada, canada]
+tsn-world-cup-lessons-01: [writer, writer, writer]
+si-what-if-01: [opponent, writer]  # s1 is Morocco's coach
+mls-world-cup-exit-01: [writer, writer]
+fox-morocco-2026-01: [canada, canada]
+goal-morocco-2026-01: [writer, writer, writer, writer]
+fifa-efi-explained-01: [definition, definition, definition, definition, definition]
+fifa-efi-explained-02: [definition, definition, definition]
+fifa-efi-explained-03: [definition, definition, definition, definition]
+fifa-efi-explained-04: [definition, definition]
+fifa-phases-of-play-01: [definition]
+fifa-line-breaks-01: [definition]
+fifa-line-height-length-01: [definition]
+fifa-team-shape-01: [definition]
+fifa-pressure-on-ball-01: [definition]
+fifa-ball-recovery-01: [definition]
+fifa-losing-the-ball-01: [definition, definition, definition]
+fifa-regaining-high-01: [definition, definition, definition]
+fa-mid-block-01: [definition, definition, definition]
+notes-defending-pressing-02: [notes]
+notes-attacking-structure-11: [notes]
+notes-attacking-structure-15: [notes]
