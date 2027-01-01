@@ -9,11 +9,11 @@ Contract version: 1.0.0
 | 1b | `claude/canada-01b-paris-2024` | c6b5c37 | done | PASS | https://github.com/tmartins14/football-analytics/pull/43 | none |
 | 2 | `claude/canada-02-key-moments` | 2936c29 | done | PASS | https://github.com/tmartins14/football-analytics/pull/44 | none |
 | 3 | `claude/canada-03-visuals` | 2151c2b | done | PASS | https://github.com/tmartins14/football-analytics/pull/45 | none; B approved and C cleared 2027-01-01 |
-| 4 | `claude/canada-04-ask-the-match` | 677a8fc | done up to gate A | PASS | https://github.com/tmartins14/football-analytics/pull/48 | A |
+| 4 | `claude/canada-04-ask-the-match` | 677a8fc | weighting change running | PASS, recheck due | https://github.com/tmartins14/football-analytics/pull/48 | none; A approved 2027-01-01 |
 
 Left out for lack of data: none
 
-Next action: gate A. Tyler approves the questions, expected passages, library, models, prices and daily cap. Then the real run, which needs `ANTHROPIC_API_KEY`. No API call before that.
+Next action: wait for the weighting change, then run the checker again. After a PASS, the coordinator records the gate A approval and expected passages in `questions.yaml` and `config.yaml`, and Tyler starts the real run with his own key. No API call before that.
 
 Gate C cleared on 2027-01-01: Tyler published `footballd3` 0.1.5 to npm. The published files match `main` at 8fc9704.
 
@@ -21,6 +21,8 @@ Merge state on 2027-01-01: stages 1, 1b and 2 (pull request 46), the dark-mode f
 
 Decisions by Tyler:
 
+- 2027-01-01, gate A: Tyler approved the 25 questions, the proposed expected passages, the library as it is, the models, the prices and the US$5 daily cap, and that the coordinator writes this into the two files. That happens after the weighting change below is checked.
+- 2027-01-01, stage 4, with gate A: the library stays complete, but the coaches' own words and Canada Soccer's plans get more weight than journalists' views, in the search and in which sentences are picked.
 - 2027-01-01, stage 4, after the fifth check: the coordinator may have wording-only problems in library sentences fixed and rechecked without stopping, and lists every such change at gate A. It still stops for anything in the code, for anything that changes what an answer can say, or if the wording is not clean after two more rounds.
 - 2027-01-01, stage 4, after the fourth check: fix the two library sentences that say more than their page, make code refuse a question that matches a known gap even when an article sentence is picked, and correct the README. Two things stay as they are: the one retry may replace a failed main claim with another that passes, and goal minutes stay StatsBomb's, as the stage 2 spec says.
 - 2027-01-01, stage 4, fourth try: claims from articles and notes use library sentences. The model picks sentences already written in the library and never writes its own. Every sentence that can be picked must be accurate to its source page and is checked before gate A. A failed main claim makes the answer `not_measured`, also when the retry leaves it out.
