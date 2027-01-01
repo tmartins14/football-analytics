@@ -11,8 +11,8 @@
 ## Commands that work (all exit 0)
 
 `make canada`, `uv run python -m ai.canada_style.extract_shapes`, `uv run python -m ai.canada_style.export_visuals`,
-`npx vitest run`, `npm pack --dry-run` inside `libs/footballd3`, `scripts/check_docs.sh`, `scripts/check_tests.sh`.
-This repo has no npm workspaces, so `npm pack -w` fails.
+`npx vitest run`, `npm pack --dry-run` inside `libs/footballd3` (no npm workspaces), `scripts/check_docs.sh`,
+`scripts/check_tests.sh`. The label fix was checked in Chromium at every width from 276 to 1,180 px.
 
 ## Outputs
 
@@ -31,7 +31,7 @@ Women's verdicts: "Yes, they pressed high" (2nd of 12), "Not clearly" (7th, goal
   `goalMouthShotPanel` and `playerStatCards`. They are commits `aebc8f7` and `8696243`, on the unmerged branch
   `player-match-analysis`. Publishing from here would undo them on the site. Changing existing components is out of
   scope for stage 3, so nothing was ported.
-- Tyler's approval of the screenshots (gate B), then publishing (gate C).
+- Tyler's approval of the screenshots (gate B), then publishing (gate C). The four `moment-map-move` images are new.
 - The checker's reading of a different match's shape page. The builder used `2026-M051-SUI-CAN`, page 28.
   If it disagrees, set `EYE_CHECK_PASSED` to `False` in `extract_shapes.py` and export again. That removes
   `block_shapes.json` and marks both compact verdicts `pending`. Deleting the file alone is undone by the next export.
@@ -54,6 +54,7 @@ Women's verdicts: "Yes, they pressed high" (2nd of 12), "Not clearly" (7th, goal
   pitch and five steps. The key moment is step 11, not 4.
 - **Under 560 px wide, `momentMap` turns the pitch** so that Canada attacks upwards.
 - **The four 2024 goals have positions only at the shot.** Their second view is called "Players at the shot".
+- **`momentMap` measures its labels when it draws.** If a wider font loads later, call `update()`.
 - **Play gives every step the same time**, because `moments.json` has no clock for each action. The chart says so.
-- **d3 tree-shaking can drop `d3-transition`**, which `freezeFrame` needs. `momentMap` and `blockShape` guard against it.
+- **d3 tree-shaking can drop `d3-transition`**, which `freezeFrame` needs. Two components guard against it.
 - The men's compact `source_url` is FIFA Training Centre's home page. No hub page for the 2026 reports was found.
