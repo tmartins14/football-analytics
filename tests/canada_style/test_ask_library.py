@@ -25,7 +25,7 @@ def test_library_follows_the_rules():
 
 def test_passages_match_the_sources():
     """passages.jsonl is what the sources and notes produce today."""
-    assert index.read_passages() == index.make_passages(index.load_sources())
+    assert index.read_passages() == index.make_passages(index.load_sources(), index.load_sentences())
 
 
 def test_only_tylers_notes_are_long():
@@ -41,6 +41,7 @@ def test_only_tylers_notes_are_long():
         ({"quote": "word " * 15}, "longer than 14 words"),
         ({"team": "youth"}, "unknown team"),
         ({"extra": 1}, "wrong keys"),
+        ({"summary": 'The coach said "press\n higher" to them.', "quote": "press"}, "not its quote"),
     ],
 )
 def test_bad_sources_are_rejected(tmp_path, change, message):
@@ -50,6 +51,31 @@ def test_bad_sources_are_rejected(tmp_path, change, message):
     path.write_text(json.dumps({"sources": [source]}))
     with pytest.raises(LibraryError, match=message):
         index.load_sources(path)
+
+
+NOTE = {"id": "a", "title": "", "publisher": "", "url": "https://example.com", "date": None, "team": "men", "principle": "press"}
+SOURCE = NOTE | {"speaker": "A Coach", "licence": "", "quote": "we press", "summary": 'Coach says "we press".\n\nThe men\nrun.'}
+
+
+@pytest.mark.parametrize(
+    ("sentences", "message"),
+    [
+        ({"a-01": ["The men run."]}, "is not in the passage"),
+        ({"a-02": ["The men run fast."]}, "is not in the passage"),
+        ({"a-03": ["The men run."]}, "do not exist"),
+    ],
+)
+def test_a_sentence_stands_in_its_passage(sentences, message):
+    """Nothing can be shown that a search could not find and Tyler could not read in its place."""
+    with pytest.raises(LibraryError, match=message):
+        index.make_passages([SOURCE], sentences)
+
+
+def test_sentences_travel_with_their_passage():
+    """Line breaks do not matter, and a quote that the summary uses is not added again."""
+    first, second = index.make_passages([SOURCE], {"a-02": ["The men run."]})
+    assert (first.text, first.sentences) == ('Coach says "we press".', ())
+    assert second.sentences == ("The men run.",)
 
 
 def test_split_note_keeps_headings():

@@ -1,6 +1,6 @@
 """index — turns the library into passages, and searches them.
 
-`sources.yaml` becomes `passages.jsonl` (in git). That becomes `index.duckdb` (not in
+`sources.yaml` and `sentences.yaml` become `passages.jsonl` (in git). That becomes `index.duckdb` (not in
 git), which holds one embedding per passage and DuckDB's keyword index. The first
 build downloads the embedding model and DuckDB's `fts` extension, once.
 
@@ -28,6 +28,7 @@ from ai.canada_style.fetch import write_atomic
 ASK_DIR = Path(__file__).resolve().parent
 REPO_DIR = ASK_DIR.parents[2]
 SOURCES_PATH = ASK_DIR / "library" / "sources.yaml"
+SENTENCES_PATH = ASK_DIR / "library" / "sentences.yaml"
 PASSAGES_PATH = ASK_DIR / "library" / "passages.jsonl"
 INDEX_PATH = ASK_DIR / "library" / "index.duckdb"
 
@@ -71,6 +72,8 @@ class Passage:
     team: str
     principle: str
     speaker: str | None
+    # The sentences an answer may show, word for word from the text. Empty for a passage that is only searchable.
+    sentences: tuple[str, ...] = ()
 
 
 def load_sources(path: Path = SOURCES_PATH) -> list[dict]:
@@ -84,7 +87,8 @@ def load_sources(path: Path = SOURCES_PATH) -> list[dict]:
 
     Raises:
         LibraryError: An entry has wrong keys, a repeated ID, an unknown team
-            or principle, or a quote of 15 words or more.
+            or principle, a quote of 15 words or more, or quoted words in the
+            summary that are not its quote.
     """
     sources = yaml.safe_load(path.read_text(encoding="utf-8"))["sources"]
     seen = set()
@@ -99,6 +103,9 @@ def load_sources(path: Path = SOURCES_PATH) -> list[dict]:
             raise LibraryError(f"{name}: unknown team or principle")
         if source["quote"] and len(source["quote"].split()) > MAX_QUOTE_WORDS:
             raise LibraryError(f"{name}: the quote is longer than {MAX_QUOTE_WORDS} words")
+        quoted = re.findall(r'"([^"]+)"', " ".join((source["summary"] or "").split()))
+        if any(words.strip(" .,") != (source["quote"] or "").strip(" .,") for words in quoted):
+            raise LibraryError(f"{name}: the summary quotes words that are not its quote")
     return sources
 
 
@@ -135,7 +142,7 @@ def split_note(markdown: str) -> list[tuple[str, str]]:
 
 
 def split_summary(source: dict) -> list[tuple[str, str]]:
-    """Make one passage per paragraph of a summary, with the quote where its speaker is named.
+    """Make one passage per paragraph of a summary, with the quote where its speaker is named, unless it is already used.
 
     Args:
         source: An entry of sources.yaml.
@@ -147,19 +154,37 @@ def split_summary(source: dict) -> list[tuple[str, str]]:
     if source["quote"]:
         surname = (source["speaker"] or "").split(" ")[-1]
         place = next((index for index, text in enumerate(texts) if surname in text), 0)
-        texts[place] += f' {source["speaker"]}: "{source["quote"]}"'
+        if not any(source["quote"].strip(" .,") in text for text in texts):
+            texts[place] += f' {source["speaker"]}: "{source["quote"]}"'
     return [("", text) for text in texts]
 
 
-def make_passages(sources: list[dict], repo_dir: Path = REPO_DIR) -> list[Passage]:
+def load_sentences(path: Path = SENTENCES_PATH) -> dict[str, list[str]]:
+    """Read sentences.yaml.
+
+    Args:
+        path: The YAML file.
+
+    Returns:
+        The sentences an answer may show, by passage ID.
+    """
+    return yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
+def make_passages(sources: list[dict], sentences: dict[str, list[str]], repo_dir: Path = REPO_DIR) -> list[Passage]:
     """Turn sources into passages.
 
     Args:
         sources: Result of load_sources.
+        sentences: Result of load_sentences.
         repo_dir: Where Tyler's notes are read from.
 
     Returns:
         Every passage, numbered within its source.
+
+    Raises:
+        LibraryError: A sentence does not stand in its passage word for word,
+            or its passage does not exist.
     """
     passages = []
     for source in sources:
@@ -182,9 +207,17 @@ def make_passages(sources: list[dict], repo_dir: Path = REPO_DIR) -> list[Passag
                 team=source["team"],
                 principle=source["principle"],
                 speaker=source["speaker"],
+                sentences=tuple(sentences.get(f"{source['id']}-{number:02d}", ())),
             )
             for number, (heading, text) in enumerate(parts, 1)
         )
+    if unknown := set(sentences) - {item.passage_id for item in passages}:
+        raise LibraryError(f"sentences.yaml names passages that do not exist: {', '.join(sorted(unknown))}")
+    for item in passages:
+        text = " ".join(item.text.split())
+        for sentence in item.sentences:
+            if sentence not in text:
+                raise LibraryError(f'{item.passage_id}: "{sentence}" is not in the passage')
     return passages
 
 
@@ -207,7 +240,8 @@ def read_passages(path: Path = PASSAGES_PATH) -> list[Passage]:
     Returns:
         Every passage.
     """
-    return [Passage(**json.loads(line)) for line in path.read_text(encoding="utf-8").splitlines()]
+    rows = (json.loads(line) for line in path.read_text(encoding="utf-8").splitlines())
+    return [Passage(**row | {"sentences": tuple(row["sentences"])}) for row in rows]
 
 
 @cache
@@ -360,7 +394,7 @@ def main() -> int:
     query = parser.parse_args().query
     try:
         sources = load_sources()
-        passages = make_passages(sources)
+        passages = make_passages(sources, load_sentences())
         write_passages(passages)
         library = Library(passages)
         library.build()
