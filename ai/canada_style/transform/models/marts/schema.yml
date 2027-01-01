@@ -257,3 +257,235 @@ models:
           - accepted_values:
               arguments:
                 values: [possession_in_contest, two_numbers_in_one_cell, cast_failed, unreadable_in_pdf]
+
+  - name: dim_goal
+    description: >
+      One row per Canada goal in the eight covered from StatsBomb open data.
+      These matches are not in dim_match, which holds FIFA's reports only.
+    columns:
+      - name: goal_id
+        description: "Goal key: match ID and minute."
+        data_tests:
+          - not_null
+          - unique
+      - name: match_id
+        description: "StatsBomb match ID."
+        data_tests:
+          - not_null
+      - name: team_id
+        description: "CAN or CAN-W."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_team')
+                field: team_id
+      - name: opponent
+        description: "Team Canada played."
+        data_tests:
+          - not_null
+      - name: competition
+        description: "Tournament and year."
+        data_tests:
+          - not_null
+      - name: scorer
+        description: "Scorer's display name, or own goal."
+        data_tests:
+          - not_null
+      - name: own_goal
+        description: "True when an opponent put it in."
+        data_tests:
+          - not_null
+      - name: minute
+        description: "StatsBomb's minute field, which starts at 0."
+        data_tests:
+          - not_null
+      - name: start_type
+        description: "How the possession began, from StatsBomb's play pattern."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [open_play, throw_in, corner, free_kick, goalkeeper]
+      - name: seconds_in_possession
+        description: "From the first event of Canada's possession to the goal."
+        data_tests:
+          - not_null
+      - name: source_url
+        description: "Link to the event file."
+        data_tests:
+          - not_null
+      - name: source_id
+        description: "Always statsbomb_open."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [statsbomb_open]
+
+  - name: fct_goal_action
+    description: >
+      One row per on-ball action in the 20 seconds before a goal, by either
+      team, in Canada's direction of attack. The last row is the goal.
+    data_tests:
+      - unique_grain:
+          arguments:
+            columns: [goal_id, action_order]
+    columns:
+      - name: goal_id
+        description: "Goal key."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_goal')
+                field: goal_id
+      - name: action_order
+        description: "Position in the window, from 1. moments.json renumbers when it drops actions."
+        data_tests:
+          - not_null
+      - name: event_id
+        description: "StatsBomb event ID."
+        data_tests:
+          - not_null
+          - unique
+      - name: type
+        description: "Kind of action."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [pass, carry, ball_win, clearance, shot, own_goal]
+      - name: category
+        description: "What the action is called as a key moment. Null for kinds that can not be one."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [ball_win, pass, cross, carry, throw_in, corner, free_kick]
+      - name: by_canada
+        description: "True for a Canada action."
+        data_tests:
+          - not_null
+      - name: player_name
+        description: "Player on the ball."
+        data_tests:
+          - not_null
+      - name: seconds_before_goal
+        description: "Seconds from the action to the goal."
+        data_tests:
+          - not_null
+          - within_range:
+              arguments:
+                low: 0
+                high: 20
+      - name: start_x
+        description: "Where it began, towards the goal Canada attacks."
+        data_tests:
+          - not_null
+          - within_range:
+              arguments:
+                low: 0
+                high: 120
+      - name: start_y
+        description: "Where it began, across the pitch."
+        data_tests:
+          - not_null
+          - within_range:
+              arguments:
+                low: 0
+                high: 80
+      - name: end_x
+        description: "Where it ended. Null for actions without an end."
+        data_tests:
+          - within_range:
+              arguments:
+                low: 0
+                high: 120
+      - name: end_y
+        description: "Where it ended. Null for actions without an end."
+        data_tests:
+          - within_range:
+              arguments:
+                low: 0
+                high: 80
+      - name: gain
+        description: "Rise in Canada's chance of scoring on the xT grid. Null for actions the rule does not score."
+      - name: label
+        description: "The action in words."
+        data_tests:
+          - not_null
+
+  - name: fct_goal_moment
+    description: >
+      One row per goal: the action the rule picked, and what the player
+      positions show. The rule sees the ball, not the runs.
+    columns:
+      - name: goal_id
+        description: "Goal key."
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('dim_goal')
+                field: goal_id
+      - name: event_id
+        description: "The key moment."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_goal_action')
+                field: event_id
+      - name: player_name
+        description: "Player who made it."
+        data_tests:
+          - not_null
+      - name: category
+        description: "Kind of key moment."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [ball_win, pass, cross, carry, throw_in, corner, free_kick]
+      - name: gain
+        description: "Rise in Canada's chance of scoring on the xT grid."
+        data_tests:
+          - not_null
+      - name: close_call
+        description: "True when it gained less than 1.5 times the second."
+        data_tests:
+          - not_null
+      - name: runner_up_event_id
+        description: "The second action. Null unless it is a close call."
+        data_tests:
+          - not_null:
+              config:
+                where: "close_call"
+          - relationships:
+              arguments:
+                to: ref('fct_goal_action')
+                field: event_id
+      - name: why
+        description: "The reason, written from a template."
+        data_tests:
+          - not_null
+      - name: off_ball_source
+        description: "360 is the key moment itself, shot_frame is the later shot."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['360', shot_frame, not_available]
+      - name: visible_players
+        description: "Players in the frame, out of 22. The rest are unknown, not absent."
+        data_tests:
+          - not_null:
+              config:
+                where: "off_ball_source != 'not_available'"
+      - name: opponents_goal_side
+        description: "Visible opponents nearer the goal line than the ball, goalkeeper included."
+      - name: opponents_bypassed
+        description: "How many visible opponents a pass or carry took out. 360 only."
+      - name: receiver_space
+        description: "Yards from the end of a pass to the nearest visible opponent when the ball was played. 360 only, and null when the pass ended outside the camera view."

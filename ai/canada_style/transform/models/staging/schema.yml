@@ -23,3 +23,9 @@ models:
     description: Paris 2024 values with numbers cast.
   - name: stg_team_metrics
     description: Every stat row from every source in one long table. Each row has a reject_reason, or null if it is kept.
+  - name: stg_goals
+    description: goals.csv with types cast and the team key added.
+  - name: stg_goal_actions
+    description: goal_actions.csv with types cast.
+  - name: stg_goal_moments
+    description: goal_moments.csv with types cast.

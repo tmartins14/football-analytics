@@ -1,0 +1,2034 @@
+{
+  "metadata": {
+    "contract_version": "1.0.0",
+    "run_id": "20261231T202528Z-bc3b437",
+    "matches": 6,
+    "excluded": [
+      "World Cup 2026 goals"
+    ],
+    "reason": "The 2026 tournaments have no public action-by-action data. The rule sees the ball, not the runs, so it can miss a key off-ball movement.",
+    "source": "StatsBomb open data"
+  },
+  "goals": [
+    {
+      "goal_id": "3939978-73",
+      "match_id": "3939978",
+      "team": "men",
+      "opponent": "Peru",
+      "competition": "Copa América 2024",
+      "scorer": "Jonathan David",
+      "own_goal": false,
+      "minute_label": "73'",
+      "start_type": "open_play",
+      "seconds_in_possession": 7.2,
+      "evidence": "events",
+      "actions": [
+        {
+          "order": 1,
+          "type": "pass",
+          "by_canada": false,
+          "player": "Andy Polo",
+          "start": {
+            "x": 14.0,
+            "y": 0.0
+          },
+          "end": {
+            "x": 6.0,
+            "y": 28.2
+          },
+          "label": "Polo takes the throw-in, not completed"
+        },
+        {
+          "order": 2,
+          "type": "clearance",
+          "by_canada": true,
+          "player": "Moise Bombito",
+          "start": {
+            "x": 6.1,
+            "y": 28.3
+          },
+          "end": null,
+          "label": "Bombito clears"
+        },
+        {
+          "order": 3,
+          "type": "ball_win",
+          "by_canada": true,
+          "player": "Cyle Larin",
+          "start": {
+            "x": 27.3,
+            "y": 32.0
+          },
+          "end": null,
+          "label": "Larin wins the ball"
+        },
+        {
+          "order": 4,
+          "type": "carry",
+          "by_canada": true,
+          "player": "Cyle Larin",
+          "start": {
+            "x": 27.3,
+            "y": 32.0
+          },
+          "end": {
+            "x": 30.6,
+            "y": 31.8
+          },
+          "label": "Larin carries the ball"
+        },
+        {
+          "order": 5,
+          "type": "pass",
+          "by_canada": true,
+          "player": "Cyle Larin",
+          "start": {
+            "x": 30.6,
+            "y": 31.8
+          },
+          "end": {
+            "x": 71.3,
+            "y": 16.4
+          },
+          "label": "Larin passes"
+        },
+        {
+          "order": 6,
+          "type": "pass",
+          "by_canada": true,
+          "player": "Jacob Shaffelburg",
+          "start": {
+            "x": 71.3,
+            "y": 16.4
+          },
+          "end": {
+            "x": 80.9,
+            "y": 56.4
+          },
+          "label": "Shaffelburg passes"
+        },
+        {
+          "order": 7,
+          "type": "carry",
+          "by_canada": true,
+          "player": "Jonathan David",
+          "start": {
+            "x": 80.9,
+            "y": 56.4
+          },
+          "end": {
+            "x": 104.3,
+            "y": 49.7
+          },
+          "label": "David carries the ball"
+        },
+        {
+          "order": 8,
+          "type": "shot",
+          "by_canada": true,
+          "player": "Jonathan David",
+          "start": {
+            "x": 104.3,
+            "y": 49.7
+          },
+          "end": {
+            "x": 120.0,
+            "y": 36.4
+          },
+          "label": "David scores"
+        }
+      ],
+      "key_moment": {
+        "action_order": 3,
+        "category": "ball_win",
+        "why": "Larin's ball win raised Canada's chance of scoring more than any other action in the 20 seconds before the goal. It was a close call with Larin's pass.",
+        "gain": 0.01016549,
+        "close_call": true,
+        "runner_up_order": 5,
+        "picked_by": "rule"
+      },
+      "off_ball": {
+        "source": "shot_frame",
+        "visible_players": 6,
+        "players": [
+          {
+            "x": 88.6,
+            "y": 35.4,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 104.4,
+            "y": 48.1,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 99.4,
+            "y": 20.0,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 104.2,
+            "y": 38.4,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 112.1,
+            "y": 45.3,
+            "canada": false,
+            "on_ball": false,
+            "keeper": true
+          },
+          {
+            "x": 104.3,
+            "y": 49.7,
+            "canada": true,
+            "on_ball": true,
+            "keeper": false
+          }
+        ],
+        "opponents_goal_side": 2,
+        "opponents_bypassed": null,
+        "receiver_space": null,
+        "note": "At the shot, not at the key moment. 6 of 22 players are visible. A player outside the camera view is unknown, not absent."
+      },
+      "source_url": "https://github.com/statsbomb/open-data/blob/master/data/events/3939978.json"
+    },
+    {
+      "goal_id": "3942229-12",
+      "match_id": "3942229",
+      "team": "men",
+      "opponent": "Venezuela",
+      "competition": "Copa América 2024",
+      "scorer": "Jacob Shaffelburg",
+      "own_goal": false,
+      "minute_label": "12'",
+      "start_type": "throw_in",
+      "seconds_in_possession": 5.4,
+      "evidence": "events",
+      "actions": [
+        {
+          "order": 1,
+          "type": "pass",
+          "by_canada": false,
+          "player": "Rafael Romo",
+          "start": {
+            "x": 111.3,
+            "y": 46.2
+          },
+          "end": {
+            "x": 89.1,
+            "y": 60.1
+          },
+          "label": "Romo takes the free kick"
+        },
+        {
+          "order": 2,
+          "type": "pass",
+          "by_canada": false,
+          "player": "Yordan Osorio",
+          "start": {
+            "x": 88.5,
+            "y": 60.8
+          },
+          "end": {
+            "x": 81.5,
+            "y": 76.0
+          },
+          "label": "Osorio passes"
+        },
+        {
+          "order": 3,
+          "type": "pass",
+          "by_canada": true,
+          "player": "Alistair Johnston",
+          "start": {
+            "x": 88.6,
+            "y": 80.0
+          },
+          "end": {
+            "x": 105.0,
+            "y": 65.4
+          },
+          "label": "Johnston takes the throw-in"
+        },
+        {
+          "order": 4,
+          "type": "ball_win",
+          "by_canada": true,
+          "player": "Jacob Shaffelburg",
+          "start": {
+            "x": 112.3,
+            "y": 42.6
+          },
+          "end": null,
+          "label": "Shaffelburg wins the ball"
+        },
+        {
+          "order": 5,
+          "type": "shot",
+          "by_canada": true,
+          "player": "Jacob Shaffelburg",
+          "start": {
+            "x": 113.1,
+            "y": 45.3
+          },
+          "end": {
+            "x": 120.0,
+            "y": 43.2
+          },
+          "label": "Shaffelburg scores"
+        }
+      ],
+      "key_moment": {
+        "action_order": 3,
+        "category": "throw_in",
+        "why": "Johnston's throw-in raised Canada's chance of scoring more than any other action in the 20 seconds before the goal.",
+        "gain": 0.01944863,
+        "close_call": false,
+        "runner_up_order": null,
+        "picked_by": "rule"
+      },
+      "off_ball": {
+        "source": "shot_frame",
+        "visible_players": 11,
+        "players": [
+          {
+            "x": 108.6,
+            "y": 46.7,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 110.4,
+            "y": 42.6,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 114.5,
+            "y": 51.0,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 115.4,
+            "y": 39.7,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 113.3,
+            "y": 47.5,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 113.3,
+            "y": 44.3,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 118.7,
+            "y": 42.7,
+            "canada": false,
+            "on_ball": false,
+            "keeper": true
+          },
+          {
+            "x": 114.1,
+            "y": 50.1,
+            "canada": true,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 110.6,
+            "y": 46.6,
+            "canada": true,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 96.3,
+            "y": 51.7,
+            "canada": true,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 113.1,
+            "y": 45.3,
+            "canada": true,
+            "on_ball": true,
+            "keeper": false
+          }
+        ],
+        "opponents_goal_side": 5,
+        "opponents_bypassed": null,
+        "receiver_space": null,
+        "note": "At the shot, not at the key moment. 11 of 22 players are visible. A player outside the camera view is unknown, not absent."
+      },
+      "source_url": "https://github.com/statsbomb/open-data/blob/master/data/events/3942229.json"
+    },
+    {
+      "goal_id": "3943076-21",
+      "match_id": "3943076",
+      "team": "men",
+      "opponent": "Uruguay",
+      "competition": "Copa América 2024",
+      "scorer": "Ismaël Koné",
+      "own_goal": false,
+      "minute_label": "21'",
+      "start_type": "corner",
+      "seconds_in_possession": 4.3,
+      "evidence": "events",
+      "actions": [
+        {
+          "order": 1,
+          "type": "pass",
+          "by_canada": true,
+          "player": "Jacob Shaffelburg",
+          "start": {
+            "x": 120.0,
+            "y": 80.0
+          },
+          "end": {
+            "x": 111.7,
+            "y": 33.7
+          },
+          "label": "Shaffelburg takes the corner"
+        },
+        {
+          "order": 2,
+          "type": "shot",
+          "by_canada": true,
+          "player": "Moise Bombito",
+          "start": {
+            "x": 111.7,
+            "y": 33.7
+          },
+          "end": {
+            "x": 115.4,
+            "y": 35.5
+          },
+          "label": "Bombito shoots"
+        },
+        {
+          "order": 3,
+          "type": "ball_win",
+          "by_canada": true,
+          "player": "Ismaël Koné",
+          "start": {
+            "x": 116.8,
+            "y": 38.2
+          },
+          "end": null,
+          "label": "Koné wins the ball"
+        },
+        {
+          "order": 4,
+          "type": "shot",
+          "by_canada": true,
+          "player": "Ismaël Koné",
+          "start": {
+            "x": 114.8,
+            "y": 36.2
+          },
+          "end": {
+            "x": 120.0,
+            "y": 42.2
+          },
+          "label": "Koné scores"
+        }
+      ],
+      "key_moment": {
+        "action_order": 1,
+        "category": "corner",
+        "why": "Shaffelburg's corner raised Canada's chance of scoring more than any other action in the 20 seconds before the goal.",
+        "gain": 0.21952772,
+        "close_call": false,
+        "runner_up_order": null,
+        "picked_by": "rule"
+      },
+      "off_ball": {
+        "source": "shot_frame",
+        "visible_players": 18,
+        "players": [
+          {
+            "x": 112.9,
+            "y": 47.3,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 108.5,
+            "y": 39.0,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 108.6,
+            "y": 43.9,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 111.2,
+            "y": 40.9,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 112.7,
+            "y": 38.1,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 106.0,
+            "y": 25.8,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 116.0,
+            "y": 39.9,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 109.2,
+            "y": 60.6,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 112.6,
+            "y": 32.4,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 117.3,
+            "y": 37.4,
+            "canada": false,
+            "on_ball": false,
+            "keeper": true
+          },
+          {
+            "x": 112.1,
+            "y": 48.3,
+            "canada": true,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 112.3,
+            "y": 37.1,
+            "canada": true,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 110.6,
+            "y": 40.1,
+            "canada": true,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 113.6,
+            "y": 41.4,
+            "canada": true,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 109.6,
+            "y": 78.2,
+            "canada": true,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 99.8,
+            "y": 28.8,
+            "canada": true,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 110.4,
+            "y": 31.0,
+            "canada": true,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 114.8,
+            "y": 36.2,
+            "canada": true,
+            "on_ball": true,
+            "keeper": false
+          }
+        ],
+        "opponents_goal_side": 2,
+        "opponents_bypassed": null,
+        "receiver_space": null,
+        "note": "At the shot, not at the key moment. 18 of 22 players are visible. A player outside the camera view is unknown, not absent."
+      },
+      "source_url": "https://github.com/statsbomb/open-data/blob/master/data/events/3943076.json"
+    },
+    {
+      "goal_id": "3943076-79",
+      "match_id": "3943076",
+      "team": "men",
+      "opponent": "Uruguay",
+      "competition": "Copa América 2024",
+      "scorer": "Jonathan David",
+      "own_goal": false,
+      "minute_label": "79'",
+      "start_type": "goalkeeper",
+      "seconds_in_possession": 16.3,
+      "evidence": "events",
+      "actions": [
+        {
+          "order": 1,
+          "type": "carry",
+          "by_canada": true,
+          "player": "Dayne St. Clair",
+          "start": {
+            "x": 12.1,
+            "y": 54.8
+          },
+          "end": {
+            "x": 14.5,
+            "y": 52.9
+          },
+          "label": "St. Clair carries the ball"
+        },
+        {
+          "order": 2,
+          "type": "pass",
+          "by_canada": true,
+          "player": "Dayne St. Clair",
+          "start": {
+            "x": 14.5,
+            "y": 52.9
+          },
+          "end": {
+            "x": 20.9,
+            "y": 35.9
+          },
+          "label": "St. Clair passes"
+        },
+        {
+          "order": 3,
+          "type": "carry",
+          "by_canada": true,
+          "player": "Derek Cornelius",
+          "start": {
+            "x": 20.9,
+            "y": 35.9
+          },
+          "end": {
+            "x": 23.6,
+            "y": 35.9
+          },
+          "label": "Cornelius carries the ball"
+        },
+        {
+          "order": 4,
+          "type": "pass",
+          "by_canada": true,
+          "player": "Derek Cornelius",
+          "start": {
+            "x": 23.6,
+            "y": 35.9
+          },
+          "end": {
+            "x": 39.7,
+            "y": 39.9
+          },
+          "label": "Cornelius passes"
+        },
+        {
+          "order": 5,
+          "type": "carry",
+          "by_canada": true,
+          "player": "Ismaël Koné",
+          "start": {
+            "x": 39.7,
+            "y": 39.9
+          },
+          "end": {
+            "x": 94.8,
+            "y": 48.8
+          },
+          "label": "Koné carries the ball"
+        },
+        {
+          "order": 6,
+          "type": "shot",
+          "by_canada": true,
+          "player": "Ismaël Koné",
+          "start": {
+            "x": 94.8,
+            "y": 48.8
+          },
+          "end": {
+            "x": 115.0,
+            "y": 41.6
+          },
+          "label": "Koné shoots"
+        },
+        {
+          "order": 7,
+          "type": "ball_win",
+          "by_canada": true,
+          "player": "Jonathan David",
+          "start": {
+            "x": 106.6,
+            "y": 45.0
+          },
+          "end": null,
+          "label": "David wins the ball"
+        },
+        {
+          "order": 8,
+          "type": "shot",
+          "by_canada": true,
+          "player": "Jonathan David",
+          "start": {
+            "x": 107.2,
+            "y": 45.2
+          },
+          "end": {
+            "x": 120.0,
+            "y": 43.1
+          },
+          "label": "David scores"
+        }
+      ],
+      "key_moment": {
+        "action_order": 5,
+        "category": "carry",
+        "why": "Koné's carry raised Canada's chance of scoring more than any other action in the 20 seconds before the goal.",
+        "gain": 0.0237895,
+        "close_call": false,
+        "runner_up_order": null,
+        "picked_by": "rule"
+      },
+      "off_ball": {
+        "source": "shot_frame",
+        "visible_players": 11,
+        "players": [
+          {
+            "x": 98.8,
+            "y": 50.3,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 112.6,
+            "y": 43.5,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 106.2,
+            "y": 37.1,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 106.0,
+            "y": 45.6,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 106.7,
+            "y": 53.4,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 114.9,
+            "y": 41.7,
+            "canada": false,
+            "on_ball": false,
+            "keeper": true
+          },
+          {
+            "x": 99.8,
+            "y": 49.0,
+            "canada": true,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 107.4,
+            "y": 56.7,
+            "canada": true,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 113.1,
+            "y": 39.1,
+            "canada": true,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 111.6,
+            "y": 37.2,
+            "canada": true,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 107.2,
+            "y": 45.2,
+            "canada": true,
+            "on_ball": true,
+            "keeper": false
+          }
+        ],
+        "opponents_goal_side": 2,
+        "opponents_bypassed": null,
+        "receiver_space": null,
+        "note": "At the shot, not at the key moment. 11 of 22 players are visible. A player outside the camera view is unknown, not absent."
+      },
+      "source_url": "https://github.com/statsbomb/open-data/blob/master/data/events/3943076.json"
+    },
+    {
+      "goal_id": "3857281-1",
+      "match_id": "3857281",
+      "team": "men",
+      "opponent": "Croatia",
+      "competition": "World Cup 2022",
+      "scorer": "Alphonso Davies",
+      "own_goal": false,
+      "minute_label": "1'",
+      "start_type": "open_play",
+      "seconds_in_possession": 45.4,
+      "evidence": "events_360",
+      "actions": [
+        {
+          "order": 1,
+          "type": "pass",
+          "by_canada": true,
+          "player": "Steven Vitória",
+          "start": {
+            "x": 21.4,
+            "y": 62.0
+          },
+          "end": {
+            "x": 33.3,
+            "y": 76.2
+          },
+          "label": "Vitória passes"
+        },
+        {
+          "order": 2,
+          "type": "carry",
+          "by_canada": true,
+          "player": "Tajon Buchanan",
+          "start": {
+            "x": 33.3,
+            "y": 76.2
+          },
+          "end": {
+            "x": 33.6,
+            "y": 74.7
+          },
+          "label": "Buchanan carries the ball"
+        },
+        {
+          "order": 3,
+          "type": "pass",
+          "by_canada": true,
+          "player": "Tajon Buchanan",
+          "start": {
+            "x": 33.6,
+            "y": 74.7
+          },
+          "end": {
+            "x": 15.5,
+            "y": 61.1
+          },
+          "label": "Buchanan passes"
+        },
+        {
+          "order": 4,
+          "type": "carry",
+          "by_canada": true,
+          "player": "Steven Vitória",
+          "start": {
+            "x": 15.5,
+            "y": 61.1
+          },
+          "end": {
+            "x": 13.8,
+            "y": 54.5
+          },
+          "label": "Vitória carries the ball"
+        },
+        {
+          "order": 5,
+          "type": "pass",
+          "by_canada": true,
+          "player": "Steven Vitória",
+          "start": {
+            "x": 13.8,
+            "y": 54.5
+          },
+          "end": {
+            "x": 3.9,
+            "y": 32.8
+          },
+          "label": "Vitória passes"
+        },
+        {
+          "order": 6,
+          "type": "carry",
+          "by_canada": true,
+          "player": "Milan Borjan",
+          "start": {
+            "x": 3.9,
+            "y": 32.8
+          },
+          "end": {
+            "x": 3.9,
+            "y": 32.8
+          },
+          "label": "Borjan carries the ball"
+        },
+        {
+          "order": 7,
+          "type": "pass",
+          "by_canada": true,
+          "player": "Milan Borjan",
+          "start": {
+            "x": 3.9,
+            "y": 32.8
+          },
+          "end": {
+            "x": 62.6,
+            "y": 55.4
+          },
+          "label": "Borjan passes"
+        },
+        {
+          "order": 8,
+          "type": "carry",
+          "by_canada": true,
+          "player": "Cyle Larin",
+          "start": {
+            "x": 62.6,
+            "y": 55.4
+          },
+          "end": {
+            "x": 66.8,
+            "y": 62.0
+          },
+          "label": "Larin carries the ball"
+        },
+        {
+          "order": 9,
+          "type": "pass",
+          "by_canada": true,
+          "player": "Cyle Larin",
+          "start": {
+            "x": 66.8,
+            "y": 62.0
+          },
+          "end": {
+            "x": 80.0,
+            "y": 76.2
+          },
+          "label": "Larin passes"
+        },
+        {
+          "order": 10,
+          "type": "carry",
+          "by_canada": true,
+          "player": "Tajon Buchanan",
+          "start": {
+            "x": 80.0,
+            "y": 76.2
+          },
+          "end": {
+            "x": 98.2,
+            "y": 67.0
+          },
+          "label": "Buchanan carries the ball"
+        },
+        {
+          "order": 11,
+          "type": "pass",
+          "by_canada": true,
+          "player": "Tajon Buchanan",
+          "start": {
+            "x": 98.2,
+            "y": 67.0
+          },
+          "end": {
+            "x": 109.6,
+            "y": 36.4
+          },
+          "label": "Buchanan crosses"
+        },
+        {
+          "order": 12,
+          "type": "shot",
+          "by_canada": true,
+          "player": "Alphonso Davies",
+          "start": {
+            "x": 109.6,
+            "y": 36.4
+          },
+          "end": {
+            "x": 120.0,
+            "y": 40.4
+          },
+          "label": "Davies scores"
+        }
+      ],
+      "key_moment": {
+        "action_order": 11,
+        "category": "cross",
+        "why": "Buchanan's cross raised Canada's chance of scoring more than any other action in the 20 seconds before the goal.",
+        "gain": 0.0785183,
+        "close_call": false,
+        "runner_up_order": null,
+        "picked_by": "rule"
+      },
+      "off_ball": {
+        "source": "360",
+        "visible_players": 15,
+        "players": [
+          {
+            "x": 74.8,
+            "y": 21.0,
+            "canada": true,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 81.5,
+            "y": 52.2,
+            "canada": true,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 83.9,
+            "y": 39.4,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 84.8,
+            "y": 41.9,
+            "canada": true,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 86.7,
+            "y": 53.1,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 96.8,
+            "y": 45.9,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 97.5,
+            "y": 31.5,
+            "canada": true,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 98.1,
+            "y": 59.4,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 98.2,
+            "y": 67.0,
+            "canada": true,
+            "on_ball": true,
+            "keeper": false
+          },
+          {
+            "x": 100.8,
+            "y": 33.1,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 101.2,
+            "y": 38.4,
+            "canada": true,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 103.7,
+            "y": 60.3,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 104.5,
+            "y": 38.5,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 104.5,
+            "y": 52.9,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 106.1,
+            "y": 58.9,
+            "canada": true,
+            "on_ball": false,
+            "keeper": false
+          }
+        ],
+        "opponents_goal_side": 4,
+        "opponents_bypassed": 4,
+        "receiver_space": null,
+        "note": "At the start of the key moment. 15 of 22 players are visible. A player outside the camera view is unknown, not absent. The pass ended outside the view, so the receiver's space is not known."
+      },
+      "source_url": "https://github.com/statsbomb/open-data/blob/master/data/events/3857281.json"
+    },
+    {
+      "goal_id": "3857276-39",
+      "match_id": "3857276",
+      "team": "men",
+      "opponent": "Morocco",
+      "competition": "World Cup 2022",
+      "scorer": "own goal",
+      "own_goal": true,
+      "minute_label": "39'",
+      "start_type": "free_kick",
+      "seconds_in_possession": 15.5,
+      "evidence": "events_360",
+      "actions": [
+        {
+          "order": 1,
+          "type": "pass",
+          "by_canada": true,
+          "player": "Kamal Miller",
+          "start": {
+            "x": 28.3,
+            "y": 9.9
+          },
+          "end": {
+            "x": 40.7,
+            "y": 11.6
+          },
+          "label": "Miller takes the free kick"
+        },
+        {
+          "order": 2,
+          "type": "pass",
+          "by_canada": true,
+          "player": "Sam Adekugbe",
+          "start": {
+            "x": 40.7,
+            "y": 11.6
+          },
+          "end": {
+            "x": 25.8,
+            "y": 10.4
+          },
+          "label": "Adekugbe passes"
+        },
+        {
+          "order": 3,
+          "type": "carry",
+          "by_canada": true,
+          "player": "Kamal Miller",
+          "start": {
+            "x": 25.8,
+            "y": 10.4
+          },
+          "end": {
+            "x": 28.1,
+            "y": 10.6
+          },
+          "label": "Miller carries the ball"
+        },
+        {
+          "order": 4,
+          "type": "pass",
+          "by_canada": true,
+          "player": "Kamal Miller",
+          "start": {
+            "x": 28.1,
+            "y": 10.6
+          },
+          "end": {
+            "x": 52.3,
+            "y": 1.0
+          },
+          "label": "Miller passes"
+        },
+        {
+          "order": 5,
+          "type": "carry",
+          "by_canada": true,
+          "player": "Tajon Buchanan",
+          "start": {
+            "x": 52.3,
+            "y": 1.0
+          },
+          "end": {
+            "x": 82.8,
+            "y": 6.6
+          },
+          "label": "Buchanan carries the ball"
+        },
+        {
+          "order": 6,
+          "type": "pass",
+          "by_canada": true,
+          "player": "Tajon Buchanan",
+          "start": {
+            "x": 82.8,
+            "y": 6.6
+          },
+          "end": {
+            "x": 96.9,
+            "y": 2.3
+          },
+          "label": "Buchanan passes"
+        },
+        {
+          "order": 7,
+          "type": "carry",
+          "by_canada": true,
+          "player": "Sam Adekugbe",
+          "start": {
+            "x": 96.9,
+            "y": 2.3
+          },
+          "end": {
+            "x": 105.3,
+            "y": 6.4
+          },
+          "label": "Adekugbe carries the ball"
+        },
+        {
+          "order": 8,
+          "type": "carry",
+          "by_canada": true,
+          "player": "Sam Adekugbe",
+          "start": {
+            "x": 105.3,
+            "y": 6.4
+          },
+          "end": {
+            "x": 109.0,
+            "y": 15.9
+          },
+          "label": "Adekugbe carries the ball"
+        },
+        {
+          "order": 9,
+          "type": "pass",
+          "by_canada": true,
+          "player": "Sam Adekugbe",
+          "start": {
+            "x": 109.0,
+            "y": 15.9
+          },
+          "end": {
+            "x": 113.1,
+            "y": 26.9
+          },
+          "label": "Adekugbe passes, not completed"
+        },
+        {
+          "order": 10,
+          "type": "clearance",
+          "by_canada": false,
+          "player": "Nayef Aguerd",
+          "start": {
+            "x": 113.0,
+            "y": 26.8
+          },
+          "end": null,
+          "label": "Aguerd clears"
+        },
+        {
+          "order": 11,
+          "type": "own_goal",
+          "by_canada": false,
+          "player": "Nayef Aguerd",
+          "start": {
+            "x": 119.4,
+            "y": 37.3
+          },
+          "end": null,
+          "label": "Aguerd scores an own goal"
+        }
+      ],
+      "key_moment": {
+        "action_order": 5,
+        "category": "carry",
+        "why": "Buchanan's carry raised Canada's chance of scoring more than any other action in the 20 seconds before the goal. It was a close call with Adekugbe's carry.",
+        "gain": 0.00873785,
+        "close_call": true,
+        "runner_up_order": 7,
+        "picked_by": "rule"
+      },
+      "off_ball": {
+        "source": "360",
+        "visible_players": 13,
+        "players": [
+          {
+            "x": 36.1,
+            "y": 25.7,
+            "canada": true,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 39.9,
+            "y": 35.2,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 42.1,
+            "y": 55.7,
+            "canada": true,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 42.6,
+            "y": 1.3,
+            "canada": true,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 45.3,
+            "y": 12.5,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 48.2,
+            "y": 43.1,
+            "canada": true,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 51.4,
+            "y": 42.3,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 52.3,
+            "y": 1.0,
+            "canada": true,
+            "on_ball": true,
+            "keeper": false
+          },
+          {
+            "x": 54.2,
+            "y": 52.9,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 54.5,
+            "y": 25.5,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 62.6,
+            "y": 28.7,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 63.1,
+            "y": 48.6,
+            "canada": true,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 63.1,
+            "y": 9.7,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          }
+        ],
+        "opponents_goal_side": 4,
+        "opponents_bypassed": 4,
+        "receiver_space": null,
+        "note": "At the start of the key moment. 13 of 22 players are visible. A player outside the camera view is unknown, not absent."
+      },
+      "source_url": "https://github.com/statsbomb/open-data/blob/master/data/events/3857276.json"
+    },
+    {
+      "goal_id": "3893807-49",
+      "match_id": "3893807",
+      "team": "women",
+      "opponent": "Republic of Ireland",
+      "competition": "Women's World Cup 2023",
+      "scorer": "own goal",
+      "own_goal": true,
+      "minute_label": "49'",
+      "start_type": "free_kick",
+      "seconds_in_possession": 47.9,
+      "evidence": "events_360",
+      "actions": [
+        {
+          "order": 1,
+          "type": "carry",
+          "by_canada": true,
+          "player": "Kadeisha Buchanan",
+          "start": {
+            "x": 53.9,
+            "y": 70.8
+          },
+          "end": {
+            "x": 55.9,
+            "y": 66.9
+          },
+          "label": "Buchanan carries the ball"
+        },
+        {
+          "order": 2,
+          "type": "pass",
+          "by_canada": true,
+          "player": "Kadeisha Buchanan",
+          "start": {
+            "x": 55.9,
+            "y": 66.9
+          },
+          "end": {
+            "x": 55.7,
+            "y": 31.6
+          },
+          "label": "Buchanan passes"
+        },
+        {
+          "order": 3,
+          "type": "carry",
+          "by_canada": true,
+          "player": "Vanessa Gilles",
+          "start": {
+            "x": 55.7,
+            "y": 31.6
+          },
+          "end": {
+            "x": 56.4,
+            "y": 26.6
+          },
+          "label": "Gilles carries the ball"
+        },
+        {
+          "order": 4,
+          "type": "pass",
+          "by_canada": true,
+          "player": "Vanessa Gilles",
+          "start": {
+            "x": 56.4,
+            "y": 26.6
+          },
+          "end": {
+            "x": 68.6,
+            "y": 1.3
+          },
+          "label": "Gilles passes"
+        },
+        {
+          "order": 5,
+          "type": "carry",
+          "by_canada": true,
+          "player": "Ashley Lawrence",
+          "start": {
+            "x": 68.6,
+            "y": 1.3
+          },
+          "end": {
+            "x": 70.7,
+            "y": 1.7
+          },
+          "label": "Lawrence carries the ball"
+        },
+        {
+          "order": 6,
+          "type": "pass",
+          "by_canada": true,
+          "player": "Ashley Lawrence",
+          "start": {
+            "x": 70.7,
+            "y": 1.7
+          },
+          "end": {
+            "x": 111.4,
+            "y": 1.6
+          },
+          "label": "Lawrence passes"
+        },
+        {
+          "order": 7,
+          "type": "carry",
+          "by_canada": true,
+          "player": "Julia Grosso",
+          "start": {
+            "x": 111.4,
+            "y": 1.6
+          },
+          "end": {
+            "x": 106.5,
+            "y": 5.0
+          },
+          "label": "Grosso carries the ball"
+        },
+        {
+          "order": 8,
+          "type": "pass",
+          "by_canada": true,
+          "player": "Julia Grosso",
+          "start": {
+            "x": 106.5,
+            "y": 5.0
+          },
+          "end": {
+            "x": 110.6,
+            "y": 36.6
+          },
+          "label": "Grosso crosses, not completed"
+        },
+        {
+          "order": 9,
+          "type": "clearance",
+          "by_canada": false,
+          "player": "Megan Connolly",
+          "start": {
+            "x": 110.5,
+            "y": 36.5
+          },
+          "end": null,
+          "label": "Connolly clears"
+        },
+        {
+          "order": 10,
+          "type": "own_goal",
+          "by_canada": false,
+          "player": "Megan Connolly",
+          "start": {
+            "x": 112.3,
+            "y": 36.4
+          },
+          "end": null,
+          "label": "Connolly scores an own goal"
+        }
+      ],
+      "key_moment": {
+        "action_order": 6,
+        "category": "pass",
+        "why": "Lawrence's pass raised Canada's chance of scoring more than any other action in the 20 seconds before the goal.",
+        "gain": 0.0204753,
+        "close_call": false,
+        "runner_up_order": null,
+        "picked_by": "rule"
+      },
+      "off_ball": {
+        "source": "360",
+        "visible_players": 13,
+        "players": [
+          {
+            "x": 58.7,
+            "y": 44.2,
+            "canada": true,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 63.4,
+            "y": 21.5,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 68.2,
+            "y": 18.8,
+            "canada": true,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 70.7,
+            "y": 1.7,
+            "canada": true,
+            "on_ball": true,
+            "keeper": false
+          },
+          {
+            "x": 71.6,
+            "y": 2.3,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 74.4,
+            "y": 17.5,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 75.7,
+            "y": 39.8,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 81.2,
+            "y": 0.1,
+            "canada": true,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 83.1,
+            "y": 1.1,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 84.4,
+            "y": 33.9,
+            "canada": true,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 85.3,
+            "y": 14.1,
+            "canada": true,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 85.5,
+            "y": 33.4,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 86.7,
+            "y": 12.5,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          }
+        ],
+        "opponents_goal_side": 6,
+        "opponents_bypassed": 6,
+        "receiver_space": null,
+        "note": "At the start of the key moment. 13 of 22 players are visible. A player outside the camera view is unknown, not absent. The pass ended outside the view, so the receiver's space is not known."
+      },
+      "source_url": "https://github.com/statsbomb/open-data/blob/master/data/events/3893807.json"
+    },
+    {
+      "goal_id": "3893807-52",
+      "match_id": "3893807",
+      "team": "women",
+      "opponent": "Republic of Ireland",
+      "competition": "Women's World Cup 2023",
+      "scorer": "Adriana Leon",
+      "own_goal": false,
+      "minute_label": "52'",
+      "start_type": "throw_in",
+      "seconds_in_possession": 13.6,
+      "evidence": "events_360",
+      "actions": [
+        {
+          "order": 1,
+          "type": "pass",
+          "by_canada": true,
+          "player": "Ashley Lawrence",
+          "start": {
+            "x": 86.9,
+            "y": 0.1
+          },
+          "end": {
+            "x": 88.1,
+            "y": 14.8
+          },
+          "label": "Lawrence takes the throw-in"
+        },
+        {
+          "order": 2,
+          "type": "carry",
+          "by_canada": true,
+          "player": "Sophie Schmidt",
+          "start": {
+            "x": 88.1,
+            "y": 14.8
+          },
+          "end": {
+            "x": 87.5,
+            "y": 11.6
+          },
+          "label": "Schmidt carries the ball"
+        },
+        {
+          "order": 3,
+          "type": "pass",
+          "by_canada": true,
+          "player": "Sophie Schmidt",
+          "start": {
+            "x": 87.5,
+            "y": 11.6
+          },
+          "end": {
+            "x": 86.4,
+            "y": 4.5
+          },
+          "label": "Schmidt passes"
+        },
+        {
+          "order": 4,
+          "type": "carry",
+          "by_canada": true,
+          "player": "Ashley Lawrence",
+          "start": {
+            "x": 86.4,
+            "y": 4.5
+          },
+          "end": {
+            "x": 77.6,
+            "y": 5.2
+          },
+          "label": "Lawrence carries the ball"
+        },
+        {
+          "order": 5,
+          "type": "pass",
+          "by_canada": true,
+          "player": "Ashley Lawrence",
+          "start": {
+            "x": 77.6,
+            "y": 5.2
+          },
+          "end": {
+            "x": 74.7,
+            "y": 18.1
+          },
+          "label": "Lawrence passes"
+        },
+        {
+          "order": 6,
+          "type": "carry",
+          "by_canada": true,
+          "player": "Quinn",
+          "start": {
+            "x": 74.7,
+            "y": 18.1
+          },
+          "end": {
+            "x": 82.2,
+            "y": 15.7
+          },
+          "label": "Quinn carries the ball"
+        },
+        {
+          "order": 7,
+          "type": "ball_win",
+          "by_canada": true,
+          "player": "Sophie Schmidt",
+          "start": {
+            "x": 87.8,
+            "y": 18.4
+          },
+          "end": null,
+          "label": "Schmidt wins the ball"
+        },
+        {
+          "order": 8,
+          "type": "carry",
+          "by_canada": true,
+          "player": "Sophie Schmidt",
+          "start": {
+            "x": 87.8,
+            "y": 18.4
+          },
+          "end": {
+            "x": 93.1,
+            "y": 22.1
+          },
+          "label": "Schmidt carries the ball"
+        },
+        {
+          "order": 9,
+          "type": "pass",
+          "by_canada": true,
+          "player": "Sophie Schmidt",
+          "start": {
+            "x": 93.1,
+            "y": 22.1
+          },
+          "end": {
+            "x": 105.6,
+            "y": 42.6
+          },
+          "label": "Schmidt passes"
+        },
+        {
+          "order": 10,
+          "type": "carry",
+          "by_canada": true,
+          "player": "Adriana Leon",
+          "start": {
+            "x": 105.6,
+            "y": 42.6
+          },
+          "end": {
+            "x": 108.9,
+            "y": 40.2
+          },
+          "label": "Leon carries the ball"
+        },
+        {
+          "order": 11,
+          "type": "shot",
+          "by_canada": true,
+          "player": "Adriana Leon",
+          "start": {
+            "x": 108.9,
+            "y": 40.2
+          },
+          "end": {
+            "x": 120.0,
+            "y": 38.0
+          },
+          "label": "Leon scores"
+        }
+      ],
+      "key_moment": {
+        "action_order": 9,
+        "category": "pass",
+        "why": "Schmidt's pass raised Canada's chance of scoring more than any other action in the 20 seconds before the goal.",
+        "gain": 0.079499,
+        "close_call": false,
+        "runner_up_order": null,
+        "picked_by": "rule"
+      },
+      "off_ball": {
+        "source": "360",
+        "visible_players": 18,
+        "players": [
+          {
+            "x": 79.2,
+            "y": 9.1,
+            "canada": true,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 82.3,
+            "y": 19.0,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 86.4,
+            "y": 15.9,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 86.9,
+            "y": 20.4,
+            "canada": true,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 87.2,
+            "y": 27.6,
+            "canada": true,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 87.5,
+            "y": 17.3,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 88.0,
+            "y": 37.9,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 91.6,
+            "y": 27.7,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 93.1,
+            "y": 22.1,
+            "canada": true,
+            "on_ball": true,
+            "keeper": false
+          },
+          {
+            "x": 94.7,
+            "y": 21.7,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 95.3,
+            "y": 6.3,
+            "canada": true,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 95.4,
+            "y": 10.8,
+            "canada": true,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 99.2,
+            "y": 47.6,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 99.6,
+            "y": 44.6,
+            "canada": true,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 100.8,
+            "y": 14.5,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 100.8,
+            "y": 30.1,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 100.8,
+            "y": 39.9,
+            "canada": false,
+            "on_ball": false,
+            "keeper": false
+          },
+          {
+            "x": 117.1,
+            "y": 38.8,
+            "canada": false,
+            "on_ball": false,
+            "keeper": true
+          }
+        ],
+        "opponents_goal_side": 6,
+        "opponents_bypassed": 5,
+        "receiver_space": 5.5,
+        "note": "At the start of the key moment. 18 of 22 players are visible. A player outside the camera view is unknown, not absent."
+      },
+      "source_url": "https://github.com/statsbomb/open-data/blob/master/data/events/3893807.json"
+    }
+  ]
+}

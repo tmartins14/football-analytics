@@ -28,6 +28,8 @@ SCHEMA_PATH = PROJECT_DIR / "contracts" / "canada.schema.json"
 CONTROL_VALUES_PATH = PROJECT_DIR / "contracts" / "control_values.json"
 # CSVs fetch_paris.py writes to data/paris_2024/. They are committed.
 PARIS_TABLES = ("matches", "teams", "team_metrics")
+# CSVs moments/key_moment.py writes to data/goal_moments/. They are committed.
+MOMENT_TABLES = ("goals", "goal_actions", "goal_moments")
 MANIFEST_NAME = "run_manifest.json"
 FIFA_CHECK_NAME = "fifa_check.json"
 
@@ -54,6 +56,7 @@ class Paths:
     logs_dir: Path = PROJECT_DIR / "logs"
     output_dir: Path = PROJECT_DIR / "output"
     paris_dir: Path = PROJECT_DIR / "data" / "paris_2024"
+    moments_dir: Path = PROJECT_DIR / "data" / "goal_moments"
 
 
 def start_run(paths: Paths) -> RunLog:
@@ -87,6 +90,7 @@ def run_dbt(paths: Paths, *args: str) -> tuple[int, list[dict]]:
     variables = {
         "raw_dir": str(paths.raw_dir),
         "paris_dir": str(paths.paris_dir),
+        "moments_dir": str(paths.moments_dir),
         "control_values_path": str(CONTROL_VALUES_PATH),
         "fifa_check_path": str(paths.output_dir / FIFA_CHECK_NAME),
     }
@@ -225,10 +229,11 @@ def write_manifest(output_dir: Path, manifest: dict) -> None:
 
 
 def _hash_inputs(paths: Paths) -> str:
-    """Hash the World Cup and Paris 2024 CSVs together."""
+    """Hash the World Cup, Paris 2024 and goal CSVs together."""
     combined = hashlib.sha256()
     files = [paths.raw_dir / f"{table}.csv" for table in TABLES]
     files += [paths.paris_dir / f"{table}.csv" for table in PARIS_TABLES]
+    files += [paths.moments_dir / f"{table}.csv" for table in MOMENT_TABLES]
     for file in files:
         combined.update(file.read_bytes())
     return combined.hexdigest()

@@ -40,3 +40,19 @@ sources:
         description: One row per team. Team IDs end in -W.
       - name: team_metrics
         description: One row per match, team and metric, already in the long shape, with the report page.
+
+  - name: goal_moments
+    description: >
+      Canada's goals, the actions before them and the key moment, computed by
+      moments/key_moment.py from StatsBomb open data. Coordinates are in
+      Canada's direction of attack, on a 120 x 80 pitch.
+    config:
+      meta:
+        external_location: "read_csv('{{ var('moments_dir') }}/{name}.csv', header = true, all_varchar = true, delim = ',', quote = '\"', escape = '\"')"
+    tables:
+      - name: goals
+        description: One row per goal.
+      - name: goal_actions
+        description: One row per on-ball action in the 20 seconds before a goal, and the goal itself.
+      - name: goal_moments
+        description: One row per goal, with the key moment and the off-ball measures.
