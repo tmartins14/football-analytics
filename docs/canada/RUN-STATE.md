@@ -9,11 +9,11 @@ Contract version: 1.0.0
 | 1b | `claude/canada-01b-paris-2024` | c6b5c37 | done | PASS | https://github.com/tmartins14/football-analytics/pull/43 | none |
 | 2 | `claude/canada-02-key-moments` | 2936c29 | done | PASS | https://github.com/tmartins14/football-analytics/pull/44 | none |
 | 3 | `claude/canada-03-visuals` | 2151c2b | done | PASS | https://github.com/tmartins14/football-analytics/pull/45 | B approved 2027-01-01; C open, Tyler is publishing 0.1.5 |
-| 4 | `claude/canada-04-ask-the-match` | 64eedfe | third try done up to gate A | FAIL (second), recheck running | | A |
+| 4 | `claude/canada-04-ask-the-match` | 64eedfe | stopped after the third build | FAIL (third) | | A |
 
 Left out for lack of data: none
 
-Next action: wait for the stage 4 recheck. On PASS, open the pull request and ask Tyler for gate A. On FAIL, stop and report to Tyler. No API call before gate A.
+Next action: stopped. Stage 4 failed a third check, so Tyler decides how to go on. Claims about facts now pass, because Python writes them. Two problems are left: claims from articles can still set Canada beside other teams in some wordings (`check.py`, `_BESIDE_OTHERS`), and a failed main claim that the retry leaves out does not make the answer `not_measured` (`answer.py`, `draft.v1.md`). No API call was made.
 
 Before gate C: done. The dark-mode commits aebc8f7 and 8696243 reached `main` in pull request 47. Gate C clears when npm shows 0.1.5.
 
