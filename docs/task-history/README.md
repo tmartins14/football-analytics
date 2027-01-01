@@ -11,6 +11,7 @@ to find what you need without opening every doc.
 | Curriculum bootstrap and early analyses | superseded | 2026-04 → 2026-05 | `literature_notes/`, `analyses/` | [2026-04-curriculum-and-early-analyses.md](2026-04-curriculum-and-early-analyses.md) |
 | Build the footballd3 and statsbomb libraries | done | 2026-06 → 2026-07 | `libs/` | [2026-06-footballd3-statsbomb-libraries.md](2026-06-footballd3-statsbomb-libraries.md) |
 | Player Match Analysis extractors, components, and the test gate | done | 2026-08-05 → 2026-08-10 | `libs/statsbomb`, `libs/footballd3` | [2026-08-player-match-analysis.md](2026-08-player-match-analysis.md) |
+| Bring the published footballd3 0.1.4 dark-mode fixes into main | done | 2026-08-15 → 2027-01-01 | `libs/footballd3` | [2027-01-footballd3-dark-mode-fixes.md](2027-01-footballd3-dark-mode-fixes.md) |
 | Restructure into libs/ + apps/, then consolidate ai/match_summary | done | 2026-08-23 → 2026-09-14 | `libs/`, `ai/` | [2026-08-libs-apps-and-ai-directory-restructure.md](2026-08-libs-apps-and-ai-directory-restructure.md) |
 | Module 1: auto-written match summary, first vertical slice | done | 2026-08-25 → 2026-08-31 | `ai/match_summary` | [2026-08-match-summary-module1.md](2026-08-match-summary-module1.md) |
 | matchSummary footballd3 component, added then reverted | superseded | 2026-08-31 | `libs/footballd3` | [2026-08-dashboard-component-reverted.md](2026-08-dashboard-component-reverted.md) |
