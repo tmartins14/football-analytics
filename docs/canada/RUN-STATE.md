@@ -9,11 +9,11 @@ Contract version: 1.0.0
 | 1b | `claude/canada-01b-paris-2024` | c6b5c37 | done | PASS | https://github.com/tmartins14/football-analytics/pull/43 | none |
 | 2 | `claude/canada-02-key-moments` | 2936c29 | done | PASS | https://github.com/tmartins14/football-analytics/pull/44 | none |
 | 3 | `claude/canada-03-visuals` | 2151c2b | done | PASS | https://github.com/tmartins14/football-analytics/pull/45 | B approved 2027-01-01; C waits for the merge |
-| 4 | `claude/canada-04-ask-the-match` | c240062 | stopped after the retry | FAIL (second) | | A |
+| 4 | `claude/canada-04-ask-the-match` | c240062 | third try running | FAIL (second) | | A |
 
 Left out for lack of data: none
 
-Next action: stopped. Stage 4 failed twice, so Tyler decides how to go on. The second check found that `ask/check.py` lets wrong ranks ("ranked first"), comparisons ("led all teams", "outscored") and numbers (swapped teams, wrong metric, "scored one") through, because it looks for listed words. Everything else passed or waits for gate A. No API call was made.
+Next action: wait for the third stage 4 builder, then run the checker again. If it fails again, stop and report to Tyler. No API call before gate A.
 
 Before gate C: commits aebc8f7 and 8696243 from `player-match-analysis` must reach `main`, or publishing 0.1.5 undoes live dark-mode fixes.
 
@@ -21,6 +21,7 @@ Merge state on 2027-01-01: pull requests 42, 43 and 44 are merged, but into the 
 
 Decisions by Tyler:
 
+- 2027-01-01, stage 4: a third try is allowed after two failures, with a stricter claim check. The model points to a fact, and code writes in the number, team, metric and rank. Comparisons use a fixed set of phrasings that code can verify, and anything else is blocked. The judge is told to check the numbers too.
 - 2027-01-01, gate B: Tyler approved the chart screenshots at 59b6a41.
 - 2027-01-01, gate B, second look: fix the "Key moment" label in `momentMap` so it never touches or crosses the pitch edge. Nothing else changes.
 - 2027-01-01, gate B, first look: changes needed. Wide screens must not leave large empty areas beside the pitch charts. Where there is room, the text may sit beside the pitch, as in the mockup, instead of under it as the stage 3 spec says. Screenshots must show the padding the page will give. The components add no outer padding of their own, because the page supplies it.
