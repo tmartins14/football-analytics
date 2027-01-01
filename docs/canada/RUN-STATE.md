@@ -9,11 +9,11 @@ Contract version: 1.0.0
 | 1b | `claude/canada-01b-paris-2024` | c6b5c37 | done | PASS | https://github.com/tmartins14/football-analytics/pull/43 | none |
 | 2 | `claude/canada-02-key-moments` | 2936c29 | done | PASS | https://github.com/tmartins14/football-analytics/pull/44 | none |
 | 3 | `claude/canada-03-visuals` | 2151c2b | done | PASS | https://github.com/tmartins14/football-analytics/pull/45 | none; B approved and C cleared 2027-01-01 |
-| 4 | `claude/canada-04-ask-the-match` | 64eedfe | fourth try running | FAIL (third) | | A |
+| 4 | `claude/canada-04-ask-the-match` | 4d713e8 | fourth try done up to gate A | FAIL (third), recheck running | | A |
 
 Left out for lack of data: none
 
-Next action: wait for the fourth stage 4 builder, then run the checker again, including the accuracy of every library sentence. If it fails again, stop and report to Tyler. No API call before gate A.
+Next action: wait for the stage 4 recheck, including the accuracy of every library sentence. On PASS, open the pull request and ask Tyler for gate A. On FAIL, stop and report to Tyler. No API call before gate A.
 
 Gate C cleared on 2027-01-01: Tyler published `footballd3` 0.1.5 to npm. The published files match `main` at 8fc9704.
 
