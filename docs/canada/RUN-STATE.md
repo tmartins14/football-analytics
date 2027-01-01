@@ -9,11 +9,11 @@ Contract version: 1.0.0
 | 1b | `claude/canada-01b-paris-2024` | c6b5c37 | done | PASS | https://github.com/tmartins14/football-analytics/pull/43 | none |
 | 2 | `claude/canada-02-key-moments` | 2936c29 | done | PASS | https://github.com/tmartins14/football-analytics/pull/44 | none |
 | 3 | `claude/canada-03-visuals` | 2151c2b | done | PASS | https://github.com/tmartins14/football-analytics/pull/45 | none; B approved and C cleared 2027-01-01 |
-| 4 | `claude/canada-04-ask-the-match` | cccc446 | weighting change done | PASS at 677a8fc, recheck running | https://github.com/tmartins14/football-analytics/pull/48 | none; A approved 2027-01-01 |
+| 4 | `claude/canada-04-ask-the-match` | cccc446 | done up to the real run | PASS | https://github.com/tmartins14/football-analytics/pull/48 | none; A approved 2027-01-01 |
 
 Left out for lack of data: none
 
-Next action: wait for the recheck of the weighting change. After a PASS, the coordinator records the gate A approval and expected passages in `questions.yaml` and `config.yaml`, and Tyler starts the real run with his own key. No API call before that.
+Next action: Tyler starts the real run (`make canada-answers`) with his own key. The gate A approval and expected passages are in `questions.yaml` and `config.yaml`. Then the coordinator reads the results, and a builder handles any prompt change before the prompts are frozen and the holdouts run.
 
 Gate C cleared on 2027-01-01: Tyler published `footballd3` 0.1.5 to npm. The published files match `main` at 8fc9704.
 

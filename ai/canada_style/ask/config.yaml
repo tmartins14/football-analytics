@@ -2,7 +2,7 @@
 #
 # Gate A. Tyler sets this to "Tyler" when he approves the library list, the models, the prices and the
 # daily cap below. The questions have their own approved_by in questions.yaml. Without both, no call is made.
-approved_by: null
+approved_by: Tyler
 
 # Hard stop, in US dollars per UTC day. It counts the logged cost, plus the most the next call could cost.
 daily_cap_usd: 5.00

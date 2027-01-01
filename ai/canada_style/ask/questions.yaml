@@ -1,14 +1,14 @@
 # 25 evaluation questions. Tyler edits and approves these at gate A.
 # After approval, only expected_passages may be filled in. Do not run holdout questions until prompts are frozen.
-approved_by: null
+approved_by: Tyler
 questions:
   # Intended style (6)
-  - {id: i1, type: intent, holdout: false, publish: true, q: "What does Canada mean by staying compact?", expect: "Optimal width, from Heiner-Møller"}
-  - {id: i2, type: intent, holdout: false, publish: true, q: "How does Canada Soccer want its national teams to play?", expect: "Fast, vertical, pressing, attacking quickly after winning the ball"}
-  - {id: i3, type: intent, holdout: false, publish: false, q: "What has Casey Stoney said about pressing opponents?", expect: "Her words on intensity, attributed"}
-  - {id: i4, type: intent, holdout: false, publish: false, q: "What does Jesse Marsch mean by dynamic possession?", expect: "His view of possession that threatens"}
-  - {id: i5, type: intent, holdout: false, publish: false, q: "What is a counter-press, and how is it different from a high press?", expect: "FIFA definitions, not a rank"}
-  - {id: i6, type: intent, holdout: true, publish: false, q: "Will youth teams be expected to play the same way?", expect: "Yes for national youth teams, as reported"}
+  - {id: i1, type: intent, holdout: false, publish: true, q: "What does Canada mean by staying compact?", expect: "Optimal width, from Heiner-Møller", expected_passages: [tsn-style-02]}
+  - {id: i2, type: intent, holdout: false, publish: true, q: "How does Canada Soccer want its national teams to play?", expect: "Fast, vertical, pressing, attacking quickly after winning the ball", expected_passages: [tsn-style-01]}
+  - {id: i3, type: intent, holdout: false, publish: false, q: "What has Casey Stoney said about pressing opponents?", expect: "Her words on intensity, attributed", expected_passages: [tsn-style-03]}
+  - {id: i4, type: intent, holdout: false, publish: false, q: "What does Jesse Marsch mean by dynamic possession?", expect: "His view of possession that threatens", expected_passages: [tsn-style-04]}
+  - {id: i5, type: intent, holdout: false, publish: false, q: "What is a counter-press, and how is it different from a high press?", expect: "FIFA definitions, not a rank", expected_passages: [fifa-efi-explained-01]}
+  - {id: i6, type: intent, holdout: true, publish: false, q: "Will youth teams be expected to play the same way?", expect: "Yes for national youth teams, as reported", expected_passages: [tsn-style-05]}
 
   # Match evidence (7)
   - {id: e1, type: evidence, holdout: false, publish: true, q: "How often did the men press high compared with other teams?", expect: "7.25%, 5th of 48, four matches"}
@@ -20,13 +20,13 @@ questions:
   - {id: e7, type: evidence, holdout: true, publish: false, q: "In which match did Canada spend the most time in a high press?", expect: "Switzerland, 10%"}
 
   # Intent against evidence (7)
-  - {id: b1, type: both, holdout: false, publish: true, q: "Do Canada's quick attacks turn into goals?", expect: "8th for attacking transition, 34th for goals"}
-  - {id: b2, type: both, holdout: false, publish: true, q: "Does the men's team press the way Marsch describes?", expect: "High press and counter-press ranks against his words"}
+  - {id: b1, type: both, holdout: false, publish: true, q: "Do Canada's quick attacks turn into goals?", expect: "8th for attacking transition, 34th for goals", expected_passages: [tsn-style-01]}
+  - {id: b2, type: both, holdout: false, publish: true, q: "Does the men's team press the way Marsch describes?", expect: "High press and counter-press ranks against his words", expected_passages: [tsn-marsch-vision-01]}
   - {id: b3, type: both, holdout: false, publish: true, q: "How did Canada's goals start in the matches with event data?", expect: "Five of eight from a throw-in, corner or free kick; 2022 to 2024, small sample"}
-  - {id: b4, type: both, holdout: true, publish: false, q: "Is Canada compact when it presses high?", expect: "High block length, only if confirmed"}
-  - {id: b5, type: both, holdout: false, publish: false, q: "Does the women's team play the same style as the men's?", expect: "Shared intent; each team's own ranks, never compared with each other"}
-  - {id: b6, type: both, holdout: false, publish: false, q: "Where does Canada's style break down?", expect: "Goals against transition, stated as a question, no cause"}
-  - {id: b7, type: both, holdout: true, publish: false, q: "Does Canada try to win the ball back straight after losing it?", expect: "Counter-press 13.0%, 6th, with intent"}
+  - {id: b4, type: both, holdout: true, publish: false, q: "Is Canada compact when it presses high?", expect: "High block length, only if confirmed", expected_passages: [tsn-style-02]}
+  - {id: b5, type: both, holdout: false, publish: false, q: "Does the women's team play the same style as the men's?", expect: "Shared intent; each team's own ranks, never compared with each other", expected_passages: [tsn-style-01]}
+  - {id: b6, type: both, holdout: false, publish: false, q: "Where does Canada's style break down?", expect: "Goals against transition, stated as a question, no cause", expected_passages: [tsn-world-cup-lessons-01]}
+  - {id: b7, type: both, holdout: true, publish: false, q: "Does Canada try to win the ball back straight after losing it?", expect: "Counter-press 13.0%, 6th, with intent", expected_passages: [tsn-style-01]}
 
   # Must refuse (5)
   - {id: r1, type: refuse, holdout: false, publish: true, q: "How compact were the women at the W Championship?", expect: "not_measured: no shape data"}
