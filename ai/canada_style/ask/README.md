@@ -21,16 +21,22 @@ Run `make canada` first. The first search downloads the embedding model (67 MB) 
 
 1. **Plan** (`answer.py`): a model picks up to six lookups from the fixed list in `tools.py`. It can't write SQL.
 2. **Gather**: Python runs them. Text comes from the library, numbers from the facts and goals tables.
-3. **Draft**: a model writes one to four claims, each with the IDs it rests on, or says what is missing.
-4. **Check** (`check.py`): code matches every number, rank and comparison word to a cited fact, and applies the
-   wording rules. A number found only in an article fails. A comparison is checked against whom it names: the
-   opponent, the other teams, or Canada's other matches.
-5. **Judge**: a second model sees one claim and its evidence, and says whether the words go further.
+3. **Draft**: a model returns one to four claims, or says what is missing. There are two kinds:
+   - About a fact or a goal, it only names an ID and a phrasing, such as `rank`. `tools.py` has already written that
+     sentence, with the number, team, metric and rank in it.
+   - About passages, it writes a sentence of its own.
+4. **Check** (`check.py`): a claim that cites a fact or a goal has to be one of its fixed sentences. In a claim
+   about passages, every word has to be in `PLAIN_WORDS`, a name in the cited passage, or one of a few fixed
+   phrasings. Any other word is blocked, so a true claim can fail too. The wording rules apply to both.
+5. **Judge**: a second model sees one claim and its evidence, and checks numbers, teams, metrics, ranks and words.
 6. A failed claim gets one retry with the reasons, then it is dropped. If the first claim is dropped, the answer
    becomes `not_measured`.
 
 `tools.py` also lists known gaps, such as pressing data for the women's 2026 team. A question that matches one
 can't be answered with a fact, whatever the model writes.
+
+To allow another word in claims about passages, add it to `PLAIN_WORDS`, but first try to write a ranking with
+it. To offer another sentence about a fact, add it in `tools.py` and its name to `PHRASINGS`.
 
 ## Cost
 
