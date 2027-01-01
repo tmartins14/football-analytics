@@ -9,11 +9,11 @@ Contract version: 1.0.0
 | 1b | `claude/canada-01b-paris-2024` | c6b5c37 | done | PASS | https://github.com/tmartins14/football-analytics/pull/43 | none |
 | 2 | `claude/canada-02-key-moments` | 2936c29 | done | PASS | https://github.com/tmartins14/football-analytics/pull/44 | none |
 | 3 | `claude/canada-03-visuals` | 2151c2b | done | PASS | https://github.com/tmartins14/football-analytics/pull/45 | B approved 2027-01-01; C waits for the merge |
-| 4 | `claude/canada-04-ask-the-match` | | running, up to gate A | | | A |
+| 4 | `claude/canada-04-ask-the-match` | 5cef2bc | done up to gate A | running | | A |
 
 Left out for lack of data: none
 
-Next action: wait for the stage 4 builder, then run the checker, then ask Tyler for gate A. No API call before that.
+Next action: wait for the stage 4 checker, then ask Tyler for gate A. No API call before that.
 
 Before gate C: commits aebc8f7 and 8696243 from `player-match-analysis` must reach `main`, or publishing 0.1.5 undoes live dark-mode fixes.
 
