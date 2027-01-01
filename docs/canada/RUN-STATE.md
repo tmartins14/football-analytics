@@ -8,11 +8,11 @@ Contract version: 1.0.0
 | 1 | `claude/canada-01-facts-table` | b8c62fc | done | PASS | https://github.com/tmartins14/football-analytics/pull/42 | none |
 | 1b | `claude/canada-01b-paris-2024` | c6b5c37 | done | PASS | https://github.com/tmartins14/football-analytics/pull/43 | none |
 | 2 | `claude/canada-02-key-moments` | 2936c29 | done | PASS | https://github.com/tmartins14/football-analytics/pull/44 | none |
-| 3 | `claude/canada-03-visuals` | | running | | | B at the end of the stage |
+| 3 | `claude/canada-03-visuals` | 474c267 | done | running | | B at the end of the stage |
 
 Left out for lack of data: none
 
-Next action: wait for the stage 3 builder, then run the checker.
+Next action: wait for the stage 3 checker. On PASS, open the pull request and ask for gate B. On FAIL, start a new builder with the findings.
 
 Merge state on 2027-01-01: pull requests 42, 43 and 44 are merged, but into the branches below them. `main` holds only the setup (41). `claude/canada-01b-paris-2024` on GitHub holds stages 1, 1b and 2, and stage 3 starts from it.
 
