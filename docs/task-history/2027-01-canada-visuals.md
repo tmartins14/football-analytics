@@ -35,6 +35,9 @@ Stages 1 to 2 built the facts table and the key moments. The page needs them as 
 - Positions taken at the shot are shown as "Players at the shot", never as the key moment.
 - `playAnimation` draws passes in the brand rose. `momentMap` overrides that with a style rule, because existing components were out of scope.
 
+- After Tyler's first look at gate B, `blockShape` and `momentMap` put the text beside the pitch on wide charts. The switch depends on the chart's width, not the window's. `momentMap` lists the steps beside the key moment too, as the mockup does, so the space is not empty.
+- The components add no outer padding, because the page supplies it. The screenshots now show each chart in a padded card on the page background.
+
 ## Outcome
 
 Built on `claude/canada-03-visuals`. One problem is open: npm's 0.1.4 has dark-mode fixes that are only on the unmerged branch `player-match-analysis`. Publishing 0.1.5 without them would undo them on the site.

@@ -6,7 +6,7 @@
 - `libs/footballd3/components/`: `rankStrip/`, `blockShape/`, `momentMap/` (each `.js`, `.d.ts`, `.test.js`, `README.md`)
 - `libs/footballd3/sample_data/canada_goal_3857281_davies.json`, copied from `moments.json`
 - `libs/footballd3/package.json`: three exports, version 0.1.5. npm's latest was 0.1.4 on 2027-01-01.
-- `tests/canada_style/test_visuals.py`, `docs/canada/screenshots/` (20 images)
+- `tests/canada_style/test_visuals.py`, `docs/canada/screenshots/` (20 images, in a padded card on the page background)
 
 ## Commands that work (all exit 0)
 
@@ -40,6 +40,11 @@ Women's verdicts: "Yes, they pressed high" (2nd of 12), "Not clearly" (7th, goal
 
 - **Canada has no entry in the site's `lib/kits.ts`.** All three components take `teamColor`. Without it they use the
   mockup's `#C8102E`, or `#F05A50` in the dark theme, which was chosen for contrast and has no source.
+- **`blockShape` and `momentMap` put the text beside the pitch on wide charts:** from 880 px of chart width, or 640 px
+  for `momentMap`'s half pitch. `momentMap` then lists the steps in both views.
+- **The components add no outer padding.** Mount them in a plain `div` inside the card. The default width is the
+  container's `clientWidth`, which counts its padding.
+- **The 340 px screenshots draw the charts at 282 px** (12 px page margin, 16 px card padding, both chosen here).
 - **The components do not watch their container or the theme.** Call `update({ width })` and `update({ theme })`.
 - **`rankStrip` has a `principle` option**, so the Press and Attack quickly sections can each show their own rows.
 - **`metadata.excluded` is `["Canada v Qatar, 2026 World Cup"]`, not a match ID.** Captions show it only for the set
