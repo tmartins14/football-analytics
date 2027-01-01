@@ -11,7 +11,7 @@ from collections.abc import Sequence
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
-from ai.canada_style.ask.check import Claim, check_claim, write_claim
+from ai.canada_style.ask.check import Claim, check_claim, lead_problems, write_claim
 from ai.canada_style.ask.model_calls import CACHE_DIR, ModelCaller
 from ai.canada_style.ask.tools import (
     MAIN_CLAIM_FAILED,
@@ -95,7 +95,8 @@ def evidence_to_json(evidence: Evidence) -> dict:
         Its fields.
     """
     return asdict(evidence) | {"readings": [asdict(item) for item in evidence.readings], "standing": sorted(evidence.standing)} | {
-        "sentences": [list(pair) for pair in evidence.sentences]
+        "sentences": [list(pair) for pair in evidence.sentences],
+        "voices": list(evidence.voices),
     }
 
 
@@ -110,7 +111,8 @@ def evidence_from_json(content: dict) -> Evidence:
     """
     readings = tuple(Reading(**item) for item in content["readings"])
     sentences = tuple((phrasing, text) for phrasing, text in content["sentences"])
-    return Evidence(**content | {"readings": readings, "standing": frozenset(content["standing"]), "sentences": sentences})
+    changed = {"readings": readings, "standing": frozenset(content["standing"]), "sentences": sentences, "voices": tuple(content["voices"])}
+    return Evidence(**content | changed)
 
 
 def _data_block(name: str, content: object) -> str:
@@ -205,7 +207,8 @@ class Answerer:
         """Draft, check, and try once more with the reasons if a claim failed.
 
         The first draft's main claim decides the answer. If it fails, the retry has to fix it or put
-        another claim in its place. A claim that the first draft only offered beside it does not count.
+        another claim in its place. A claim that the first draft only offered beside it does not count, unless
+        the main claim was true and only failed because a writer's view may not lead. Then the two may swap.
         """
         message = "\n\n".join(
             (
@@ -233,6 +236,9 @@ class Answerer:
             for claim in claims:
                 if claim not in judged:
                     judged[claim] = self._check(question, claim, evidence)
+            # Kept apart from the other checks, because a claim that can't lead may still stand beside the one that does.
+            lead = lead_problems(claims[0], evidence) if draft["main_claim"] and not passed_main else []
+            problems = [judged[claim] + (lead if index == 0 else []) for index, claim in enumerate(claims)]
             attempts.append(
                 {
                     "status": "answered",
@@ -242,22 +248,22 @@ class Answerer:
                             "evidence_id": pick["evidence_id"],
                             "sentence": pick["sentence"],
                             "text": claim.text,
-                            "problems": judged[claim],
+                            "problems": found,
                         }
-                        for pick, claim in zip(picks, claims, strict=True)
+                        for pick, claim, found in zip(picks, claims, problems, strict=True)
                     ],
                     "missing": None,
                 }
             )
-            kept = list(dict.fromkeys(claim for claim in claims if not judged[claim]))
+            kept = list(dict.fromkeys(claim for claim, found in zip(claims, problems, strict=True) if not found))
             if len(attempts) == 1:
-                first_others = set(claims[1:])
-                passed_main = None if judged[claims[0]] else claims[0]
-                if len(kept) == len(set(claims)):
+                first_others = set() if lead and not judged[claims[0]] else set(claims[1:])
+                passed_main = None if problems[0] else claims[0]
+                if not any(problems):
                     return "answered", kept, None, attempts
         if passed_main:
             return "answered", list(dict.fromkeys([passed_main, *kept]))[:MAX_CLAIMS], None, attempts
-        if judged[claims[0]] or claims[0] in first_others:
+        if problems[0] or claims[0] in first_others:
             return "not_measured", [], self._missing(question, MAIN_CLAIM_FAILED), attempts
         return "answered", kept, None, attempts
 

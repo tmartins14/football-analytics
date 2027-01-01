@@ -13,8 +13,9 @@ import yaml
 
 from ai.canada_style.ask import evaluate, model_calls
 from ai.canada_style.ask.answer import Answerer, Question
+from ai.canada_style.ask.check import lead_problems, write_claim
 from ai.canada_style.ask.evaluate import EvaluationError
-from ai.canada_style.ask.index import Library, Passage, read_passages
+from ai.canada_style.ask.index import VOICES, Library, Passage, read_passages
 from ai.canada_style.ask.model_calls import (
     CONFIG_PATH,
     CapReachedError,
@@ -25,7 +26,7 @@ from ai.canada_style.ask.model_calls import (
     Reply,
     Request,
 )
-from ai.canada_style.ask.tools import GAPS, MAIN_CLAIM_FAILED, NO_ANSWER, REASONS, Tools, match_gaps
+from ai.canada_style.ask.tools import GAPS, MAIN_CLAIM_FAILED, NO_ANSWER, REASONS, Tools, match_gaps, passage_evidence
 from ai.canada_style.export_visuals import validate
 
 REPLIES = json.loads((Path(__file__).parent / "fixtures/ask/replies.json").read_text(encoding="utf-8"))
@@ -51,7 +52,10 @@ class Drafts(FakeModel):
     """Plans like a recorded scenario, sends back these drafts, and approves every claim."""
 
     def __init__(self, scenario, *drafts):
-        super().__init__(scenario)
+        super().__init__("high_press" if scenario == "no_facts" else scenario)
+        if scenario == "no_facts":
+            lookup = dict.fromkeys(("team", "principle", "metric_id", "match_id", "goal_id"))
+            self.left["plan"] = [{"lookups": [lookup | {"tool": "search_passages", "query": "press"}]}]
         self.left["draft"] = list(drafts)
 
     def __call__(self, request):
@@ -202,6 +206,124 @@ def test_a_main_claim_that_passes_leads_the_answer(facts, tmp_path, first, secon
     assert len(record["claims"]) == len(starts)
     for claim, start in zip(record["claims"], starts, strict=True):
         assert claim["text"].startswith(start)
+
+
+# --- Whose voice leads ---
+
+
+def _voiced(name, voices, team="men", date="2025-01-01"):
+    """A passage whose sentences are named after their voice."""
+    sentences = tuple(f"This is sentence {'abc'[number]} from {name[:-3]}." for number in range(len(voices)))
+    return Passage(
+        name, name, "Title", "", " ".join(sentences), "https://example.com", "TSN", date, team, "press", None, sentences, tuple(voices)
+    )
+
+
+WRITER, COACH = _voiced("writer-01", ["writer"]), _voiced("coach-01", ["canada", "canada"])
+W, C, C2 = _pick("writer-01", "s1"), _pick("coach-01", "s1"), _pick("coach-01", "s2")
+
+
+def _texts(record):
+    return [claim["evidence_ids"][0] for claim in record["claims"]]
+
+
+@pytest.mark.parametrize(
+    ("second", "kept"),
+    [
+        (_draft(C), ["coach-01"]),
+        # The view was true, so it may move beside the sentence that now leads, also when the two swap places.
+        (_draft(C, W), ["coach-01", "writer-01"]),
+        (_draft(C2, W), ["coach-01", "writer-01"]),
+        (_draft(W, C), []),
+        (_draft(W, W), []),
+        (_draft(None, W), []),
+    ],
+)
+def test_a_writer_gives_way_to_canadas_own_voice(facts, tmp_path, second, kept):
+    """The judge approves everything, so only code stops a writer's view from leading."""
+    model = Drafts("no_facts", _draft(W, C), second)
+    record = _answerer(facts, tmp_path, model, [WRITER, COACH]).answer(_question("How does Canada press?"))
+    assert _texts(record) == kept
+    assert record["status"] == ("answered" if kept else "not_measured")
+    assert "Pick the main claim from: coach-01" in record["attempts"][0]["claims"][0]["problems"][0]
+    assert record["attempts"][0]["claims"][1]["problems"] == []
+
+
+def test_a_view_offered_twice_does_not_lead(facts, tmp_path):
+    """Its copy beside the main claim passes, and still does not make an answer."""
+    model = Drafts("no_facts", _draft(W, W), _draft(W, W))
+    record = _answerer(facts, tmp_path, model, [WRITER, COACH]).answer(_question("How does Canada press?"))
+    assert (record["status"], record["claims"]) == ("not_measured", [])
+
+
+def test_a_writer_may_stand_beside_canadas_voice(facts, tmp_path):
+    """Nothing is retried when the view is only support."""
+    model = Drafts("no_facts", _draft(C, W))
+    assert _texts(_answerer(facts, tmp_path, model, [WRITER, COACH]).answer(_question("How?"))) == ["coach-01", "writer-01"]
+
+
+def test_a_false_writers_claim_opens_no_swap(facts, tmp_path):
+    """If the judge rejects the view too, a claim that was offered beside it still can't move up."""
+
+    class Strict(Drafts):
+        def __call__(self, request):
+            reply = super().__call__(request)
+            if request.step.name == "judge" and "from writer." in request.user:
+                return Reply(json.dumps({"supported": False, "problem": "overclaim", "reason": "No."}), "end_turn", 1, 1)
+            return reply
+
+    record = _answerer(facts, tmp_path, Strict("no_facts", _draft(W, C), _draft(C)), [WRITER, COACH]).answer(_question("How?"))
+    assert (record["status"], record["missing"]) == ("not_measured", REASONS[MAIN_CLAIM_FAILED])
+
+
+@pytest.mark.parametrize(
+    ("lead", "others", "blocked"),
+    [
+        (WRITER, [COACH], True),
+        (_voiced("writer-01", ["opponent"]), [COACH], True),
+        (WRITER, [_voiced("both-01", ["canada"], team="both")], True),
+        (WRITER, [_voiced("mixed-01", ["writer", "canada"])], True),
+        # Nothing better about the same team.
+        (WRITER, [], False),
+        (WRITER, [_voiced("women-01", ["canada"], team="women")], False),
+        (WRITER, [_voiced("other-01", ["writer", "opponent"])], False),
+        (WRITER, [_voiced("fifa-01", ["definition"], team="both"), _voiced("note-01", ["notes"], team="both")], False),
+        (WRITER, [_voiced("result-01", ["report"])], False),
+        # Its own passage does not count, or its sentence could never lead.
+        (_voiced("writer-01", ["writer", "canada"]), [], False),
+        # The women's 2026 team has no measurements, so the prompt decides.
+        (_voiced("writer-01", ["writer"], "women", "2026-12-01"), [_voiced("stoney-01", ["canada"], "women", "2026-10-01")], False),
+        (_voiced("writer-01", ["writer"], "women"), [_voiced("stoney-01", ["canada"], "women")], True),
+        (COACH, [WRITER], False),
+        (_voiced("writer-01", ["definition"]), [COACH], False),
+        (_voiced("writer-01", ["report"]), [COACH], False),
+    ],
+)
+def test_who_may_lead(lead, others, blocked):
+    """Only an outside view is held back, and only by something better about the same team."""
+    evidence = {item.passage_id: passage_evidence(item) for item in (lead, *others)}
+    claim = write_claim("s1", lead.passage_id, evidence)
+    assert bool(lead_problems(claim, evidence)) == blocked
+
+
+def test_a_fact_about_the_same_team_leads_before_a_writer(facts):
+    """The women's numbers from Paris hold back an article on that team, and say nothing about the men's."""
+    [fact] = Tools(facts, Library([])).run({"tool": "rank_metric", "team": "women", "metric_id": "phase.out_of_possession.high_press"})
+    for team, blocked in (("women", True), ("men", False)):
+        evidence = {item.id: item for item in (passage_evidence(_voiced("writer-01", ["writer"], team)), fact)}
+        assert bool(lead_problems(write_claim("s1", "writer-01", evidence), evidence)) == blocked
+        assert lead_problems(write_claim("rank", fact.id, evidence), evidence) == []
+
+
+def test_the_draft_sees_each_voice_and_the_judge_does_not(facts, tmp_path):
+    """The prompt explains every voice that the library uses."""
+    model = Drafts("no_facts", _draft(C, W))
+    _answerer(facts, tmp_path, model, [WRITER, COACH]).answer(_question("How?"))
+    draft, judge = model.requests[1:3]
+    sent = json.loads(re.search(r"<evidence>(.*)</evidence>", draft.user, re.DOTALL)[1])
+    assert [item["voices"] for item in sent] == [{"s1": "writer"}, {"s1": "canada", "s2": "canada"}]
+    assert '"voices"' not in judge.user
+    assert all(f'- "{voice}": ' in draft.step.prompt for voice in VOICES)
 
 
 def test_judge_can_drop_a_later_claim(facts, tmp_path):

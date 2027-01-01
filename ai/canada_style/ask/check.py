@@ -16,6 +16,7 @@ import re
 from collections.abc import Sequence
 from dataclasses import dataclass
 
+from ai.canada_style.ask.index import OUTSIDE_VIEWS
 from ai.canada_style.ask.tools import Evidence, match_gaps
 
 MAX_CLAIM_LENGTH = 280
@@ -228,3 +229,43 @@ def check_claim(claim: Claim, evidence: dict[str, Evidence], question: str) -> l
     problems += number_problems(claim.text, cited)[0]
     problems += _wording_problems(claim.text, cited, question)
     return problems
+
+
+def _voice(claim: Claim, item: Evidence) -> str | None:
+    """Return whose voice a claim carries, or None for a fact, a goal or an unknown sentence."""
+    voices = zip((text for _, text in item.sentences), item.voices, strict=False)
+    return next((voice for text, voice in voices if text == claim.text), None)
+
+
+def lead_problems(claim: Claim, evidence: dict[str, Evidence]) -> list[str]:
+    """Check that a view from outside does not lead an answer that Canada's own voices or a fact could lead.
+
+    This only holds for the main claim. Beside it, a writer's view is welcome.
+
+    Two cases are left to the prompt. An article about the women's 2026 team may lead, because nothing about that team
+    was measured and its coach's wishes do not say what happens. And a Canada sentence in the writer's own passage does
+    not count, because it would keep its neighbours from ever leading.
+
+    Args:
+        claim: The main claim.
+        evidence: Everything the plan gathered, by ID.
+
+    Returns:
+        Why the claim can't lead the answer. Empty if it can.
+    """
+    item = evidence.get(claim.evidence_ids[0]) if claim.evidence_ids else None
+    if item is None or item.reported or _voice(claim, item) not in OUTSIDE_VIEWS:
+        return []
+    better = [
+        other.id
+        for other in evidence.values()
+        if other.id != item.id
+        and (other.kind != "passage" or "canada" in other.voices)
+        and {item.team_set, other.team_set} != {"men", "women"}
+    ]
+    if not better:
+        return []
+    return [
+        "A writer's or an opponent's view can't be the main claim when the evidence has a fact or a sentence in Canada's own "
+        f"voice. It may stand beside one. Pick the main claim from: {', '.join(better)}"
+    ]

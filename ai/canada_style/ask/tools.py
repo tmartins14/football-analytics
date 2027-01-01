@@ -166,6 +166,8 @@ class Evidence:
     # Every sentence a claim may use about this evidence, by the name a draft picks it by. A passage that is only
     # there to be found has none.
     sentences: tuple[tuple[str, str], ...] = ()
+    # Whose voice each sentence carries, in the same order. Empty for facts and goals, which Python writes.
+    voices: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -669,6 +671,7 @@ def passage_evidence(passage: Passage) -> Evidence:
         reported=recent and (passage.team == "women" or (passage.team == "both" and bool(ABOUT_WOMEN.search(passage.text)))),
         covers_women=recent and passage.team == "both",
         sentences=tuple((f"s{number}", sentence) for number, sentence in enumerate(passage.sentences, 1)),
+        voices=passage.voices,
     )
 
 
@@ -804,15 +807,16 @@ def evidence_block(evidence: Sequence[Evidence], with_sentences: bool = False) -
 
     Args:
         evidence: What a model is allowed to see.
-        with_sentences: Add the sentences a draft can pick. The judge does not
+        with_sentences: Add the sentences a draft can pick, and whose voice each one from a passage carries. The judge does not
             get this list, so it compares a claim with the evidence itself.
 
     Returns:
-        A JSON list of id, kind and text, and sentences if asked for.
+        A JSON list of id, kind and text, and sentences and voices if asked for.
     """
     content = [
         {"id": item.id, "kind": item.kind, "text": item.text}
         | ({"sentences": dict(item.sentences)} if with_sentences and item.sentences else {})
+        | ({"voices": dict(zip(dict(item.sentences), item.voices, strict=True))} if with_sentences and item.voices else {})
         for item in evidence
     ]
     return json.dumps(content, ensure_ascii=False, indent=1).replace("<", "\\u003c")
