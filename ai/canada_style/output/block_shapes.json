@@ -1,0 +1,106 @@
+{
+  "sets": [
+    {
+      "team_set": "men",
+      "tournament": "2026 World Cup",
+      "matches": 4,
+      "blocks": [
+        {
+          "block": "high",
+          "canada": {
+            "width_m": 39.25,
+            "length_m": 33.0,
+            "line_height_m": 48.75
+          },
+          "opponents": {
+            "width_m": 39.25,
+            "length_m": 35.75,
+            "line_height_m": 47.5
+          }
+        },
+        {
+          "block": "mid",
+          "canada": {
+            "width_m": 38.5,
+            "length_m": 26.0,
+            "line_height_m": 40.75
+          },
+          "opponents": {
+            "width_m": 39.5,
+            "length_m": 25.5,
+            "line_height_m": 35.75
+          }
+        },
+        {
+          "block": "low",
+          "canada": {
+            "width_m": 32.5,
+            "length_m": 22.75,
+            "line_height_m": 18.25
+          },
+          "opponents": {
+            "width_m": 34.25,
+            "length_m": 21.0,
+            "line_height_m": 17.25
+          }
+        }
+      ]
+    },
+    {
+      "team_set": "women",
+      "tournament": "Paris 2024",
+      "matches": 4,
+      "blocks": [
+        {
+          "block": "high",
+          "canada": {
+            "width_m": 39.75,
+            "length_m": 35.5,
+            "line_height_m": 49.25
+          },
+          "opponents": {
+            "width_m": 35.75,
+            "length_m": 36.25,
+            "line_height_m": 49.25
+          }
+        },
+        {
+          "block": "mid",
+          "canada": {
+            "width_m": 37.75,
+            "length_m": 28.25,
+            "line_height_m": 40.25
+          },
+          "opponents": {
+            "width_m": 36.0,
+            "length_m": 27.75,
+            "line_height_m": 38.5
+          }
+        },
+        {
+          "block": "low",
+          "canada": {
+            "width_m": 33.0,
+            "length_m": 27.0,
+            "line_height_m": 15.75
+          },
+          "opponents": {
+            "width_m": 33.0,
+            "length_m": 28.0,
+            "line_height_m": 15.5
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "contract_version": "1.0.0",
+    "run_id": "20270101T171816Z-008ce4e",
+    "matches": 8,
+    "excluded": [
+      "Canada v Qatar, 2026 World Cup"
+    ],
+    "reason": "Qatar had two players sent off, so the match is left out for both teams.",
+    "source": "FIFA Training Centre post-match summary reports"
+  }
+}

@@ -75,6 +75,15 @@ libs/footballd3/
     momentumBarChart/
       momentumBarChart.js            ← 2-minute-binned diverging momentum bar chart
       README.md
+    rankStrip/
+      rankStrip.js                   ← Canada's rank among every team, one strip per metric
+      README.md
+    blockShape/
+      blockShape.js                  ← average team shape in the high, mid and low block
+      README.md
+    momentMap/
+      momentMap.js                   ← the key moment in one goal, in two views
+      README.md
   sample_data/
     shots_3943043.json               ← UEFA Euro 2024 Final shots
     pass_network_3943043_Spain.json
@@ -93,6 +102,7 @@ libs/footballd3/
     momentum_3943043.json
     cumulative_xg_3943043.json
     goal_animation_3943043.json
+    canada_goal_3857281_davies.json  ← Davies's 2022 goal, from ai/canada_style/output/moments.json
 ```
 
 ## Components
@@ -117,6 +127,9 @@ libs/footballd3/
 | **momentumChart** | `components/momentumChart/momentumChart.js` | Per-minute xT-based attacking momentum curve. Horizontal or vertical orientation; secondary window overlay; goal/card markers. |
 | **cumulativeXgChart** | `components/cumulativeXgChart/cumulativeXgChart.js` | Per-team cumulative xG "race chart" — step-line per team from raw shot events, with actual-goal G-chip overlay. Horizontal or vertical orientation. |
 | **momentumBarChart** | `components/momentumBarChart/momentumBarChart.js` | 2-minute-binned diverging momentum bar chart — discrete per-window bars (vs. momentumChart's smoothed curve), driven by an `onHover` callback instead of an internal tooltip. |
+| **rankStrip** | `components/rankStrip/rankStrip.js` | One strip per metric with a dot for every team, a median tick and Canada's rank. Reads `rank_strips.json` from `ai/canada_style`. |
+| **blockShape** | `components/blockShape/blockShape.js` | Average team shape without the ball, for Canada and its opponents. Switches between high, mid and low block. Composes on pitch.js. |
+| **momentMap** | `components/momentMap/momentMap.js` | One goal in two views: the numbered move, and the players at its key moment. Composes on pitch.js, freezeFrame.js and playAnimation.js. |
 
 Full API docs, JSON contract, and usage examples in each component's `README.md`.
 

@@ -14,6 +14,8 @@ Run these from the repo root.
 | `make canada` | Downloads the CSVs, builds and tests the facts table, writes `output/run_manifest.json` |
 | `make canada-paris` | Downloads FIFA's 26 reports for the women's Paris 2024 tournament (about 120 MB, once), reads them into `data/paris_2024/`, rebuilds the facts table and prints Canada's ranks |
 | `make canada-moments` | Downloads the eight goals from StatsBomb open data, picks each key moment, rebuilds the tables and writes `output/moments.json` |
+| `uv run python -m ai.canada_style.extract_shapes` | Reads the team shape page in FIFA's reports for Canada's five men's matches into `data/team_shapes/readings.csv`, with page numbers. Run `make canada` first |
+| `uv run python -m ai.canada_style.export_visuals` | Writes `output/scorecard.json`, `output/rank_strips.json` and `output/block_shapes.json`. Run `make canada` first |
 | `make canada-test` | Runs the unit tests on small fixtures, with no network |
 | `make canada-verify` | Compares four metrics with FIFA's PDFs, writes `output/fifa_check.json` and updates the manifest. Run `make canada` first |
 | `make canada-docs` | Builds the dbt docs site from the last run, including the lineage graph |
@@ -31,6 +33,8 @@ fetch.py            7 CSVs at a pinned commit      -> data/raw/ (not in git)
 fetch_paris.py      FIFA's Paris 2024 PDFs       -> data/raw/paris_2024/ (not in git), then
                     read by fifa_pdf.py        -> data/paris_2024/*.csv (in git)
 moments/            StatsBomb open data          -> data/goal_moments/*.csv (in git), output/moments.json
+extract_shapes.py   FIFA's men's reports         -> data/team_shapes/readings.csv (in git)
+export_visuals.py   facts table and shapes       -> output/scorecard.json, rank_strips.json, block_shapes.json
 transform/staging   read as text, cast, long shape -> stg_team_metrics, with a reject_reason
 transform/marts     dim_match, dim_team, dim_metric, fct_team_match_metric, rejected_rows,
                     dim_goal, fct_goal_action, fct_goal_moment
@@ -76,6 +80,17 @@ How they are read:
   `unreadable_in_pdf`. A metric with any such gap is not ranked. There are none today.
 - One venue is blank: report 134624 has a character in the stadium name that can't be read.
 - Shoot-outs are not in the reports, so `penalty_result` is null for these matches.
+
+## Team shapes
+
+FIFA prints three unlabelled numbers per block. They are read as width, length and line height,
+in metres. Two checks settle it, and `extract_shapes.py` records both:
+
+- **By rule:** the line height falls from high to mid to low block, for both teams in every match.
+- **By eye:** the arrows drawn on page 28 of `2026-M051-SUI-CAN` match the numbers.
+
+If either fails, the export removes `block_shapes.json` and marks the "Stay compact" verdicts as `pending`.
+If someone finds the reading is wrong, set `EYE_CHECK_PASSED` to `False` and export again.
 
 ## Key moments
 
