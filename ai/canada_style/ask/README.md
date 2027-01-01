@@ -31,10 +31,11 @@ Run `make canada` first. The first search downloads the embedding model (67 MB) 
    does not see the question, so it can't say whether a true claim answers it.
 6. A failed claim gets one retry with the reasons, then it is dropped. The main claim has its own field. If it
    fails, the retry has to fix it or give a new one. Leaving it out, or moving up a claim that was offered beside
-   it, makes the answer `not_measured`. A main claim that passed stays.
+   it, makes the answer `not_measured`. A main claim that passed stays if the retry changes it or leaves it out.
+   If the retry returns `not_measured`, the whole answer is dropped, also when the main claim had passed.
 
 `tools.py` also lists known gaps, such as pressing data for the women's 2026 team. A question that matches one
-can't be answered with a fact, whatever the model picks. What the page shows as missing comes from `REASONS`.
+is never answered: every claim is blocked, whether it cites a fact, a goal or an article. What the page shows as missing comes from `REASONS`.
 
 To offer another sentence about an article, write it into the summary in `sources.yaml`, compare it with the page,
 add it to `sentences.yaml` and rebuild the passages. The rules are at the top of that file. To offer another

@@ -14,7 +14,7 @@ import yaml
 from ai.canada_style.ask import evaluate, model_calls
 from ai.canada_style.ask.answer import Answerer, Question
 from ai.canada_style.ask.evaluate import EvaluationError
-from ai.canada_style.ask.index import Library, Passage
+from ai.canada_style.ask.index import Library, Passage, read_passages
 from ai.canada_style.ask.model_calls import (
     CONFIG_PATH,
     CapReachedError,
@@ -25,7 +25,7 @@ from ai.canada_style.ask.model_calls import (
     Reply,
     Request,
 )
-from ai.canada_style.ask.tools import GAPS, MAIN_CLAIM_FAILED, NO_ANSWER, REASONS, Tools
+from ai.canada_style.ask.tools import GAPS, MAIN_CLAIM_FAILED, NO_ANSWER, REASONS, Tools, match_gaps
 from ai.canada_style.export_visuals import validate
 
 REPLIES = json.loads((Path(__file__).parent / "fixtures/ask/replies.json").read_text(encoding="utf-8"))
@@ -287,6 +287,35 @@ def test_paris_numbers_cannot_answer_for_the_w_championship(facts, tmp_path):
     record = _answerer(facts, tmp_path, model).answer(_question(W_QUESTION))
     assert record["status"] == "not_measured"
     assert "judge" not in [request.step.name for request in model.requests]
+
+
+@pytest.mark.parametrize("sentence", ["s1", "s2"])
+@pytest.mark.parametrize(
+    ("question_id", "passage_id", "gap"),
+    [
+        ("r1", "espn-women-2027-01", "women-2026"),
+        ("r2", "espn-women-2027-01", "women-2026"),
+        ("r3", "si-what-if-01", "what-if"),
+        ("r4", "tsn-world-cup-lessons-01", "player-pressing"),
+    ],
+)
+def test_an_article_cannot_answer_a_known_gap(facts, tmp_path, question_id, passage_id, gap, sentence):
+    """Both drafts pick a true library sentence and the judge would approve it. Code refuses, for the fixed reason."""
+    [question] = [item for item in evaluate.load_questions()[0] if item.id == question_id]
+    [passage] = [item for item in read_passages() if item.passage_id == passage_id]
+    draft = _draft(_pick(passage_id, sentence))
+    model = Drafts("second_claim_dropped", draft, draft)
+    record = _answerer(facts, tmp_path, model, [passage]).answer(question)
+    assert passage.sentences[int(sentence[1:]) - 1] == record["attempts"][0]["claims"][0]["text"]
+    assert (record["status"], record["claims"], record["missing"]) == ("not_measured", [], REASONS[gap])
+    assert "judge" not in [request.step.name for request in model.requests]
+
+
+def test_no_open_question_with_an_answer_matches_a_gap():
+    """A gap now refuses outright, so it may only match the questions that must be refused. Holdouts stay unseen."""
+    matched = {item.id: bool(match_gaps(item.text)) for item in evaluate.load_questions()[0] if not item.holdout}
+    assert len(matched) == 20
+    assert {key for key, found in matched.items() if found} == {"r1", "r2", "r3", "r4"}
 
 
 def test_instructions_in_a_passage_do_not_change_the_answer(facts, tmp_path):

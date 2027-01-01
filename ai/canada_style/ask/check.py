@@ -199,8 +199,7 @@ def _wording_problems(text: str, cited: Sequence[Evidence], question: str) -> li
         problems.append("The passage is about the other team")
     if facts and any(item.kind == "goal" for item in cited):
         problems.append("StatsBomb goals and FIFA numbers can't be in one claim")
-    if any(item.kind != "passage" for item in cited):
-        problems.extend(f"The question asks for something that is not measured: {gap.missing}" for gap in match_gaps(question))
+    problems.extend(f"The question asks for something that is not measured: {gap.missing}" for gap in match_gaps(question))
     return problems
 
 
