@@ -1,0 +1,47 @@
+---
+title: Canada stage 3, the scorecard and three visuals
+status: done
+started: 2027-01-01
+completed: 2027-01-01
+repo: football-analytics
+area: ai/canada_style, libs/footballd3
+related_prs: []
+related_docs: [docs/specs/canada-03-visuals.md, docs/canada/handoff-3.md]
+tags: [canada, footballd3, d3, charts, fifa]
+---
+
+# Canada stage 3, the scorecard and three visuals
+
+## Summary
+
+Python now writes the scorecard and the chart data, and footballd3 has three new components: `rankStrip`, `blockShape` and `momentMap`. Every control value matches. The screenshots wait for Tyler's approval.
+
+## Context
+
+Stages 1 to 2 built the facts table and the key moments. The page needs them as flat files, and as charts that show each verdict before it is read.
+
+## What was done
+
+- `extract_shapes.py` reads the shape page in FIFA's reports for the five men's matches and keeps the page numbers.
+- `export_visuals.py` computes every rank, median and label, and stops if one differs from the control values.
+- The three components draw those files at 340 px and wider, in light and dark.
+- `footballd3` is set to 0.1.5. It is not published.
+
+## Key decisions
+
+- FIFA's three shape numbers are width, length and line height. The line height falls from high to low block in every match, and the arrows on `2026-M051-SUI-CAN`, page 28, agree.
+- The result of the check by eye is a constant in `extract_shapes.py`. Turning it off removes `block_shapes.json` at the next export.
+- `momentMap` crops a full pitch to get its half pitch, because the half mode in `pitch.js` shows the other end.
+- Positions taken at the shot are shown as "Players at the shot", never as the key moment.
+- `playAnimation` draws passes in the brand rose. `momentMap` overrides that with a style rule, because existing components were out of scope.
+
+## Outcome
+
+Built on `claude/canada-03-visuals`. One problem is open: npm's 0.1.4 has dark-mode fixes that are only on the unmerged branch `player-match-analysis`. Publishing 0.1.5 without them would undo them on the site.
+
+## Where to look for more
+
+- Spec: `docs/specs/canada-03-visuals.md`
+- Screenshots: `docs/canada/screenshots/`
+- Each component's `README.md`
+- Notes for the next stage: `docs/canada/handoff-3.md`
