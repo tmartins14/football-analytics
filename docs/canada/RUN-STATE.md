@@ -8,11 +8,11 @@ Contract version: 1.0.0
 | 1 | `claude/canada-01-facts-table` | b8c62fc | done | PASS | https://github.com/tmartins14/football-analytics/pull/42 | none |
 | 1b | `claude/canada-01b-paris-2024` | c6b5c37 | done | PASS | https://github.com/tmartins14/football-analytics/pull/43 | none |
 | 2 | `claude/canada-02-key-moments` | 2936c29 | done | PASS | https://github.com/tmartins14/football-analytics/pull/44 | none |
-| 3 | `claude/canada-03-visuals` | 45bf9b3 | done | PASS | https://github.com/tmartins14/football-analytics/pull/45 | B at the end of the stage |
+| 3 | `claude/canada-03-visuals` | 45bf9b3 | fixing label | PASS, recheck due | https://github.com/tmartins14/football-analytics/pull/45 | B at the end of the stage |
 
 Left out for lack of data: none
 
-Next action: gate B, Tyler approves the retaken screenshots.
+Next action: wait for the stage 3 label builder, run the checker again, then ask for gate B again.
 
 Before gate C: commits aebc8f7 and 8696243 from `player-match-analysis` must reach `main`, or publishing 0.1.5 undoes live dark-mode fixes.
 
@@ -20,6 +20,7 @@ Merge state on 2027-01-01: pull requests 42, 43 and 44 are merged, but into the 
 
 Decisions by Tyler:
 
+- 2027-01-01, gate B, second look: fix the "Key moment" label in `momentMap` so it never touches or crosses the pitch edge. Nothing else changes.
 - 2027-01-01, gate B, first look: changes needed. Wide screens must not leave large empty areas beside the pitch charts. Where there is room, the text may sit beside the pitch, as in the mockup, instead of under it as the stage 3 spec says. Screenshots must show the padding the page will give. The components add no outer padding of their own, because the page supplies it.
 - 2026-12-31: Python functions in the Canada project use snake_case, as the stage 1 spec says. Tyler's camelCase rule applies to JavaScript only.
 
