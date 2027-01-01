@@ -1,0 +1,566 @@
+"""tools — the fixed list of lookups a question can use. Python runs them, never the model.
+
+Numbers come from the facts table and the goals table. Text comes from the library.
+Every result has an ID that a claim can cite, and the readings a claim may state.
+"""
+
+import json
+import re
+from collections import Counter
+from collections.abc import Sequence
+from dataclasses import dataclass
+from statistics import fmean
+
+import duckdb
+
+from ai.canada_style.ask.index import Library, Passage
+from ai.canada_style.build import Paths
+from ai.canada_style.export_visuals import (
+    BLOCK_SHAPES_NAME,
+    EXCLUDED_MATCH,
+    EXCLUDED_REASON,
+    MEN,
+    MEN_CSV_URL,
+    PRESSURES,
+    WOMEN,
+    WOMEN_REPORTS_URL,
+    TeamSet,
+    load_shapes,
+    ordinal,
+    rank_teams,
+)
+
+TEAM_SETS = {"men": MEN, "women": WOMEN}
+TOOL_NAMES = ("search_passages", "get_metric", "rank_metric", "get_goal", "list_gaps")
+SET_PIECES = ("throw_in", "corner", "free_kick")
+PARIS_NOTE = "These numbers are from Paris 2024, before Casey Stoney, who started in 2025."
+# Articles about the women's team from this date on describe the 2026 team.
+WOMEN_2026 = "2026-01-01"
+
+
+class ToolError(ValueError):
+    """The plan asked for something a tool can't look up."""
+
+
+@dataclass(frozen=True)
+class Reading:
+    """One number that a claim may state.
+
+    `kind` is value, count, rank, teams, matches or minute.
+    """
+
+    kind: str
+    value: float
+    unit: str = ""
+
+
+@dataclass(frozen=True)
+class Evidence:
+    """One result with an ID. `kind` is fact, goal or passage, as in the contract's receipts."""
+
+    kind: str
+    id: str
+    label: str
+    url: str
+    text: str
+    readings: tuple[Reading, ...] = ()
+    team_set: str | None = None
+    metric_id: str | None = None
+    # Canada's number against the others this fact holds: "highest", "lowest", "above", "below".
+    standing: frozenset[str] = frozenset()
+    reported: bool = False
+
+
+@dataclass(frozen=True)
+class Gap:
+    """Something the project can't measure, and the words in a question that ask for it."""
+
+    id: str
+    missing: str
+    triggers: tuple[str, ...]
+
+
+# Triggers are regular expressions, matched against the question in lower case.
+GAPS = (
+    Gap(
+        "women-2026",
+        "There is no measured data on pressing, phases of play or team shape for the women's team at the 2026 "
+        "W Championship or in any match under Casey Stoney. Only articles describe it.",
+        (r"w championship", r"women.*(\bmexico\b|\bjamaica\b|\bpanama\b|\bdenmark\b|\b2026\b)", r"under (casey )?stoney"),
+    ),
+    Gap(
+        "what-if",
+        "This asks what would have happened in a different match. The data only shows what did happen.",
+        (r"^(would|could|might)\b.*\bhave\b", r"what if\b", r"\bif (canada|they|marsch|stoney) had\b"),
+    ),
+    Gap(
+        "prediction",
+        "This asks for a prediction. The data only describes matches that have been played.",
+        (r"\bwho will\b", r"\bwill (canada|the (wo)?men|they) (win|beat|qualify|reach|score)\b", r"\bpredict"),
+    ),
+    Gap(
+        "player-pressing",
+        "There is no fair measure of how much each player presses. The pressing numbers are for the whole team.",
+        (r"\b(which|what|who)\b.*\b(player|presser|defender|forward|midfielder)\b.*\b(press|lazi|worst|best|hard)",
+         r"\blaz(y|iest)\b"),
+    ),
+)  # fmt: skip
+
+
+def match_gaps(question: str) -> list[Gap]:
+    """Find the gaps a question falls into.
+
+    Args:
+        question: The question as asked.
+
+    Returns:
+        Gaps whose triggers match, in order.
+    """
+    return [gap for gap in GAPS if any(re.search(trigger, question.lower()) for trigger in gap.triggers)]
+
+
+def _number(value: float) -> str:
+    """Write a number without padding, to two decimals."""
+    return f"{round(value, 2):g}"
+
+
+def _standing(value: float, others: Sequence[float]) -> frozenset[str]:
+    """Say where a value sits among others. A claim may only compare what this allows."""
+    found = set()
+    if all(value > other for other in others):
+        found.add("highest")
+    if all(value < other for other in others):
+        found.add("lowest")
+    higher, lower = sum(other > value for other in others), sum(other < value for other in others)
+    if lower > higher:
+        found.add("above")
+    if higher > lower:
+        found.add("below")
+    return frozenset(found) if others else frozenset()
+
+
+class Tools:
+    """Runs lookups against one facts table and one library."""
+
+    def __init__(self, paths: Paths, library: Library) -> None:
+        self.paths = paths
+        self.library = library
+        self.metrics = {
+            metric_id: (label, unit)
+            for metric_id, label, unit in self._rows("select metric_id, label, unit from dim_metric order by metric_id")
+        }
+        self.metrics[PRESSURES] = ("Pressures per 50% of opponent possession", "count")
+
+    def _rows(self, sql: str, values: Sequence = ()) -> list[tuple]:
+        """Run a read-only query with its values passed separately."""
+        with duckdb.connect(str(self.paths.database), read_only=True) as connection:
+            return connection.execute(sql, list(values)).fetchall()
+
+    def menu(self) -> dict:
+        """List what the plan can choose from.
+
+        Returns:
+            Tool arguments the model may use: metrics, matches, goals and gaps.
+        """
+        matches = self._rows(
+            """
+            select match_id, tournament_year, home.team_name || ' v ' || away.team_name, stage
+            from dim_match
+            inner join dim_team as home on home_team_id = home.team_id
+            inner join dim_team as away on away_team_id = away.team_id
+            where home_team_id in (?, ?) or away_team_id in (?, ?)
+            order by match_date
+            """,
+            [MEN.canada, WOMEN.canada] * 2,
+        )
+        goals = self._rows("select goal_id, scorer, opponent, competition from dim_goal order by goal_id")
+        return {
+            "metrics": {metric_id: f"{label} ({unit})" for metric_id, (label, unit) in self.metrics.items()},
+            "matches": {row[0]: f"{row[2]}, {row[3]}, {row[1]}" for row in matches},
+            "goals": {row[0]: f"{row[1]} v {row[2]}, {row[3]}" for row in goals},
+            "gaps": {gap.id: gap.missing for gap in GAPS},
+        }
+
+    def run(self, call: dict) -> list[Evidence]:
+        """Run one step of a plan.
+
+        Args:
+            call: The tool's name under "tool", and its arguments.
+
+        Returns:
+            What the tool found. list_gaps finds nothing to cite, so it returns none.
+
+        Raises:
+            ToolError: The tool or an argument is not on the menu.
+        """
+        name = call.get("tool")
+        if name == "search_passages":
+            return self.search_passages(call.get("query") or "", call.get("team"), call.get("principle"))
+        if name == "get_metric":
+            return self.get_metric(call.get("team"), call.get("metric_id"), call.get("match_id"))
+        if name == "rank_metric":
+            return self.rank_metric(call.get("team"), call.get("metric_id"))
+        if name == "get_goal":
+            return self.get_goal(call.get("goal_id"))
+        if name == "list_gaps":
+            return []
+        raise ToolError(f"{name} is not a tool")
+
+    def search_passages(self, query: str, team: str | None = None, principle: str | None = None) -> list[Evidence]:
+        """Find five passages in the library.
+
+        Args:
+            query: What to look for.
+            team: "men" or "women", to leave out the other team.
+            principle: "press", "attack_quickly" or "compact".
+
+        Returns:
+            Up to five passages. They carry no readings, so a claim can't take a number from them.
+
+        Raises:
+            ToolError: The query is empty, or a filter is unknown.
+        """
+        if not query.strip():
+            raise ToolError("search_passages needs a query")
+        if team not in (None, *TEAM_SETS) or principle not in (None, "press", "attack_quickly", "compact"):
+            raise ToolError("search_passages got an unknown filter")
+        return [passage_evidence(passage) for passage in self.library.search(query, team, principle)]
+
+    def _check(self, team: str | None, metric_id: str | None) -> TeamSet:
+        """Return the team set, or stop if the plan named something unknown."""
+        if team not in TEAM_SETS:
+            raise ToolError("team must be men or women")
+        if metric_id not in self.metrics:
+            raise ToolError(f"{metric_id} is not a metric")
+        return TEAM_SETS[team]
+
+    def get_metric(self, team: str | None, metric_id: str | None, match_id: str | None = None) -> list[Evidence]:
+        """Look up Canada's number, as an average or match by match.
+
+        Args:
+            team: "men" or "women".
+            metric_id: A metric on the menu.
+            match_id: One match, "each" for every match that counts, or None
+                for the average.
+
+        Returns:
+            One fact, or one per match. Each holds the opponents' number too.
+
+        Raises:
+            ToolError: The metric was not measured for that team or match.
+        """
+        team_set = self._check(team, metric_id)
+        rows = self._shape_rows(team, metric_id) if metric_id.startswith("shape.") else self._metric_rows(team_set, metric_id)
+        if match_id not in (None, "each"):
+            rows = [row for row in rows if row["match_id"] == match_id]
+        else:
+            rows = [row for row in rows if row["match_id"] != EXCLUDED_MATCH]
+        if not rows:
+            raise ToolError(f"{metric_id} was not measured for the {team} in {match_id or 'any match'}")
+        if match_id is None:
+            return [self._average(team_set, metric_id, rows)]
+        return [self._one_match(team_set, metric_id, row, rows) for row in rows]
+
+    def _metric_rows(self, team_set: TeamSet, metric_id: str) -> list[dict]:
+        """Read one metric for Canada and its opponent in each match."""
+        rows = self._rows(
+            """
+            select match_id, home.team_name || ' v ' || away.team_name, source_url, canada.source_page,
+                canada.value, opponent.value
+            from fct_team_match_metric as canada
+            inner join fct_team_match_metric as opponent using (match_id, metric_id, source_id)
+            inner join dim_match using (match_id)
+            inner join dim_team as home on home_team_id = home.team_id
+            inner join dim_team as away on away_team_id = away.team_id
+            where canada.team_id = ? and opponent.team_id != canada.team_id and metric_id = ?
+                and canada.value is not null and opponent.value is not null
+            order by match_date
+            """,
+            [team_set.canada, metric_id],
+        )
+        return [dict(zip(("match_id", "name", "url", "page", "value", "opponent"), row, strict=True)) for row in rows]
+
+    def _shape_rows(self, team: str, metric_id: str) -> list[dict]:
+        """Read one shape number per match, if stage 3 confirmed what the numbers mean."""
+        if not (self.paths.output_dir / BLOCK_SHAPES_NAME).exists():
+            raise ToolError("The team shape readings have not been confirmed")
+        _, block, part = metric_id.split(".")
+        names = {row[0]: row[1] for row in self._rows(
+            """
+            select match_id, home.team_name || ' v ' || away.team_name
+            from dim_match
+            inner join dim_team as home on home_team_id = home.team_id
+            inner join dim_team as away on away_team_id = away.team_id
+            """
+        )}  # fmt: skip
+        matches: dict[str, dict] = {}
+        for reading in load_shapes(self.paths)[team]:
+            if reading.block == block:
+                match = matches.setdefault(reading.match_id, {"match_id": reading.match_id, "name": names[reading.match_id]})
+                side = "value" if reading.team_id == TEAM_SETS[team].canada else "opponent"
+                match |= {side: getattr(reading, part), "url": reading.source_url, "page": reading.page}
+        return list(matches.values())
+
+    def _average(self, team_set: TeamSet, metric_id: str, rows: list[dict]) -> Evidence:
+        """Average one metric over the matches that count."""
+        label, unit = self.metrics[metric_id]
+        value, opponent = (round(fmean(row[side] for row in rows), 2) for side in ("value", "opponent"))
+        return Evidence(
+            kind="fact",
+            id=f"{team_set.key}:{metric_id}:average",
+            label=f"{label}, average over {len(rows)} matches, {team_set.tournament}",
+            url=_source_url(team_set),
+            text=(
+                f"Canada's {team_set.key}, {team_set.tournament}: {label} averaged {_number(value)}{_unit(unit)} over "
+                f"{len(rows)} matches. Their opponents averaged {_number(opponent)}{_unit(unit)} in the same matches."
+                + _notes(team_set)
+            ),
+            readings=(
+                Reading("value", value, unit),
+                Reading("value", opponent, unit),
+                Reading("matches", len(rows)),
+            ),
+            team_set=team_set.key,
+            metric_id=metric_id,
+            standing=_standing(value, [opponent]) - {"highest", "lowest"},
+        )
+
+    def _one_match(self, team_set: TeamSet, metric_id: str, row: dict, rows: list[dict]) -> Evidence:
+        """Describe Canada's number in one match."""
+        label, unit = self.metrics[metric_id]
+        text = (
+            f"Canada's {team_set.key}, {team_set.tournament}, {row['name']}: {label}: {_number(row['value'])}"
+            f"{_unit(unit)} for Canada and {_number(row['opponent'])}{_unit(unit)} for the opponent."
+        )
+        readings = [Reading("value", row["value"], unit), Reading("value", row["opponent"], unit)]
+        if len(rows) > 1:
+            standing = _standing(row["value"], [other["value"] for other in rows if other is not row])
+            for extreme in sorted(standing & {"highest", "lowest"}):
+                text += f" That was Canada's {extreme} in the {len(rows)} matches that count."
+            readings.append(Reading("matches", len(rows)))
+        else:
+            standing = _standing(row["value"], [row["opponent"]]) - {"highest", "lowest"}
+        if row["match_id"] == EXCLUDED_MATCH:
+            text += f" {EXCLUDED_REASON}"
+        elif team_set is WOMEN:
+            text += f" {PARIS_NOTE}"
+        return Evidence(
+            kind="fact",
+            id=f"{team_set.key}:{metric_id}:{row['match_id']}",
+            label=f"{label}, {row['name']}, {team_set.tournament}",
+            url=row["url"] + (f"#page={row['page']}" if row["page"] else ""),
+            text=text,
+            readings=tuple(readings),
+            team_set=team_set.key,
+            metric_id=metric_id,
+            standing=standing,
+        )
+
+    def rank_metric(self, team: str | None, metric_id: str | None) -> list[Evidence]:
+        """Rank Canada's average against the other teams in the same tournament.
+
+        Args:
+            team: "men", ranked among 48, or "women", ranked among 12.
+            metric_id: A metric on the menu, other than a shape.
+
+        Returns:
+            One fact.
+
+        Raises:
+            ToolError: Not every team has the metric, so a rank would be unfair.
+        """
+        team_set = self._check(team, metric_id)
+        if metric_id == PRESSURES:
+            ranking = rank_teams(self.paths)[team_set.key, metric_id]
+            averages, matches = ranking.values, ranking.matches
+        else:
+            rows = self._rows(
+                """
+                select team_id, avg(value), count(value)
+                from fct_team_match_metric inner join dim_team using (team_id)
+                where metric_id = ? and team_set = ? and match_id != ?
+                group by team_id
+                """,
+                [metric_id, team_set.key, EXCLUDED_MATCH],
+            )
+            # Rounded so that equal averages compare as equal.
+            averages = {team_id: round(value, 6) for team_id, value, _ in rows if value is not None}
+            matches = next((count for team_id, _, count in rows if team_id == team_set.canada), 0)
+        if metric_id.startswith("shape.") or len(averages) != team_set.size:
+            raise ToolError(f"{metric_id} can't be ranked for the {team}")
+        value = averages[team_set.canada]
+        rank = 1 + sum(other > value for other in averages.values())
+        label, unit = self.metrics[metric_id]
+        return [
+            Evidence(
+                kind="fact",
+                id=f"{team_set.key}:{metric_id}:rank",
+                label=f"{label}, {ordinal(rank)} of {team_set.size}, {matches} matches, {team_set.tournament}",
+                url=_source_url(team_set),
+                text=(
+                    f"Canada's {team_set.key}, {team_set.tournament}: {label} averaged {_number(value)}{_unit(unit)} over "
+                    f"{matches} matches, {ordinal(rank)} of {team_set.size} teams, where 1st is the highest number."
+                    + _notes(team_set)
+                ),
+                readings=(
+                    Reading("value", round(value, 2), unit),
+                    Reading("rank", rank),
+                    Reading("teams", team_set.size),
+                    Reading("matches", matches),
+                ),
+                team_set=team_set.key,
+                metric_id=metric_id,
+                standing=_standing(value, [other for key, other in averages.items() if key != team_set.canada]),
+            )
+        ]
+
+    def get_goal(self, goal_id: str | None = None) -> list[Evidence]:
+        """Look up a goal and its key moment, or how all the goals started.
+
+        Args:
+            goal_id: A goal on the menu, or None for a count of how they started.
+
+        Returns:
+            One goal, or one summary of every goal with event data.
+
+        Raises:
+            ToolError: The goal is not on the menu.
+        """
+        rows = self._rows(
+            """
+            select goal_id, team_id, opponent, competition, scorer, minute, start_type, source_url, player_name, category,
+                why, off_ball_source, visible_players, opponents_goal_side, opponents_bypassed, receiver_space
+            from dim_goal inner join fct_goal_moment using (goal_id)
+            order by goal_id
+            """
+        )
+        names = (
+            "goal_id", "team_id", "opponent", "competition", "scorer", "minute", "start_type", "url", "player", "category",
+            "why", "off_ball", "visible", "goal_side", "bypassed", "space",
+        )  # fmt: skip
+        goals = [dict(zip(names, row, strict=True)) for row in rows]
+        if goal_id is None:
+            return [_goal_starts(goals)]
+        goal = next((goal for goal in goals if goal["goal_id"] == goal_id), None)
+        if goal is None:
+            raise ToolError(f"{goal_id} is not a goal with event data")
+        return [_goal_evidence(goal)]
+
+    def list_gaps(self) -> list[Gap]:
+        """List what the project can't measure.
+
+        Returns:
+            Every known gap.
+        """
+        return list(GAPS)
+
+
+def passage_evidence(passage: Passage) -> Evidence:
+    """Turn a passage into evidence.
+
+    Args:
+        passage: A passage from the library.
+
+    Returns:
+        Evidence with no readings.
+    """
+    when = f", {passage.date}" if passage.date else ""
+    return Evidence(
+        kind="passage",
+        id=passage.passage_id,
+        label=f"{passage.publisher}: {passage.title}",
+        url=passage.url,
+        text=f"{passage.publisher}, {passage.title}{when}. {passage.heading}\n{passage.text}".replace(". \n", ".\n"),
+        team_set=passage.team,
+        reported=passage.team == "women" and (passage.date or "") >= WOMEN_2026,
+    )
+
+
+def _source_url(team_set: TeamSet) -> str:
+    """Return the page an average can be checked against."""
+    return MEN_CSV_URL if team_set is MEN else WOMEN_REPORTS_URL
+
+
+def _unit(unit: str) -> str:
+    """Write a unit after a number. Counts have none."""
+    return {"%": "%", "count": ""}.get(unit, f" {unit}")
+
+
+def _notes(team_set: TeamSet) -> str:
+    """Return the limits that travel with an average."""
+    return f" Canada v Qatar is left out. {EXCLUDED_REASON}" if team_set is MEN else f" {PARIS_NOTE}"
+
+
+def _goal_evidence(goal: dict) -> Evidence:
+    """Describe one goal, its key moment and the players around it."""
+    team = "women" if goal["team_id"] == WOMEN.canada else "men"
+    scorer = "an own goal" if goal["scorer"] == "own goal" else f"scored by {goal['scorer']}"
+    readings = [Reading("minute", goal["minute"]), Reading("value", 20, "s")]
+    moment = "at the key moment" if goal["off_ball"] == "360" else "at the shot, not at the key moment"
+    players = (
+        f"The camera showed {goal['visible']} players {moment}. Of those, {goal['goal_side']} were opponents nearer the "
+        "goal line than the ball, goalkeeper included."
+    )
+    readings += [Reading("count", goal["visible"]), Reading("count", goal["goal_side"])]
+    if goal["bypassed"] is not None:
+        players += f" The {goal['category'].replace('_', ' ')} took {goal['bypassed']} opponents out of the play."
+        readings.append(Reading("count", goal["bypassed"]))
+    if goal["space"] is not None:
+        players += f" The receiver was {_number(goal['space'])} yards from the nearest visible opponent."
+        readings.append(Reading("value", round(goal["space"], 2), "yards"))
+    return Evidence(
+        kind="goal",
+        id=f"goal:{goal['goal_id']}",
+        label=f"Goal v {goal['opponent']}, {goal['competition']}",
+        url=goal["url"],
+        text=(
+            f"Canada's {team} v {goal['opponent']}, {goal['competition']}: goal in minute {goal['minute']}, {scorer}. "
+            f"The move started from {goal['start_type'].replace('_', ' ')}. Key moment, picked by rule: {goal['player']}'s "
+            f"{goal['category'].replace('_', ' ')}, the biggest swing before the goal. {goal['why']} {players} The rule sees the ball, "
+            f"not the runs, and does not say what caused the goal."
+        ),
+        readings=tuple(readings),
+        team_set=team,
+        # The rule picks the action that raised the chance of scoring the most.
+        standing=frozenset({"highest", "above"}),
+    )
+
+
+def _goal_starts(goals: list[dict]) -> Evidence:
+    """Count how the goals started. Python counts, so no model has to."""
+    counts = Counter(goal["start_type"] for goal in goals)
+    set_pieces = sum(counts[start] for start in SET_PIECES)
+    competitions = sorted({goal["competition"] for goal in goals}, key=lambda name: name[-4:])
+    listed = ", ".join(f"{count} from {start.replace('_', ' ')}" for start, count in sorted(counts.items()))
+    return Evidence(
+        kind="goal",
+        id="goal:starts",
+        label=f"How {len(goals)} Canada goals started, 2022 to 2024",
+        url="https://github.com/statsbomb/open-data",
+        text=(
+            f"Of Canada's {len(goals)} goals with open event data, {set_pieces} started from a throw-in, corner or free kick. "
+            f"All starts: {listed}. The goals are from {', '.join(competitions)}, for the men and the women together, "
+            f"between 2022 and 2024. This is a small sample, and none of the goals is from 2026."
+        ),
+        readings=(
+            Reading("count", len(goals)),
+            Reading("count", set_pieces),
+            *(Reading("count", count) for count in sorted(set(counts.values()))),
+        ),
+        standing=frozenset({"above"}) if set_pieces * 2 > len(goals) else frozenset(),
+    )
+
+
+def evidence_block(evidence: Sequence[Evidence]) -> str:
+    """Write evidence as JSON for a prompt.
+
+    "<" is escaped, so text from a passage can't close the block it sits in.
+
+    Args:
+        evidence: What a model is allowed to see.
+
+    Returns:
+        A JSON list of id, kind and text.
+    """
+    content = [{"id": item.id, "kind": item.kind, "text": item.text} for item in evidence]
+    return json.dumps(content, ensure_ascii=False, indent=1).replace("<", "\\u003c")
