@@ -23,7 +23,8 @@ Run `make canada` first. The first search downloads the embedding model (67 MB) 
 2. **Gather**: Python runs them. Text comes from the library, numbers from the facts and goals tables.
 3. **Draft**: a model writes one to four claims, each with the IDs it rests on, or says what is missing.
 4. **Check** (`check.py`): code matches every number, rank and comparison word to a cited fact, and applies the
-   wording rules. A number found only in an article fails.
+   wording rules. A number found only in an article fails. A comparison is checked against whom it names: the
+   opponent, the other teams, or Canada's other matches.
 5. **Judge**: a second model sees one claim and its evidence, and says whether the words go further.
 6. A failed claim gets one retry with the reasons, then it is dropped. If the first claim is dropped, the answer
    becomes `not_measured`.

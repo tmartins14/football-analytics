@@ -3,7 +3,7 @@
 import pytest
 
 from ai.canada_style.ask.check import Claim, check_claim
-from ai.canada_style.ask.index import Library, Passage
+from ai.canada_style.ask.index import Library, Passage, read_passages
 from ai.canada_style.ask.tools import Evidence, Reading, ToolError, Tools, match_gaps, passage_evidence
 
 HIGH_PRESS = "phase.out_of_possession.high_press"
@@ -170,3 +170,188 @@ def test_unsupported_claims_are_blocked(evidence, text, ids, reason):
     """Each broken rule is named, so the retry knows what to fix."""
     problems = check_claim(Claim(text, tuple(ids)), evidence, "A question")
     assert any(reason in problem for problem in problems), problems
+
+
+# --- Whom a comparison is with ---
+
+BOSNIA = f"men:{HIGH_PRESS}:2026-M003-CAN-BIH"
+SWITZERLAND = f"men:{HIGH_PRESS}:2026-M051-SUI-CAN"
+MOROCCO = f"men:{HIGH_PRESS}:2026-M090-CAN-MAR"
+AVERAGE = f"men:{HIGH_PRESS}:average"
+
+
+@pytest.fixture(scope="module")
+def compared(tools, evidence):
+    """High press match by match, its average, and everything in the other fixture."""
+    found = [*tools.get_metric("men", HIGH_PRESS, "each"), *tools.get_metric("men", HIGH_PRESS)]
+    return evidence | {item.id: item for item in found}
+
+
+@pytest.mark.parametrize("team", ["men", "women"])
+def test_one_id_is_one_fact(tools, team):
+    """A match looked up by name and the same match found with "each" are identical, for every metric."""
+    for metric_id in tools.metrics:
+        try:
+            each = tools.get_metric(team, metric_id, "each")
+        except ToolError:
+            continue
+        for item in each:
+            assert tools.get_metric(team, metric_id, item.id.rsplit(":", 1)[1]) == [item]
+
+
+@pytest.mark.parametrize(
+    ("text", "ids"),
+    [
+        ("Canada spent more time in a high press than Bosnia and Herzegovina, 6% against 2%.", [BOSNIA]),
+        ("Canada spent more time in a high press than Bosnia, 6% against 2%.", [BOSNIA]),
+        ("Against Bosnia, Canada spent more time in a high press, 6% to 2%.", [BOSNIA]),
+        ("Bosnia and Herzegovina spent less time in a high press than Canada, 2% against 6%.", [BOSNIA]),
+        ("Canada spent 6% of the time in a high press, while Bosnia spent less, at 2%.", [BOSNIA]),
+        ("Canada spent its most time in a high press against Switzerland, 10%.", [SWITZERLAND]),
+        ("Canada spent more time in a high press against Switzerland than in any other match that counts.", [SWITZERLAND]),
+        ("Canada spent more time in a high press against Switzerland than against Bosnia, 10% and 6%.", [SWITZERLAND, BOSNIA]),
+        ("Canada spent less time in a high press against Bosnia than against Switzerland, 6% and 10%.", [BOSNIA, SWITZERLAND]),
+        ("Over four matches, the men averaged more time in a high press than their opponents.", [AVERAGE]),
+        ("Canada won more corners than Morocco.", [CORNERS]),
+        ("The men spent more time in a high press than most teams, over four matches.", [MEN]),
+    ],
+)
+def test_true_comparisons_pass(compared, text, ids):
+    """The direction is right for the opponent, or for the match, that the claim names."""
+    assert check_claim(Claim(text, tuple(ids)), compared, "A question") == []
+
+
+@pytest.mark.parametrize(
+    ("text", "ids"),
+    [
+        ("Canada spent less time in a high press than Bosnia and Herzegovina, 6% against 2%.", [BOSNIA]),
+        ("Against Bosnia, Canada spent less time in a high press, 6% to 2%.", [BOSNIA]),
+        ("Bosnia and Herzegovina spent more time in a high press than Canada.", [BOSNIA]),
+        ("Canada spent 6% of the time in a high press, while Bosnia spent more.", [BOSNIA]),
+        ("Canada spent less time in a high press than Morocco.", [MOROCCO]),
+        ("Canada spent its most time in a high press against Bosnia.", [BOSNIA]),
+        ("Canada spent its most time in a high press against Bosnia, and 10% against Switzerland.", [BOSNIA, SWITZERLAND]),
+        ("Canada spent more time in a high press against Bosnia than in any other match.", [BOSNIA]),
+        ("Canada spent more time in a high press against Bosnia than against Switzerland.", [BOSNIA, SWITZERLAND]),
+        ("Canada spent the most time in a high press of any team, 10% against Switzerland.", [SWITZERLAND]),
+        ("Canada spent more time in a high press than any other team, 10% against Switzerland.", [SWITZERLAND]),
+        ("Canada did not spend more time in a high press than Bosnia.", [BOSNIA]),
+        ("Over four matches, the men averaged less time in a high press than their opponents.", [AVERAGE]),
+        ("Over four matches, the men spent more time in a high press than most teams.", [AVERAGE]),
+        ("The men spent more time in a high press than Argentina, over four matches.", [MEN]),
+        ("The men spent more time in a high press than any other team, over four matches.", [MEN]),
+        ("The men spent less time in a high press than most teams, over four matches.", [MEN]),
+        ("The men spent most of the time in a high press, over four matches.", [MEN]),
+    ],
+)
+def test_false_comparisons_are_blocked(compared, text, ids):
+    """A number that is high against one thing is not high against another."""
+    problems = check_claim(Claim(text, tuple(ids)), compared, "A question")
+    assert any("supports the comparison" in problem for problem in problems), problems
+
+
+# --- Comparisons about goals ---
+
+
+@pytest.mark.parametrize(
+    ("text", "ids"),
+    [
+        ("The key moment was Buchanan's cross, the biggest swing before the goal.", [DAVIES]),
+        ("Buchanan's cross raised Canada's chance of scoring more than any other action in the 20 seconds before the goal.", [DAVIES]),
+        ("Most of the goals started from a throw-in, corner or free kick, between 2022 and 2024.", ["goal:starts"]),
+        ("More of the goals started from set pieces than from open play.", ["goal:starts"]),
+    ],
+)
+def test_what_the_goal_rule_measured_passes(evidence, text, ids):
+    """The rule picks the biggest swing before one goal, and Python counted how the goals started."""
+    assert check_claim(Claim(text, tuple(ids)), evidence, "A question") == []
+
+
+@pytest.mark.parametrize(
+    ("text", "ids"),
+    [
+        ("Canada created the most chances of any team.", [DAVIES]),
+        ("Davies scored the best goal of the tournament.", [DAVIES]),
+        ("Canada created more chances than Croatia.", [DAVIES]),
+        ("Davies scored faster than any other player.", [DAVIES]),
+        ("Buchanan's cross was the biggest moment of the match.", [DAVIES]),
+        ("Buchanan's cross was the biggest swing before any goal at the World Cup.", [DAVIES]),
+        ("Most of the goals started from open play.", ["goal:starts"]),
+        ("More of the goals started from open play than from set pieces.", ["goal:starts"]),
+        ("Canada scored more goals from set pieces than any other team.", ["goal:starts"]),
+        ("Canada created more chances.", ["goal:starts"]),
+    ],
+)
+def test_other_comparisons_about_goals_are_blocked(evidence, text, ids):
+    """One goal says nothing about chances, teams or quality."""
+    problems = check_claim(Claim(text, tuple(ids)), evidence, "A question")
+    assert any("supports the comparison" in problem for problem in problems), problems
+
+
+# --- Articles about the women ---
+
+
+@pytest.fixture(scope="module")
+def library():
+    """The real library, as evidence."""
+    return {item.passage_id: passage_evidence(item) for item in read_passages()}
+
+
+WANTS_CONTROL = "Casey Stoney wants the women's team to control the ball more"
+
+
+@pytest.mark.parametrize(
+    ("text", "ids"),
+    [
+        (f"{WANTS_CONTROL}.", ["tsn-style-03"]),
+        ("Canada wants more possession and greater intensity.", ["tsn-style-03"]),
+        ("Canada wants both national teams to attack at speed.", ["tsn-style-01"]),
+        ("The women's team wants to stay compact.", ["tsn-style-02"]),
+        ("Canadian teams will share one style.", ["tsn-style-05"]),
+        ("Marsch and Stoney want one identity for every national team.", ["elite-soccer-marsch-01"]),
+        ("Canada's women won the 2026 W Championship.", ["concacaf-w-final-01"]),
+    ],
+)
+def test_articles_about_the_2026_women_need_reported(library, text, ids):
+    """It does not matter whether the article is filed under the women or under both teams."""
+    assert any('"reported"' in problem for problem in check_claim(Claim(text, tuple(ids)), library, "A question"))
+    reported = Claim(f"It was reported: {text}", tuple(ids))
+    assert check_claim(reported, library, "A question") == []
+
+
+@pytest.mark.parametrize(
+    ("text", "ids"),
+    [
+        ("Marsch favours a direct team that presses.", ["tsn-style-04"]),
+        ("Marsch wants the men to press.", ["tsn-marsch-vision-02"]),
+        ("A counter-press starts when a team loses the ball.", ["fifa-efi-explained-01"]),
+    ],
+)
+def test_other_passages_need_no_reported(library, text, ids):
+    """The men, and what a term means, are not the women's 2026 team."""
+    assert check_claim(Claim(text, tuple(ids)), library, "A question") == []
+
+
+# --- Paris 2024 in an article ---
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "The women won every group match, then lost to Germany on penalties.",
+        "At Paris 2024, the women won every group match, then lost to Germany on penalties.",
+        "Before Casey Stoney, the women won every group match, then lost to Germany on penalties.",
+        "Andy Spence led the women's team after Bev Priestman left.",
+        "At the 2024 Olympics, the women lost to Germany on penalties.",
+    ],
+)
+def test_paris_results_from_an_article_say_so(library, text):
+    """The rule covers any use of Paris 2024, not only its numbers."""
+    problems = check_claim(Claim(text, ("cbc-paris-2024-01",)), library, "A question")
+    assert any("Paris 2024, before Casey Stoney" in problem for problem in problems), problems
+
+
+def test_paris_result_with_its_context_passes(library):
+    """The same result passes once it says when it was."""
+    text = f"{PARIS} won every group match, then lost to Germany on penalties."
+    assert check_claim(Claim(text, ("cbc-paris-2024-01",)), library, "A question") == []

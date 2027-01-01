@@ -34,8 +34,9 @@ TEAM_SETS = {"men": MEN, "women": WOMEN}
 TOOL_NAMES = ("search_passages", "get_metric", "rank_metric", "get_goal", "list_gaps")
 SET_PIECES = ("throw_in", "corner", "free_kick")
 PARIS_NOTE = "These numbers are from Paris 2024, before Casey Stoney, who started in 2025."
-# Articles about the women's team from this date on describe the 2026 team.
+# Articles from this date on describe the women's 2026 team when they write about the women.
 WOMEN_2026 = "2026-01-01"
+ABOUT_WOMEN = re.compile(r"\b(?:women|woman|girls|(?:can)?wnt|stoney)\b", re.IGNORECASE)
 
 
 class ToolError(ValueError):
@@ -66,9 +67,16 @@ class Evidence:
     readings: tuple[Reading, ...] = ()
     team_set: str | None = None
     metric_id: str | None = None
-    # Canada's number against the others this fact holds: "highest", "lowest", "above", "below".
+    # Canada's number against the others its text names: "highest", "lowest", "above", "below".
+    # An average is held against the opponents' average, and a rank against the other teams. For one
+    # match, above and below are against the opponent, and highest and lowest are among Canada's matches.
     standing: frozenset[str] = frozenset()
+    # Canada's opponent, for a fact about one match.
+    opponent: str | None = None
+    # An article that describes the women's 2026 team.
     reported: bool = False
+    # An article from 2026 on about both teams. A claim about the women that cites it needs "reported" too.
+    covers_women: bool = False
 
 
 @dataclass(frozen=True)
@@ -251,15 +259,13 @@ class Tools:
         """
         team_set = self._check(team, metric_id)
         rows = self._shape_rows(team, metric_id) if metric_id.startswith("shape.") else self._metric_rows(team_set, metric_id)
-        if match_id not in (None, "each"):
-            rows = [row for row in rows if row["match_id"] == match_id]
-        else:
-            rows = [row for row in rows if row["match_id"] != EXCLUDED_MATCH]
-        if not rows:
+        counted = [row for row in rows if row["match_id"] != EXCLUDED_MATCH]
+        chosen = counted if match_id in (None, "each") else [row for row in rows if row["match_id"] == match_id]
+        if not chosen:
             raise ToolError(f"{metric_id} was not measured for the {team} in {match_id or 'any match'}")
         if match_id is None:
-            return [self._average(team_set, metric_id, rows)]
-        return [self._one_match(team_set, metric_id, row, rows) for row in rows]
+            return [self._average(team_set, metric_id, chosen)]
+        return [self._one_match(team_set, metric_id, row, counted) for row in chosen]
 
     def _metric_rows(self, team_set: TeamSet, metric_id: str) -> list[dict]:
         """Read one metric for Canada and its opponent in each match."""
@@ -325,21 +331,21 @@ class Tools:
             standing=_standing(value, [opponent]) - {"highest", "lowest"},
         )
 
-    def _one_match(self, team_set: TeamSet, metric_id: str, row: dict, rows: list[dict]) -> Evidence:
-        """Describe Canada's number in one match."""
+    def _one_match(self, team_set: TeamSet, metric_id: str, row: dict, counted: list[dict]) -> Evidence:
+        """Describe Canada's number in one match. One ID always gives the same fact, however it was looked up."""
         label, unit = self.metrics[metric_id]
         text = (
             f"Canada's {team_set.key}, {team_set.tournament}, {row['name']}: {label}: {_number(row['value'])}"
             f"{_unit(unit)} for Canada and {_number(row['opponent'])}{_unit(unit)} for the opponent."
         )
         readings = [Reading("value", row["value"], unit), Reading("value", row["opponent"], unit)]
-        if len(rows) > 1:
-            standing = _standing(row["value"], [other["value"] for other in rows if other is not row])
-            for extreme in sorted(standing & {"highest", "lowest"}):
-                text += f" That was Canada's {extreme} in the {len(rows)} matches that count."
-            readings.append(Reading("matches", len(rows)))
-        else:
-            standing = _standing(row["value"], [row["opponent"]]) - {"highest", "lowest"}
+        standing = _standing(row["value"], [row["opponent"]]) - {"highest", "lowest"}
+        if row in counted and len(counted) > 1:
+            among = _standing(row["value"], [other["value"] for other in counted if other is not row])
+            for extreme in sorted(among & {"highest", "lowest"}):
+                text += f" That was Canada's {extreme} in the {len(counted)} matches that count."
+                standing |= {extreme}
+            readings.append(Reading("matches", len(counted)))
         if row["match_id"] == EXCLUDED_MATCH:
             text += f" {EXCLUDED_REASON}"
         elif team_set is WOMEN:
@@ -354,6 +360,7 @@ class Tools:
             team_set=team_set.key,
             metric_id=metric_id,
             standing=standing,
+            opponent=next(name for name in row["name"].split(" v ") if name != "Canada"),
         )
 
     def rank_metric(self, team: str | None, metric_id: str | None) -> list[Evidence]:
@@ -465,6 +472,7 @@ def passage_evidence(passage: Passage) -> Evidence:
         Evidence with no readings.
     """
     when = f", {passage.date}" if passage.date else ""
+    recent = (passage.date or "") >= WOMEN_2026
     return Evidence(
         kind="passage",
         id=passage.passage_id,
@@ -472,7 +480,8 @@ def passage_evidence(passage: Passage) -> Evidence:
         url=passage.url,
         text=f"{passage.publisher}, {passage.title}{when}. {passage.heading}\n{passage.text}".replace(". \n", ".\n"),
         team_set=passage.team,
-        reported=passage.team == "women" and (passage.date or "") >= WOMEN_2026,
+        reported=recent and (passage.team == "women" or (passage.team == "both" and bool(ABOUT_WOMEN.search(passage.text)))),
+        covers_women=recent and passage.team == "both",
     )
 
 
@@ -521,8 +530,6 @@ def _goal_evidence(goal: dict) -> Evidence:
         ),
         readings=tuple(readings),
         team_set=team,
-        # The rule picks the action that raised the chance of scoring the most.
-        standing=frozenset({"highest", "above"}),
     )
 
 

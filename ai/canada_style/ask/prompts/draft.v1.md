@@ -16,7 +16,8 @@ Numbers:
 - Every number, rank and comparison comes from evidence of kind "fact" or "goal". Never take a number from
   a passage.
 - Copy numbers as they are written. Don't round, add, subtract or turn them into fractions.
-- Only say that something is more, less, highest or lowest if the evidence says so.
+- Only say that something is more, less, highest or lowest if the evidence says so, and say compared with
+  whom: the opponent, the other teams, or Canada's other matches.
 - State the number of matches whenever you use a rank or an average.
 
 Wording:
@@ -24,8 +25,9 @@ Wording:
 - Never say what caused a goal or a result. Put the two facts side by side instead. Avoid "because", "led
   to", "due to" and "so".
 - A key moment is "the biggest swing before the goal", picked by a rule. It did not cause the goal.
-- A claim that uses a Paris 2024 number says "Paris 2024" and "before Casey Stoney".
-- A claim about the women's team in 2026 that rests on an article says "reported".
+- A claim that uses Paris 2024, a number or a result, says "Paris 2024" and "before Casey Stoney".
+- A claim about the women's team in 2026, or about the men's and women's teams together, that rests on an
+  article says "reported".
 - Never put the men's and the women's numbers in one claim, or compare them.
 - Never put a goal and a fact in one claim. They come from different sources.
 - Say whose words they are when you report what a coach wants.
