@@ -9,10 +9,11 @@ Contract version: 1.0.0
 | 1b | `claude/canada-01b-paris-2024` | c6b5c37 | done | PASS | https://github.com/tmartins14/football-analytics/pull/43 | none |
 | 2 | `claude/canada-02-key-moments` | 2936c29 | done | PASS | https://github.com/tmartins14/football-analytics/pull/44 | none |
 | 3 | `claude/canada-03-visuals` | 2151c2b | done | PASS | https://github.com/tmartins14/football-analytics/pull/45 | B approved 2027-01-01; C waits for the merge |
+| 4 | `claude/canada-04-ask-the-match` | | running, up to gate A | | | A |
 
 Left out for lack of data: none
 
-Next action: start stage 4 from stage 3, up to gate A.
+Next action: wait for the stage 4 builder, then run the checker, then ask Tyler for gate A. No API call before that.
 
 Before gate C: commits aebc8f7 and 8696243 from `player-match-analysis` must reach `main`, or publishing 0.1.5 undoes live dark-mode fixes.
 
@@ -27,7 +28,6 @@ Decisions by Tyler:
 
 Spec questions waiting for Tyler:
 
-- Before 4: gate A falls mid-stage, and the fixed builder message has no place for the approval or a resume.
-- Before 4: if 1b is skipped, stage 4 still requires a Paris 2024 answer.
+- Gate A falls mid-stage. Plan: one builder works up to the gate with fake responses, and after Tyler approves, a new builder gets the approval in its message and makes the real calls.
 - Before 5: some mockup copy holds numbers that no output file carries.
 - Stage 4 (suggestion): no stage fills in the 64 pending metric definitions. Stage 4 reads the FIFA pages, so it could.
