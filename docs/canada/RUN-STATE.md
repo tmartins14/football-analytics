@@ -8,16 +8,16 @@ Contract version: 1.0.0
 | 1 | `claude/canada-01-facts-table` | b8c62fc | done | PASS | https://github.com/tmartins14/football-analytics/pull/42 | none |
 | 1b | `claude/canada-01b-paris-2024` | c6b5c37 | done | PASS | https://github.com/tmartins14/football-analytics/pull/43 | none |
 | 2 | `claude/canada-02-key-moments` | 2936c29 | done | PASS | https://github.com/tmartins14/football-analytics/pull/44 | none |
-| 3 | `claude/canada-03-visuals` | 2151c2b | done | PASS | https://github.com/tmartins14/football-analytics/pull/45 | B approved 2027-01-01; C waits for the merge |
-| 4 | `claude/canada-04-ask-the-match` | c240062 | third try running | FAIL (second) | | A |
+| 3 | `claude/canada-03-visuals` | 2151c2b | done | PASS | https://github.com/tmartins14/football-analytics/pull/45 | B approved 2027-01-01; C open, Tyler is publishing 0.1.5 |
+| 4 | `claude/canada-04-ask-the-match` | 64eedfe | third try done up to gate A | FAIL (second), recheck running | | A |
 
 Left out for lack of data: none
 
-Next action: wait for the third stage 4 builder, then run the checker again. If it fails again, stop and report to Tyler. No API call before gate A.
+Next action: wait for the stage 4 recheck. On PASS, open the pull request and ask Tyler for gate A. On FAIL, stop and report to Tyler. No API call before gate A.
 
-Before gate C: commits aebc8f7 and 8696243 from `player-match-analysis` must reach `main`, or publishing 0.1.5 undoes live dark-mode fixes.
+Before gate C: done. The dark-mode commits aebc8f7 and 8696243 reached `main` in pull request 47. Gate C clears when npm shows 0.1.5.
 
-Merge state on 2027-01-01: pull requests 42, 43 and 44 are merged, but into the branches below them. `main` holds only the setup (41). `claude/canada-01b-paris-2024` on GitHub holds stages 1, 1b and 2, and stage 3 starts from it.
+Merge state on 2027-01-01: stages 1, 1b and 2 (pull request 46), the dark-mode fixes (47) and stage 3 (45) are all in `main`. Stage 4 has `main` merged in, and its pull request goes to `main`.
 
 Decisions by Tyler:
 
