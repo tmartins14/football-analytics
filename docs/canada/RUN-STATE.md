@@ -8,11 +8,11 @@ Contract version: 1.0.0
 | 1 | `claude/canada-01-facts-table` | b8c62fc | done | PASS | https://github.com/tmartins14/football-analytics/pull/42 | none |
 | 1b | `claude/canada-01b-paris-2024` | c6b5c37 | done | PASS | https://github.com/tmartins14/football-analytics/pull/43 | none |
 | 2 | `claude/canada-02-key-moments` | 2936c29 | done | PASS | https://github.com/tmartins14/football-analytics/pull/44 | none |
-| 3 | `claude/canada-03-visuals` | 45bf9b3 | done | recheck running | https://github.com/tmartins14/football-analytics/pull/45 | B at the end of the stage |
+| 3 | `claude/canada-03-visuals` | 45bf9b3 | done | PASS | https://github.com/tmartins14/football-analytics/pull/45 | B at the end of the stage |
 
 Left out for lack of data: none
 
-Next action: wait for the stage 3 recheck, then ask for gate B again.
+Next action: gate B, Tyler approves the retaken screenshots.
 
 Before gate C: commits aebc8f7 and 8696243 from `player-match-analysis` must reach `main`, or publishing 0.1.5 undoes live dark-mode fixes.
 
