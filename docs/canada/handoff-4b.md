@@ -20,7 +20,10 @@
 | `data/style_detail/pressing_paris.csv` | 312: 26 reports, 2 teams, 6 metrics. None rejected |
 | `output/style_detail.json` | 2 width sets of 3 phases, 6 test sentences, 6 rank strips (3 of 48 teams, 3 of 12) |
 
-Every control value matches. The same readers give the facts table's value for all 60 men's numbers they share (one-off check, not a test).
+Every control value matches. The tests compare all of them with the committed file, including the values, ranks and thirds that appear only
+in the sentences. The counter-press has no control value, so its sentence is compared with `rank_strips.json`.
+
+The same readers give the facts table's value for all 60 men's numbers they share (one-off check, not a test).
 
 ## Pending
 

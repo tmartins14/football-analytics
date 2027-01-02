@@ -6,6 +6,7 @@ labels with their positions, for three reports.
 
 import csv
 import json
+import re
 from dataclasses import replace
 from pathlib import Path
 
@@ -14,7 +15,16 @@ import pytest
 from ai.canada_style import export_style, extract_style, fifa_pdf
 from ai.canada_style.build import CONTROL_VALUES_PATH, PROJECT_DIR, Paths
 from ai.canada_style.export_style import CONTROL_NAMES, LOWEST_FIRST, Measure
-from ai.canada_style.export_visuals import COUNTER_PRESS, EXCLUDED_MATCH, MEN, TEAM_SETS, WOMEN, ExportError, validate
+from ai.canada_style.export_visuals import (
+    COUNTER_PRESS,
+    EXCLUDED_MATCH,
+    MEN,
+    TEAM_SETS,
+    WOMEN,
+    ExportError,
+    ordinal,
+    validate,
+)
 from ai.canada_style.extract_style import StyleError
 from ai.canada_style.fetch_paris import REPORT_IDS, TEAM_IDS
 
@@ -252,6 +262,41 @@ def test_sentences():
     for (team_set, _), sentence in sentences.items():
         assert ("without the Qatar match" in sentence) == (team_set == MEN.key)
         assert ("At Paris 2024" in sentence) == (team_set == WOMEN.key)
+
+
+@pytest.mark.parametrize("team_set", TEAM_SETS, ids=lambda item: item.key)
+def test_sentences_hold_the_control_values(team_set):
+    """Every width, value, rank and third in the committed sentences, each in its place.
+
+    The counter-press has no control value, so it is compared with rank_strips.json.
+    """
+    sentences = {test["test"]: test["sentence"] for test in EXPORTED["tests"] if test["team_set"] == team_set.key}
+    measures = CONTROL["measures"][team_set.key]
+    strips = json.loads((PROJECT_DIR / "output" / "rank_strips.json").read_text(encoding="utf-8"))["rows"]
+    [counter_press] = [
+        row["highlight"] for row in strips if (row["team_set"], row["metric_id"]) == (team_set.key, COUNTER_PRESS)
+    ]
+
+    def place(rank: int) -> str:
+        third = "top" if rank <= team_set.size / 3 else "middle" if rank <= team_set.size * 2 / 3 else "bottom"
+        return f"{ordinal(rank)} of {team_set.size}, in the {third} third"
+
+    widths = CONTROL["width_m"][team_set.key].values()
+    assert re.findall(r"\(.*?\)", sentences["narrow"]) == [
+        f"({width['canada']:g} m against {width['opponents']:g} m)" for width in widths
+    ]
+    line_breaks, receptions = measures["line_breaks_per_50"], measures["final_third_receptions_per_50"]
+    assert sentences["enough"].endswith(
+        f", adjusted to 50% possession, averaged {line_breaks['value']:g} completed line breaks a match "
+        f"({place(line_breaks['rank'])}) and {receptions['value']:g} receptions in the final third "
+        f"({place(receptions['rank'])})."
+    )
+    recovery = measures["ball_recovery_time_s"]
+    assert sentences["payoff"].endswith(
+        f" took {recovery['value']:g} seconds on average to win the ball back ({place(recovery['rank'])}, where 1st "
+        f"is the shortest), and spent {counter_press['value']:g}% of their time without the ball in a counter-press "
+        f"({place(counter_press['rank'])})."
+    )
 
 
 def test_nothing_calls_a_width_optimal_and_only_heiner_moller_is_credited():

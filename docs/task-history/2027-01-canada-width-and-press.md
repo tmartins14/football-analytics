@@ -25,6 +25,7 @@ Optimal width is one of Canada Soccer's principles, and the page only said how m
 - `fifa_pdf.py` gained readers for the in-possession shape page and for more lines of the Defensive Pressure page. The code that reads positions on a shape page is now shared by both shape readers.
 - `extract_style.py` reads 31 reports into `data/style_detail/width.csv` and `pressing_paris.csv`, with page numbers. No value was rejected.
 - `export_style.py` computes the measures, ranks and sentences, and stops if one differs from the control values.
+- After the check, a test was added that compares every number in the committed sentences with the control values. Before it, a stale or hand-edited sentence could pass.
 - `_metadata` in `export_visuals.py` is now `build_metadata`, and `extract_shapes.py` has `canada_matches`, so that both are used instead of copied.
 
 ## Key decisions
