@@ -3,7 +3,7 @@
 Answers questions about what Canada intends and what happened, and cites every claim. Answers are saved, so
 the public page never calls a model. The spec is `docs/specs/canada-04-ask-the-match.md`.
 
-**Status: Tyler approved gate A on 2027-01-01, and the approval is not recorded yet.** No model has been called. `output/answers.json` and `EVAL.md` do not exist yet.
+**Status: gate A is approved, and the 20 open questions have run once, with `plan.v1` and `draft.v1`.** `plan.v2` and `draft.v2` have not been run. `output/answers.json` does not exist yet.
 
 ## Commands
 
@@ -20,6 +20,7 @@ Run `make canada` first. The first search downloads the embedding model (67 MB) 
 ## How a question is answered
 
 1. **Plan** (`answer.py`): a model picks up to six lookups from the fixed list in `tools.py`. It can't write SQL.
+   The menu it gets names the metrics for each principle, those only the men have, and the match the averages leave out.
 2. **Gather**: Python runs them. Text comes from the library, numbers from the facts and goals tables.
 3. **Draft**: a model picks one to four finished sentences by evidence ID and name, or names a reason for not
    answering. It never writes a claim. There are two kinds of sentence:
@@ -49,7 +50,7 @@ sentence a voice: `canada`, `definition`, `writer`, `opponent`, `report` or `not
 - **Search:** a passage that only offers `writer` or `opponent` sentences has its score multiplied by `WRITER_WEIGHT`
   (0.95, in `index.py`). One that both searches put first then scores as if both had put it fourth. All other passages
   count in full, so definitions and notes are not held back.
-- **Draft:** the model sees each voice. `draft.v1.md` tells it to prefer Canada's voices on what Canada wants and facts on
+- **Draft:** the model sees each voice. `draft.v2.md` tells it to prefer Canada's voices on what Canada wants and facts on
   what happened, and to use a writer's view as support or when nothing else answers.
 - **Code** (`lead_problems` in `check.py`): a `writer` or `opponent` sentence can't be the main claim when the evidence
   has a fact, a goal or a `canada` sentence about the same team. It can stand beside one. If this is the main claim's only
@@ -68,6 +69,12 @@ The rule compares teams, not topics: it can't tell whether the Canada sentence a
 - Every call is one line in `cache/ops_model_call.jsonl`. To query it:
   `uv run python -c "import duckdb; duckdb.sql(\"select step, count(*), sum(cost_usd) from 'ai/canada_style/ask/cache/ops_model_call.jsonl' group by 1\").show()"`
 - An answer is saved under a hash of its question, evidence, prompts and models. The same hash makes no call.
+
+## Changing a prompt
+
+A version that has been used in a real run is never edited, because saved answers and the call log name it. Copy it to
+the next number and name that in `config.yaml`. The next run then makes new calls and writes `EVAL.md` and
+`claim_marks.yaml` again, so commit the last run first. Write rules for a kind of question, never for one test question.
 
 ## Evaluation
 

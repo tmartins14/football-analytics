@@ -1,6 +1,6 @@
 # cache
 
-Written by `make canada-answers` and kept in git. Empty until gate A is approved.
+Written by `make canada-answers` and kept in git. Files from earlier prompt versions stay here and are not read again.
 
 - `plan-<hash>.json`: the lookups a model chose for a question
 - `answer-<hash>.json`: a finished answer, its evidence, and every attempt with the reasons claims failed

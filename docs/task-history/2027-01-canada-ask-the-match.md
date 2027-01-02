@@ -14,7 +14,7 @@ tags: [canada, rag, claude, evaluation, duckdb]
 
 ## Summary
 
-A question answerer now finds text in a library and numbers in the facts table, picks finished sentences as cited claims and checks each one. No model writes a claim. It was built and tested with recorded fake replies. No model has been called, because the gate A approval is not recorded yet.
+A question answerer now finds text in a library and numbers in the facts table, picks finished sentences as cited claims and checks each one. No model writes a claim. The 20 open questions have run once. The plan and draft prompts were then improved, and the new versions have not run yet.
 
 ## Context
 
@@ -28,6 +28,7 @@ Stages 1 to 3 produced the numbers and the charts. The page also needs short ans
 - `index.py`: local embeddings and DuckDB keyword search, joined by reciprocal rank fusion.
 - `tools.py`: the five lookups, and a list of known gaps.
 - `answer.py`, `check.py`, `model_calls.py`: plan, gather, pick sentences, check, judge, one retry, saved answers, daily cap and call log.
+- `prompts/plan.v2.md`, `prompts/draft.v2.md`: general rules added after the first real run, which used v1.
 - `evaluate.py`: the four scores, `EVAL.md`, Tyler's claim marks, `answers.json` and the release check.
 
 ## Key decisions
@@ -55,9 +56,15 @@ Stages 1 to 3 produced the numbers and the charts. The page also needs short ans
 - The call log is a JSON Lines file in git, not a table in `canada.duckdb`. That database is ignored by git and can be deleted, which would reset the cap.
 - The spec's fastembed 0.4.2 needs Pillow below 11, and `pdfplumber` needs 13. The project uses a newer fastembed. uv could only resolve it with Python limited to 3.12, which `.python-version` already sets.
 
+- After the first run, Tyler asked for better prompts for four weak answers. The new rules cover kinds of question, such as how two things relate or how both teams play. None names a test question, and a test checks that no prompt repeats five words in a row from an open one.
+- The plan was never told that the averages leave a match out, so it fetched single matches instead. The menu now says it, because it is a fact about the data and not a rule.
+- The menu lists the metrics of each principle from stage 3's own list. A plan had to guess them from names, and the saved ones missed the metric that fits best.
+- The draft may no longer refuse because no sentence links two facts. No sentence ever will, since the data never shows a cause. Refusals for predictions, what-ifs, unfair questions and undefined terms stay.
+- v1 files are kept, because the saved answers and the log name them.
+
 ## Outcome
 
-Tyler approved gate A on 2027-01-01, and the coordinator records it after the voices are checked. Then: the open questions, the holdouts once, Tyler's marks, and `answers.json`.
+In the first run, 14 of the 20 open questions got an answer and six were refused. Four of those six should be. It missed the search target. Next: a second run with the v2 prompts, the holdouts once, Tyler's marks, and `answers.json`.
 
 ## Where to look for more
 
