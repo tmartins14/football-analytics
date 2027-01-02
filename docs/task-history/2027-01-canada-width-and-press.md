@@ -26,6 +26,7 @@ Optimal width is one of Canada Soccer's principles, and the page only said how m
 - `extract_style.py` reads 31 reports into `data/style_detail/width.csv` and `pressing_paris.csv`, with page numbers. No value was rejected.
 - `export_style.py` computes the measures, ranks and sentences, and stops if one differs from the control values.
 - After the check, a test was added that compares every number in the committed sentences with the control values. Before it, a stale or hand-edited sentence could pass.
+- After the second check, a test was added that exports the whole file again and compares it with the committed one. The men's facts it needs are saved in `fixtures/style_detail/facts.csv`, because the facts table is not in git. The wording is also stated in full in the tests.
 - `_metadata` in `export_visuals.py` is now `build_metadata`, and `extract_shapes.py` has `canada_matches`, so that both are used instead of copied.
 
 ## Key decisions
@@ -37,7 +38,7 @@ Optimal width is one of Canada Soccer's principles, and the page only said how m
 
 ## Outcome
 
-Built on `claude/canada-04b-width-and-press`. The check by eye on a different match is the checker's.
+Built on `claude/canada-04b-width-and-press`. The checker's reading of two other reports agrees with `width.csv`.
 
 ## Where to look for more
 

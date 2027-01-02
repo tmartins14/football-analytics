@@ -1,7 +1,9 @@
 """Tests for width with the ball and how Canada presses.
 
 fixtures/style_detail/ holds the text of the pages that are read, and the shape
-labels with their positions, for three reports.
+labels with their positions, for three reports. facts.csv holds the numbers the
+measures need from the facts table, for every team's matches, the Qatar match
+included. The facts table itself is not in git.
 """
 
 import csv
@@ -10,6 +12,7 @@ import re
 from dataclasses import replace
 from pathlib import Path
 
+import duckdb
 import pytest
 
 from ai.canada_style import export_style, extract_style, fifa_pdf
@@ -20,7 +23,6 @@ from ai.canada_style.export_visuals import (
     EXCLUDED_MATCH,
     MEN,
     TEAM_SETS,
-    WOMEN,
     ExportError,
     ordinal,
     validate,
@@ -247,21 +249,131 @@ def test_a_number_that_differs_from_the_control_values_stops_the_export():
         export_style.check_control(widths, measures, CONTROL)
 
 
+def _build_facts_table(database: Path) -> None:
+    """Load facts.csv into the three tables that the export queries."""
+    metric_ids = ", ".join(f'"{metric_id}"' for metric_id in export_style.SOURCE_METRICS)
+    with duckdb.connect(str(database)) as connection:
+        connection.execute(
+            "create table facts as select * from read_csv(?, header = true, all_varchar = true)",
+            [str(FIXTURES / "facts.csv")],
+        )
+        connection.execute("create table dim_team as select distinct team_id, team_name, team_set from facts")
+        connection.execute(
+            "create table dim_match as select match_id, min(team_id) as home_team_id, max(team_id) as away_team_id "
+            "from facts group by match_id"
+        )
+        connection.execute(
+            "create table fct_team_match_metric as select match_id, team_id, metric_id, value::double as value "
+            f"from (unpivot facts on {metric_ids} into name metric_id value value) where value != ''"
+        )
+
+
+def test_committed_file_equals_a_new_export(tmp_path):
+    """Every field, the other teams and the medians included. Only run_id may differ."""
+    paths = replace(Paths(), database=tmp_path / "facts.duckdb", output_dir=tmp_path)
+    _build_facts_table(paths.database)
+    export_style.export(paths, EXPORTED["metadata"]["run_id"])
+    assert json.loads((tmp_path / export_style.STYLE_DETAIL_NAME).read_text(encoding="utf-8")) == EXPORTED
+
+
+# The next three tests state the wording in full. The export and the committed file share their
+# constants, so comparing those two can't show that a constant was changed.
+
+
+def test_definition():
+    """The definition, its source, and what the tests can't show."""
+    assert EXPORTED["definition"] == {
+        "text": "With the ball, Canada spreads only as wide as it needs to move forward and hurt the opponent. "
+        "Otherwise players stay close together, so they can win the ball back quickly if they lose it.",
+        "source_url": "https://www.tsn.ca/soccer/article/"
+        "fast-aggressive-and-united-inside-canada-soccers-plan-to-create-a-national-style/",
+        "note": "The principle is Kenneth Heiner-Møller's, as reported by TSN. He gives no width in metres. The "
+        "three tests are ours, not Canada Soccer's. They can't show that a width was right, or that it caused "
+        "anything. The women's numbers are from Paris 2024, before Casey Stoney became head coach.",
+    }
+
+
+def test_labels_and_metadata():
+    """What each number is called, which tournament it is from, and what was left out."""
+    phases = ["Low build-up, with the ball", "Mid build-up, with the ball", "Final third, with the ball"]
+    strips = [
+        ("derived.pressed_outside_pct", "Pressed outside, away from the centre", "% of presses shown inside or outside"),
+        ("derived.direct_share_pct", "Direct pressure", "% of all pressures"),
+        ("pressure.avg_pressure_duration_s", "Pressure duration", "seconds on average"),
+    ]
+    sets = [("men", "2026 World Cup", 4), ("women", "Paris 2024", 4)]
+    assert [
+        (item["team_set"], item["tournament"], item["matches"], [phase["label"] for phase in item["phases"]])
+        for item in EXPORTED["width"]
+    ] == [(*team_set, phases) for team_set in sets]
+    assert [
+        tuple(row[key] for key in ("team_set", "tournament", "matches", "metric_id", "label", "unit", "principle"))
+        for row in EXPORTED["rank_strips"]
+    ] == [(*team_set, *strip, "press") for team_set in sets for strip in strips]
+    assert {key: value for key, value in EXPORTED["metadata"].items() if key != "run_id"} == {
+        "contract_version": "1.0.0",
+        "matches": 8,
+        "excluded": ["Canada v Qatar, 2026 World Cup"],
+        "reason": "Qatar had two players sent off, so the match is left out for both teams.",
+        "source": "FIFA Training Centre's match reports, partly via Worldcup26 (CC BY 4.0)",
+    }
+
+
 def test_sentences():
-    """Three per team, with the control values in them and the matches they cover."""
-    sentences = {(test["team_set"], test["test"]): test["sentence"] for test in EXPORTED["tests"]}
-    assert len(EXPORTED["tests"]) == len(sentences) == 6
-    assert sentences["men", "narrow"] == (
-        "At the 2026 World Cup, without the Qatar match, Canada's men with the ball were narrower than their "
-        "opponents in low build-up (50 m against 54.75 m), about the same width in mid build-up (51.25 m against "
-        "51.75 m) and narrower in the final third (39.75 m against 41.25 m)."
-    )
-    assert "wider in the final third (41.25 m against 39.5 m)" in sentences["women", "narrow"]
-    assert "101.43 completed line breaks a match (26th of 48, in the middle third)" in sentences["men", "enough"]
-    assert "10.62 seconds on average" in sentences["women", "payoff"]
-    for (team_set, _), sentence in sentences.items():
-        assert ("without the Qatar match" in sentence) == (team_set == MEN.key)
-        assert ("At Paris 2024" in sentence) == (team_set == WOMEN.key)
+    """Three per team, word for word, with the metrics behind them."""
+    widths = [f"shape_in_possession.{phase}.width_m" for phase in ("build_up_low", "build_up_mid", "final_third")]
+    forward = ["derived.line_breaks_per_50_possession", "derived.final_third_receptions_per_50_possession"]
+    back = ["pressure.ball_recovery_time_s", "phase.out_of_possession.counter_press"]
+    assert [(test["team_set"], test["test"], test["metric_ids"], test["sentence"]) for test in EXPORTED["tests"]] == [
+        (
+            "men",
+            "narrow",
+            widths,
+            "At the 2026 World Cup, without the Qatar match, Canada's men with the ball were narrower than "
+            "their opponents in low build-up (50 m against 54.75 m), about the same width in mid build-up "
+            "(51.25 m against 51.75 m) and narrower in the final third (39.75 m against 41.25 m).",
+        ),
+        (
+            "men",
+            "enough",
+            forward,
+            "At the 2026 World Cup, without the Qatar match, Canada's men, adjusted to 50% possession, averaged "
+            "101.43 completed line breaks a match (26th of 48, in the middle third) and 145.29 receptions in "
+            "the final third (11th of 48, in the top third).",
+        ),
+        (
+            "men",
+            "payoff",
+            back,
+            "At the 2026 World Cup, without the Qatar match, Canada's men took 14.5 seconds on average to win "
+            "the ball back (11th of 48, in the top third, where 1st is the shortest), and spent 13% of their "
+            "time without the ball in a counter-press (6th of 48, in the top third).",
+        ),
+        (
+            "women",
+            "narrow",
+            widths,
+            "At Paris 2024, Canada's women with the ball were narrower than their opponents in low build-up (50 "
+            "m against 51.75 m), about the same width in mid build-up (50 m against 50.25 m) and wider in the "
+            "final third (41.25 m against 39.5 m).",
+        ),
+        (
+            "women",
+            "enough",
+            forward,
+            "At Paris 2024, Canada's women, adjusted to 50% possession, averaged 121.87 completed line breaks a "
+            "match (4th of 12, in the top third) and 144.52 receptions in the final third (3rd of 12, in the "
+            "top third).",
+        ),
+        (
+            "women",
+            "payoff",
+            back,
+            "At Paris 2024, Canada's women took 10.62 seconds on average to win the ball back (5th of 12, in "
+            "the middle third, where 1st is the shortest), and spent 13.75% of their time without the ball in a "
+            "counter-press (6th of 12, in the middle third).",
+        ),
+    ]
 
 
 @pytest.mark.parametrize("team_set", TEAM_SETS, ids=lambda item: item.key)

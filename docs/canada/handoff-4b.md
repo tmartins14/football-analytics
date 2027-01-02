@@ -3,7 +3,8 @@
 ## Files added
 
 - `ai/canada_style/`: `extract_style.py`, `export_style.py`, `data/style_detail/width.csv` and `pressing_paris.csv`, `output/style_detail.json`
-- `tests/canada_style/test_style_detail.py`, `tests/canada_style/fixtures/style_detail/` (three saved text extracts)
+- `tests/canada_style/test_style_detail.py`, `tests/canada_style/fixtures/style_detail/` (three saved text extracts,
+  and `facts.csv`)
 - Changed: `fifa_pdf.py` (two readers), `extract_shapes.py` (`canada_matches` split out), `export_visuals.py` (`_metadata` renamed
   `build_metadata`). The stage 3 outputs did not change.
 
@@ -18,20 +19,25 @@
 |---|---|
 | `data/style_detail/width.csv` | 186: 31 reports, 2 teams, 3 phases. None rejected |
 | `data/style_detail/pressing_paris.csv` | 312: 26 reports, 2 teams, 6 metrics. None rejected |
+| `tests/canada_style/fixtures/style_detail/facts.csv` | 260: every team in every match, 10 metrics, the Qatar match included |
 | `output/style_detail.json` | 2 width sets of 3 phases, 6 test sentences, 6 rank strips (3 of 48 teams, 3 of 12) |
 
-Every control value matches. The tests compare all of them with the committed file, including the values, ranks and thirds that appear only
-in the sentences. The counter-press has no control value, so its sentence is compared with `rank_strips.json`.
+Every control value matches. One test exports the file again from the two CSVs and `facts.csv`, and compares everything except `run_id`
+with the committed file. Others state the definition, note, source link, labels, units, sentences and metadata in full, so a changed
+constant fails too. They run in `make canada-test` on a fresh clone, without the facts table.
 
 The same readers give the facts table's value for all 60 men's numbers they share (one-off check, not a test).
 
 ## Pending
 
-- The checker's reading of a different match's page. The builder used `2026-M073-RSA-CAN`, pages 6 and 7. If it disagrees, set
-  `EYE_CHECK_PASSED` to `False` in `extract_style.py` and export again. That removes `style_detail.json`.
+Nothing. The builder checked the width reading by eye on `2026-M073-RSA-CAN`, pages 6 and 7. The checker did the same on
+`2026-M090-CAN-MAR`, page 6, and Paris `134621`, page 7. Both agree with `width.csv`.
 
 ## What the next stage would trip over
 
+- **Changed wording or numbers fail the tests on purpose.** New wording goes into `test_style_detail.py` too. If the facts table's source
+  numbers change, `facts.csv` must be saved again: one row per team and match, with the metrics in `SOURCE_METRICS`. The women's
+  columns that come from `pressing_paris.csv` stay empty.
 - **A failed width check removes the whole file**, pressing included. The spec says to leave out only the width section, but the
   contract needs at least one width set. This has not happened.
 - **Nothing is in the facts table.** The metric IDs `derived.line_breaks_per_50_possession`,
