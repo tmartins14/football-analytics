@@ -34,7 +34,7 @@ Gate A is approved. The 20 open questions ran twice: with the v1 prompts, then w
   same team. If that is the main claim's only problem, the retry may swap it with a claim offered beside it. Left to the
   prompt: articles on the women's 2026 team, and a Canada sentence in the writer's own passage.
 ## Pending for Tyler
-- Run `make canada-answers` a third time. The dry run says about US$2.15, and the second run cost US$1.66. It writes `EVAL.md` and
+- Run `make canada-answers` a third time. The dry run says about US$2.15, and the second run cost US$0.86. It writes `EVAL.md` and
   `claim_marks.yaml` again, so the second run's versions then exist only in git.
 - Read `METRIC_WORDS` in `tools.py` (how FIFA's metrics are worded). Their 64 definitions are still pending.
 - `expected_passages`, approved at gate A after seeing the search results for the open questions. Holdouts were not searched:
