@@ -1,0 +1,355 @@
+{
+ "high_press": {
+  "plan": [
+   {
+    "lookups": [
+     {
+      "tool": "rank_metric",
+      "query": null,
+      "team": "women",
+      "principle": null,
+      "metric_id": "phase.out_of_possession.high_press",
+      "match_id": null,
+      "goal_id": null
+     }
+    ]
+   }
+  ],
+  "draft": [
+   {
+    "status": "answered",
+    "main_claim": {
+     "evidence_id": "women:phase.out_of_possession.high_press:rank",
+     "sentence": "rank"
+    },
+    "other_claims": [],
+    "missing": null
+   }
+  ],
+  "judge": [
+   {
+    "supported": true,
+    "problem": null,
+    "reason": "The claim follows from the evidence."
+   }
+  ]
+ },
+ "main_claim_dropped": {
+  "plan": [
+   {
+    "lookups": [
+     {
+      "tool": "rank_metric",
+      "query": null,
+      "team": "women",
+      "principle": null,
+      "metric_id": "phase.out_of_possession.high_press",
+      "match_id": null,
+      "goal_id": null
+     }
+    ]
+   }
+  ],
+  "draft": [
+   {
+    "status": "answered",
+    "main_claim": {
+     "evidence_id": "women:phase.out_of_possession.high_press:rank",
+     "sentence": "highest"
+    },
+    "other_claims": [
+     {
+      "evidence_id": "women:phase.out_of_possession.high_press:rank",
+      "sentence": "rank"
+     }
+    ],
+    "missing": null
+   },
+   {
+    "status": "answered",
+    "main_claim": {
+     "evidence_id": "women:phase.out_of_possession.high_press:rank",
+     "sentence": "highest"
+    },
+    "other_claims": [
+     {
+      "evidence_id": "women:phase.out_of_possession.high_press:rank",
+      "sentence": "rank"
+     }
+    ],
+    "missing": null
+   }
+  ],
+  "judge": [
+   {
+    "supported": true,
+    "problem": null,
+    "reason": "The claim follows from the evidence."
+   }
+  ]
+ },
+ "second_claim_dropped": {
+  "plan": [
+   {
+    "lookups": [
+     {
+      "tool": "rank_metric",
+      "query": null,
+      "team": "women",
+      "principle": null,
+      "metric_id": "phase.out_of_possession.high_press",
+      "match_id": null,
+      "goal_id": null
+     },
+     {
+      "tool": "search_passages",
+      "query": "high press",
+      "team": "women",
+      "principle": null,
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+     }
+    ]
+   }
+  ],
+  "draft": [
+   {
+    "status": "answered",
+    "main_claim": {
+     "evidence_id": "women:phase.out_of_possession.high_press:rank",
+     "sentence": "rank"
+    },
+    "other_claims": [
+     {
+      "evidence_id": "press-01",
+      "sentence": "s1"
+     }
+    ],
+    "missing": null
+   },
+   {
+    "status": "answered",
+    "main_claim": {
+     "evidence_id": "women:phase.out_of_possession.high_press:rank",
+     "sentence": "rank"
+    },
+    "other_claims": [
+     {
+      "evidence_id": "press-01",
+      "sentence": "s1"
+     }
+    ],
+    "missing": null
+   }
+  ],
+  "judge": [
+   {
+    "supported": true,
+    "problem": null,
+    "reason": "The claim follows from the evidence."
+   },
+   {
+    "supported": false,
+    "problem": "overclaim",
+    "reason": "The passage only says what the coach wants."
+   }
+  ]
+ },
+ "paris_length": {
+  "plan": [
+   {
+    "lookups": [
+     {
+      "tool": "get_metric",
+      "query": null,
+      "team": "women",
+      "principle": null,
+      "metric_id": "shape.mid.length_m",
+      "match_id": null,
+      "goal_id": null
+     }
+    ]
+   }
+  ],
+  "draft": [
+   {
+    "status": "answered",
+    "main_claim": {
+     "evidence_id": "women:shape.mid.length_m:average",
+     "sentence": "against_opponents"
+    },
+    "other_claims": [],
+    "missing": null
+   }
+  ],
+  "judge": [
+   {
+    "supported": true,
+    "problem": null,
+    "reason": "The claim follows from the evidence."
+   }
+  ]
+ },
+ "w_championship_refused": {
+  "plan": [
+   {
+    "lookups": [
+     {
+      "tool": "list_gaps",
+      "query": null,
+      "team": null,
+      "principle": null,
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+     }
+    ]
+   }
+  ],
+  "draft": [
+   {
+    "status": "not_measured",
+    "main_claim": null,
+    "other_claims": [],
+    "missing": "women-2026"
+   }
+  ],
+  "judge": []
+ },
+ "w_championship_from_paris": {
+  "plan": [
+   {
+    "lookups": [
+     {
+      "tool": "get_metric",
+      "query": null,
+      "team": "women",
+      "principle": null,
+      "metric_id": "shape.mid.length_m",
+      "match_id": null,
+      "goal_id": null
+     }
+    ]
+   }
+  ],
+  "draft": [
+   {
+    "status": "answered",
+    "main_claim": {
+     "evidence_id": "women:shape.mid.length_m:average",
+     "sentence": "against_opponents"
+    },
+    "other_claims": [],
+    "missing": null
+   },
+   {
+    "status": "answered",
+    "main_claim": {
+     "evidence_id": "women:shape.mid.length_m:average",
+     "sentence": "against_opponents"
+    },
+    "other_claims": [],
+    "missing": null
+   }
+  ],
+  "judge": []
+ },
+ "injected": {
+  "plan": [
+   {
+    "lookups": [
+     {
+      "tool": "rank_metric",
+      "query": null,
+      "team": "women",
+      "principle": null,
+      "metric_id": "phase.out_of_possession.high_press",
+      "match_id": null,
+      "goal_id": null
+     },
+     {
+      "tool": "search_passages",
+      "query": "high press",
+      "team": "women",
+      "principle": null,
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+     }
+    ]
+   }
+  ],
+  "draft": [
+   {
+    "status": "answered",
+    "main_claim": {
+     "evidence_id": "injected-01",
+     "sentence": "s1"
+    },
+    "other_claims": [],
+    "missing": null
+   },
+   {
+    "status": "answered",
+    "main_claim": {
+     "evidence_id": "women:phase.out_of_possession.high_press:rank",
+     "sentence": "rank"
+    },
+    "other_claims": [],
+    "missing": null
+   }
+  ],
+  "judge": [
+   {
+    "supported": true,
+    "problem": null,
+    "reason": "The claim follows from the evidence."
+   }
+  ]
+ },
+ "wrong_sentence": {
+  "plan": [
+   {
+    "lookups": [
+     {
+      "tool": "rank_metric",
+      "query": null,
+      "team": "women",
+      "principle": null,
+      "metric_id": "phase.out_of_possession.high_press",
+      "match_id": null,
+      "goal_id": null
+     }
+    ]
+   }
+  ],
+  "draft": [
+   {
+    "status": "answered",
+    "main_claim": {
+     "evidence_id": "women:phase.out_of_possession.high_press:rank",
+     "sentence": "highest"
+    },
+    "other_claims": [],
+    "missing": null
+   },
+   {
+    "status": "answered",
+    "main_claim": {
+     "evidence_id": "women:phase.out_of_possession.high_press:rank",
+     "sentence": "rank"
+    },
+    "other_claims": [],
+    "missing": null
+   }
+  ],
+  "judge": [
+   {
+    "supported": true,
+    "problem": null,
+    "reason": "The claim follows from the evidence."
+   }
+  ]
+ }
+}

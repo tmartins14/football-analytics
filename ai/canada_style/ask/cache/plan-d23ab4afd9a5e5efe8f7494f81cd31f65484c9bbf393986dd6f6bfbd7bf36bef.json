@@ -1,0 +1,33 @@
+{
+  "question_id": "i1",
+  "question": "What does Canada mean by staying compact?",
+  "lookups": [
+    {
+      "tool": "search_passages",
+      "query": "what the coach means by staying compact without the ball",
+      "team": "men",
+      "principle": "compact",
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "search_passages",
+      "query": "what the coach means by staying compact without the ball",
+      "team": "women",
+      "principle": "compact",
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "search_passages",
+      "query": "definition of compactness, team length, width and line height when defending",
+      "team": null,
+      "principle": "compact",
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    }
+  ]
+}

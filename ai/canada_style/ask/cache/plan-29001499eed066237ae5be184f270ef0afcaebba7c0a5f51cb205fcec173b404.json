@@ -1,0 +1,15 @@
+{
+  "question_id": "e1",
+  "question": "How often did the men press high compared with other teams?",
+  "lookups": [
+    {
+      "tool": "rank_metric",
+      "query": null,
+      "team": "men",
+      "principle": null,
+      "metric_id": "phase.out_of_possession.high_press",
+      "match_id": null,
+      "goal_id": null
+    }
+  ]
+}

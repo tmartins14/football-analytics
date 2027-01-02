@@ -1,0 +1,412 @@
+{
+  "question_id": "b5",
+  "question": "Does the women's team play the same style as the men's?",
+  "status": "answered",
+  "claims": [
+    {
+      "text": "At the 2026 World Cup, Canada's men spent 7.25% of their time without the ball in a high press on average, 5th of 48 teams over four matches.",
+      "evidence_ids": [
+        "men:phase.out_of_possession.high_press:rank"
+      ]
+    },
+    {
+      "text": "At Paris 2024, before Casey Stoney, Canada's women spent 5% of their time without the ball in a high press on average, 2nd of 12 teams over four matches.",
+      "evidence_ids": [
+        "women:phase.out_of_possession.high_press:rank"
+      ]
+    },
+    {
+      "text": "At the 2026 World Cup, Canada's men spent 1.75% of their possession in counter-attacks on average, 14th of 48 teams over four matches.",
+      "evidence_ids": [
+        "men:phase.in_possession.counter_attack:rank"
+      ]
+    },
+    {
+      "text": "At Paris 2024, before Casey Stoney, Canada's women spent 1% of their possession in counter-attacks on average, 7th of 12 teams over four matches.",
+      "evidence_ids": [
+        "women:phase.in_possession.counter_attack:rank"
+      ]
+    }
+  ],
+  "missing": null,
+  "model": "claude-sonnet-5-6",
+  "cache_key": "14c2208fc0eb494f08965977f2b2edee0513d90d39c3d098bd37b2aba47550e3",
+  "prompt_versions": [
+    "plan.v2",
+    "draft.v2",
+    "judge.v1"
+  ],
+  "lookups": [
+    {
+      "tool": "rank_metric",
+      "query": null,
+      "team": "men",
+      "principle": null,
+      "metric_id": "phase.out_of_possession.high_press",
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "rank_metric",
+      "query": null,
+      "team": "women",
+      "principle": null,
+      "metric_id": "phase.out_of_possession.high_press",
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "rank_metric",
+      "query": null,
+      "team": "men",
+      "principle": null,
+      "metric_id": "phase.in_possession.counter_attack",
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "rank_metric",
+      "query": null,
+      "team": "women",
+      "principle": null,
+      "metric_id": "phase.in_possession.counter_attack",
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "get_metric",
+      "query": null,
+      "team": "men",
+      "principle": null,
+      "metric_id": "shape.mid.length_m",
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "get_metric",
+      "query": null,
+      "team": "women",
+      "principle": null,
+      "metric_id": "shape.mid.length_m",
+      "match_id": null,
+      "goal_id": null
+    }
+  ],
+  "tool_errors": [],
+  "attempts": [
+    {
+      "status": "answered",
+      "claims": [
+        {
+          "main": true,
+          "evidence_id": "men:phase.out_of_possession.high_press:rank",
+          "sentence": "rank",
+          "text": "At the 2026 World Cup, Canada's men spent 7.25% of their time without the ball in a high press on average, 5th of 48 teams over four matches.",
+          "problems": []
+        },
+        {
+          "main": false,
+          "evidence_id": "women:phase.out_of_possession.high_press:rank",
+          "sentence": "rank",
+          "text": "At Paris 2024, before Casey Stoney, Canada's women spent 5% of their time without the ball in a high press on average, 2nd of 12 teams over four matches.",
+          "problems": []
+        },
+        {
+          "main": false,
+          "evidence_id": "men:phase.in_possession.counter_attack:rank",
+          "sentence": "rank",
+          "text": "At the 2026 World Cup, Canada's men spent 1.75% of their possession in counter-attacks on average, 14th of 48 teams over four matches.",
+          "problems": []
+        },
+        {
+          "main": false,
+          "evidence_id": "women:phase.in_possession.counter_attack:rank",
+          "sentence": "rank",
+          "text": "At Paris 2024, before Casey Stoney, Canada's women spent 1% of their possession in counter-attacks on average, 7th of 12 teams over four matches.",
+          "problems": []
+        }
+      ],
+      "missing": null
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "fact",
+      "id": "men:phase.out_of_possession.high_press:rank",
+      "label": "High Press, 5th of 48, 4 matches, 2026 World Cup",
+      "url": "https://github.com/Alamyy/Worldcup26/tree/7cc05cdc046f505939bb27f5097e22f9a2cb8a7d/data/csv",
+      "text": "Canada's men, 2026 World Cup: High Press averaged 7.25% over 4 matches, 5th of 48 teams, where 1st is the highest number. This is a share of the time without the ball. Canada v Qatar is left out. Qatar had two players sent off, so the match is left out for both teams.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 7.25,
+          "unit": "%"
+        },
+        {
+          "kind": "rank",
+          "value": 5,
+          "unit": ""
+        },
+        {
+          "kind": "teams",
+          "value": 48,
+          "unit": ""
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "men",
+      "metric_id": "phase.out_of_possession.high_press",
+      "standing": [
+        "above"
+      ],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At the 2026 World Cup, Canada's men spent 7.25% of their time without the ball in a high press on average over four matches."
+        ],
+        [
+          "rank",
+          "At the 2026 World Cup, Canada's men spent 7.25% of their time without the ball in a high press on average, 5th of 48 teams over four matches."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "women:phase.out_of_possession.high_press:rank",
+      "label": "High Press, 2nd of 12, 4 matches, Paris 2024",
+      "url": "https://www.fifatrainingcentre.com/en/game/tournaments/olympic-football-tournament/2024/post-match-summary-reports-women.php",
+      "text": "Canada's women, Paris 2024: High Press averaged 5% over 4 matches, 2nd of 12 teams, where 1st is the highest number. This is a share of the time without the ball. These numbers are from Paris 2024, before Casey Stoney, who started in 2025.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 5.0,
+          "unit": "%"
+        },
+        {
+          "kind": "rank",
+          "value": 2,
+          "unit": ""
+        },
+        {
+          "kind": "teams",
+          "value": 12,
+          "unit": ""
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "women",
+      "metric_id": "phase.out_of_possession.high_press",
+      "standing": [
+        "above"
+      ],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At Paris 2024, before Casey Stoney, Canada's women spent 5% of their time without the ball in a high press on average over four matches."
+        ],
+        [
+          "rank",
+          "At Paris 2024, before Casey Stoney, Canada's women spent 5% of their time without the ball in a high press on average, 2nd of 12 teams over four matches."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "men:phase.in_possession.counter_attack:rank",
+      "label": "Counter Attack, 14th of 48, 4 matches, 2026 World Cup",
+      "url": "https://github.com/Alamyy/Worldcup26/tree/7cc05cdc046f505939bb27f5097e22f9a2cb8a7d/data/csv",
+      "text": "Canada's men, 2026 World Cup: Counter Attack averaged 1.75% over 4 matches, 14th of 48 teams, where 1st is the highest number. This is a share of possession. Canada v Qatar is left out. Qatar had two players sent off, so the match is left out for both teams.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 1.75,
+          "unit": "%"
+        },
+        {
+          "kind": "rank",
+          "value": 14,
+          "unit": ""
+        },
+        {
+          "kind": "teams",
+          "value": 48,
+          "unit": ""
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "men",
+      "metric_id": "phase.in_possession.counter_attack",
+      "standing": [
+        "above"
+      ],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At the 2026 World Cup, Canada's men spent 1.75% of their possession in counter-attacks on average over four matches."
+        ],
+        [
+          "rank",
+          "At the 2026 World Cup, Canada's men spent 1.75% of their possession in counter-attacks on average, 14th of 48 teams over four matches."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "women:phase.in_possession.counter_attack:rank",
+      "label": "Counter Attack, 7th of 12, 4 matches, Paris 2024",
+      "url": "https://www.fifatrainingcentre.com/en/game/tournaments/olympic-football-tournament/2024/post-match-summary-reports-women.php",
+      "text": "Canada's women, Paris 2024: Counter Attack averaged 1% over 4 matches, 7th of 12 teams, where 1st is the highest number. This is a share of possession. These numbers are from Paris 2024, before Casey Stoney, who started in 2025.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 1.0,
+          "unit": "%"
+        },
+        {
+          "kind": "rank",
+          "value": 7,
+          "unit": ""
+        },
+        {
+          "kind": "teams",
+          "value": 12,
+          "unit": ""
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "women",
+      "metric_id": "phase.in_possession.counter_attack",
+      "standing": [
+        "below"
+      ],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At Paris 2024, before Casey Stoney, Canada's women spent 1% of their possession in counter-attacks on average over four matches."
+        ],
+        [
+          "rank",
+          "At Paris 2024, before Casey Stoney, Canada's women spent 1% of their possession in counter-attacks on average, 7th of 12 teams over four matches."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "men:shape.mid.length_m:average",
+      "label": "Mid block, length, average over 4 matches, 2026 World Cup",
+      "url": "https://github.com/Alamyy/Worldcup26/tree/7cc05cdc046f505939bb27f5097e22f9a2cb8a7d/data/csv",
+      "text": "Canada's men, 2026 World Cup: Mid block, length averaged 26 m over 4 matches. Their opponents averaged 25.5 m in the same matches. Canada v Qatar is left out. Qatar had two players sent off, so the match is left out for both teams.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 26.0,
+          "unit": "m"
+        },
+        {
+          "kind": "value",
+          "value": 25.5,
+          "unit": "m"
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "men",
+      "metric_id": "shape.mid.length_m",
+      "standing": [
+        "above"
+      ],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At the 2026 World Cup, Canada's men had a mid-block 26 m long from back to front on average over four matches."
+        ],
+        [
+          "against_opponents",
+          "At the 2026 World Cup, Canada's men had a mid-block 26 m long from back to front on average over four matches, above their opponents' 25.5 m."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "women:shape.mid.length_m:average",
+      "label": "Mid block, length, average over 4 matches, Paris 2024",
+      "url": "https://www.fifatrainingcentre.com/en/game/tournaments/olympic-football-tournament/2024/post-match-summary-reports-women.php",
+      "text": "Canada's women, Paris 2024: Mid block, length averaged 28.25 m over 4 matches. Their opponents averaged 27.75 m in the same matches. These numbers are from Paris 2024, before Casey Stoney, who started in 2025.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 28.25,
+          "unit": "m"
+        },
+        {
+          "kind": "value",
+          "value": 27.75,
+          "unit": "m"
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "women",
+      "metric_id": "shape.mid.length_m",
+      "standing": [
+        "above"
+      ],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At Paris 2024, before Casey Stoney, Canada's women had a mid-block 28.25 m long from back to front on average over four matches."
+        ],
+        [
+          "against_opponents",
+          "At Paris 2024, before Casey Stoney, Canada's women had a mid-block 28.25 m long from back to front on average over four matches, above their opponents' 27.75 m."
+        ]
+      ],
+      "voices": []
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "question_id": "i6",
+  "question": "Will youth teams be expected to play the same way?",
+  "lookups": [
+    {
+      "tool": "search_passages",
+      "query": "youth national teams expected to play the same way, shared playing identity and principles across the youth pathway",
+      "team": null,
+      "principle": null,
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "search_passages",
+      "query": "men's youth national teams following the senior team's style of play",
+      "team": "men",
+      "principle": null,
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "search_passages",
+      "query": "women's youth national teams following the senior team's style of play",
+      "team": "women",
+      "principle": null,
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    }
+  ]
+}

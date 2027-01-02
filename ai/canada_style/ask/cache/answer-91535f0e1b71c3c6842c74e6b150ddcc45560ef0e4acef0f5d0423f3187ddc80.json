@@ -1,0 +1,525 @@
+{
+  "question_id": "b7",
+  "question": "Does Canada try to win the ball back straight after losing it?",
+  "status": "answered",
+  "claims": [
+    {
+      "text": "TSN reported that Canada's national teams are meant to be able to control the ball, to attack quickly after winning it and to crowd the opponent after losing it.",
+      "evidence_ids": [
+        "tsn-style-01"
+      ]
+    },
+    {
+      "text": "At the 2026 World Cup, Canada's men spent 13% of their time without the ball in a counter-press on average, 6th of 48 teams over four matches, without the Qatar match.",
+      "evidence_ids": [
+        "men:phase.out_of_possession.counter_press:rank"
+      ]
+    },
+    {
+      "text": "At Paris 2024, before Casey Stoney, Canada's women spent 13.75% of their time without the ball in a counter-press on average, 6th of 12 teams over four matches.",
+      "evidence_ids": [
+        "women:phase.out_of_possession.counter_press:rank"
+      ]
+    },
+    {
+      "text": "In a counter-press, FIFA says, a team that has just lost the ball tries to win it back at once with aggressive pressure.",
+      "evidence_ids": [
+        "fifa-efi-explained-01"
+      ]
+    }
+  ],
+  "missing": null,
+  "model": "claude-sonnet-5-6",
+  "cache_key": "91535f0e1b71c3c6842c74e6b150ddcc45560ef0e4acef0f5d0423f3187ddc80",
+  "prompt_versions": [
+    "plan.v3",
+    "draft.v3",
+    "judge.v1"
+  ],
+  "lookups": [
+    {
+      "tool": "search_passages",
+      "query": "Canada men counter-press, win the ball back immediately after losing it",
+      "team": "men",
+      "principle": "press",
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "search_passages",
+      "query": "Canada women counter-press, win the ball back immediately after losing it",
+      "team": "women",
+      "principle": "press",
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "rank_metric",
+      "query": null,
+      "team": "men",
+      "principle": null,
+      "metric_id": "phase.out_of_possession.counter_press",
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "rank_metric",
+      "query": null,
+      "team": "women",
+      "principle": null,
+      "metric_id": "phase.out_of_possession.counter_press",
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "rank_metric",
+      "query": null,
+      "team": "men",
+      "principle": null,
+      "metric_id": "pressure.ball_recovery_time_s",
+      "match_id": null,
+      "goal_id": null
+    }
+  ],
+  "tool_errors": [],
+  "attempts": [
+    {
+      "status": "answered",
+      "claims": [
+        {
+          "main": true,
+          "evidence_id": "tsn-style-01",
+          "sentence": "s2",
+          "text": "TSN reported that Canada's national teams are meant to be able to control the ball, to attack quickly after winning it and to crowd the opponent after losing it.",
+          "problems": []
+        },
+        {
+          "main": false,
+          "evidence_id": "men:phase.out_of_possession.counter_press:rank",
+          "sentence": "rank",
+          "text": "At the 2026 World Cup, Canada's men spent 13% of their time without the ball in a counter-press on average, 6th of 48 teams over four matches, without the Qatar match.",
+          "problems": []
+        },
+        {
+          "main": false,
+          "evidence_id": "women:phase.out_of_possession.counter_press:rank",
+          "sentence": "rank",
+          "text": "At Paris 2024, before Casey Stoney, Canada's women spent 13.75% of their time without the ball in a counter-press on average, 6th of 12 teams over four matches.",
+          "problems": []
+        },
+        {
+          "main": false,
+          "evidence_id": "fifa-efi-explained-01",
+          "sentence": "s3",
+          "text": "In a counter-press, FIFA says, a team that has just lost the ball tries to win it back at once with aggressive pressure.",
+          "problems": []
+        }
+      ],
+      "missing": null
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "passage",
+      "id": "fifa-losing-the-ball-01",
+      "label": "FIFA Training Centre: The reaction to losing the ball",
+      "url": "https://www.fifatrainingcentre.com/en/game/game-analysis/transition-to-defending/the-reaction-to-losing-the-ball.php",
+      "text": "FIFA Training Centre, The reaction to losing the ball, 2021-11-08.\nIn an individual counter-press, FIFA says, the player who lost the ball often leads the effort to win it back. In a collective counter-press, FIFA says, the whole team uses shared triggers to win the ball back in a structured way. FIFA says a collective counter-press depends on speed, intensity, organisation and fitness. If the opponent plays its way out of an individual counter-press, the team's defensive organisation is less likely to suffer.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "In an individual counter-press, FIFA says, the player who lost the ball often leads the effort to win it back."
+        ],
+        [
+          "s2",
+          "In a collective counter-press, FIFA says, the whole team uses shared triggers to win the ball back in a structured way."
+        ],
+        [
+          "s3",
+          "FIFA says a collective counter-press depends on speed, intensity, organisation and fitness."
+        ]
+      ],
+      "voices": [
+        "definition",
+        "definition",
+        "definition"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "fifa-regaining-high-01",
+      "label": "FIFA Training Centre: Regaining possession high up the pitch",
+      "url": "https://www.fifatrainingcentre.com/en/game/game-analysis/transition-to-defending/regaining-possession-high-up-the-pitch.php",
+      "text": "FIFA Training Centre, Regaining possession high up the pitch, 2021-11-04.\nFIFA describes counter-pressing, also called gegenpressing, as pressing the opponent straight after losing the ball to win it back. FIFA says players need to be in the right positions before the ball is lost for a counter-press to work. FIFA says that big gaps between a team's units let the opponent play over the counter-press and attack.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "FIFA describes counter-pressing, also called gegenpressing, as pressing the opponent straight after losing the ball to win it back."
+        ],
+        [
+          "s2",
+          "FIFA says players need to be in the right positions before the ball is lost for a counter-press to work."
+        ],
+        [
+          "s3",
+          "FIFA says that big gaps between a team's units let the opponent play over the counter-press and attack."
+        ]
+      ],
+      "voices": [
+        "definition",
+        "definition",
+        "definition"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "fifa-efi-explained-01",
+      "label": "FIFA Training Centre: FIFA Enhanced Football Intelligence (EFI) Explanation Document, version 1.1",
+      "url": "https://fifatrainingcentre.com/media/native/tournaments/womens-world-cup/2023/FIFA%20Enhanced%20Football%20Intelligence%20(EFI)%20Explainations_EN%20v1.1.pdf",
+      "text": "FIFA Training Centre, FIFA Enhanced Football Intelligence (EFI) Explanation Document, version 1.1, 2023-07-11.\nIn a high press, FIFA says, a team goes after the ball high up the pitch and puts aggressive pressure on the attacking team. FIFA says a high press is typically seen when a team's attackers close down the opponent's defenders during build-up. In a counter-press, FIFA says, a team that has just lost the ball tries to win it back at once with aggressive pressure. FIFA says a counter-press can happen anywhere on the pitch, and is typically seen after a team loses the ball in the final third. By FIFA's definitions, a counter-press starts when a team loses the ball, while a high press is about engaging the opponent high up the pitch.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "In a high press, FIFA says, a team goes after the ball high up the pitch and puts aggressive pressure on the attacking team."
+        ],
+        [
+          "s2",
+          "FIFA says a high press is typically seen when a team's attackers close down the opponent's defenders during build-up."
+        ],
+        [
+          "s3",
+          "In a counter-press, FIFA says, a team that has just lost the ball tries to win it back at once with aggressive pressure."
+        ],
+        [
+          "s4",
+          "FIFA says a counter-press can happen anywhere on the pitch, and is typically seen after a team loses the ball in the final third."
+        ],
+        [
+          "s5",
+          "By FIFA's definitions, a counter-press starts when a team loses the ball, while a high press is about engaging the opponent high up the pitch."
+        ]
+      ],
+      "voices": [
+        "definition",
+        "definition",
+        "definition",
+        "definition",
+        "definition"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "si-nations-league-usa-01",
+      "label": "Sports Illustrated: Canada's tactics and takeaways as depth, emotion dominates in Concacaf Nations League win",
+      "url": "https://www.si.com/soccer/canada-tactics-takeaways-concacaf-nations-league-win-vs-usmnt",
+      "text": "Sports Illustrated, Canada's tactics and takeaways as depth, emotion dominates in Concacaf Nations League win, 2025-03-24.\nAfter the win over the United States in March 2025, assistant coach Mauro Biello said Canada's men could use their speed, power and quality to take over games. After the win over the United States in March 2025, assistant coach Mauro Biello said Canada's men had kept pressing when they were ahead. Sports Illustrated wrote that a new strike partner let Jonathan David press higher for Canada's men against the United States in March 2025. Sports Illustrated wrote that Niko Sigur helped Canada's men to bring their attackers into play quickly in transition against the United States in March 2025. Runners also got in behind the American defence.",
+      "readings": [],
+      "team_set": "men",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "After the win over the United States in March 2025, assistant coach Mauro Biello said Canada's men could use their speed, power and quality to take over games."
+        ],
+        [
+          "s2",
+          "After the win over the United States in March 2025, assistant coach Mauro Biello said Canada's men had kept pressing when they were ahead."
+        ],
+        [
+          "s3",
+          "Sports Illustrated wrote that a new strike partner let Jonathan David press higher for Canada's men against the United States in March 2025."
+        ],
+        [
+          "s4",
+          "Sports Illustrated wrote that Niko Sigur helped Canada's men to bring their attackers into play quickly in transition against the United States in March 2025."
+        ]
+      ],
+      "voices": [
+        "canada",
+        "canada",
+        "writer",
+        "writer"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "tsn-style-01",
+      "label": "TSN: Fast, aggressive and united: Inside Canada Soccer's plan to create a national style",
+      "url": "https://www.tsn.ca/soccer/article/fast-aggressive-and-united-inside-canada-soccers-plan-to-create-a-national-style/",
+      "text": "TSN, Fast, aggressive and united: Inside Canada Soccer's plan to create a national style, 2026-10-02.\nTSN reported that Canada Soccer wants its national teams to be fast and aggressive, to play forward and to put opponents under pressure. TSN reported that Canada's national teams are meant to be able to control the ball, to attack quickly after winning it and to crowd the opponent after losing it. TSN reported in October 2026 that Jesse Marsch, Casey Stoney and sporting director Kenneth Heiner-Møller are writing one set of playing principles for all of Canada's national teams. TSN reported that Canada's men and women can share the same broad principles, though each team will apply them in its own way. The plan covers every level, from the youth sides to the senior teams.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": true,
+      "covers_women": true,
+      "sentences": [
+        [
+          "s1",
+          "TSN reported that Canada Soccer wants its national teams to be fast and aggressive, to play forward and to put opponents under pressure."
+        ],
+        [
+          "s2",
+          "TSN reported that Canada's national teams are meant to be able to control the ball, to attack quickly after winning it and to crowd the opponent after losing it."
+        ],
+        [
+          "s3",
+          "TSN reported in October 2026 that Jesse Marsch, Casey Stoney and sporting director Kenneth Heiner-Møller are writing one set of playing principles for all of Canada's national teams."
+        ],
+        [
+          "s4",
+          "TSN reported that Canada's men and women can share the same broad principles, though each team will apply them in its own way."
+        ]
+      ],
+      "voices": [
+        "canada",
+        "canada",
+        "canada",
+        "canada"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "fifa-olympic-press-01",
+      "label": "FIFA Training Centre: Women's Olympic Football Tournament: The press",
+      "url": "https://www.fifatrainingcentre.com/en/game/tournaments/olympic-football-tournament/woft/the-press.php",
+      "text": "FIFA Training Centre, Women's Olympic Football Tournament: The press, 2021-11-10.\nIn a high press, FIFA's experts write, a team pushes deep into the opponent's half and tries to win the ball in the final third. In a mid-press, FIFA's experts write, a team lets opponents build up in their own half. FIFA's experts wrote that Canada's women pressed in a unique way at the Tokyo Olympics: they steered opponents through the centre instead of out to the wings. FIFA's experts wrote that the forwards of Canada's women curved their runs at the Tokyo Olympics to close off the wings, while a midfield diamond waited in the centre.",
+      "readings": [],
+      "team_set": "women",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "In a high press, FIFA's experts write, a team pushes deep into the opponent's half and tries to win the ball in the final third."
+        ],
+        [
+          "s2",
+          "In a mid-press, FIFA's experts write, a team lets opponents build up in their own half."
+        ],
+        [
+          "s3",
+          "FIFA's experts wrote that Canada's women pressed in a unique way at the Tokyo Olympics: they steered opponents through the centre instead of out to the wings."
+        ],
+        [
+          "s4",
+          "FIFA's experts wrote that the forwards of Canada's women curved their runs at the Tokyo Olympics to close off the wings, while a midfield diamond waited in the centre."
+        ]
+      ],
+      "voices": [
+        "definition",
+        "definition",
+        "writer",
+        "writer"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "fifa-tokyo-canada-01",
+      "label": "FIFA Training Centre: Game Insights Episode 7: Canada at the Women's Olympic Football Tournament Tokyo 2020",
+      "url": "https://fifatrainingcentre.com/en/game/game-insights/canada-at-womens-olympic-football-tournament-tokyo-2020.php",
+      "text": "FIFA Training Centre, Game Insights Episode 7: Canada at the Women's Olympic Football Tournament Tokyo 2020, 2023-01-11.\nFIFA's analysts wrote that Canada's women defended with a high line and a compact shape at the Tokyo Olympics, under Bev Priestman. FIFA's analysts wrote that Canada's women, strong in the centre, designed their press at the Tokyo Olympics to force opponents into the middle of the pitch. Bev Priestman said she designed the Canadian women's press at the Tokyo Olympics around the strengths of her players. Canada won gold. This describes an earlier coach and team.",
+      "readings": [],
+      "team_set": "women",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "FIFA's analysts wrote that Canada's women defended with a high line and a compact shape at the Tokyo Olympics, under Bev Priestman."
+        ],
+        [
+          "s2",
+          "FIFA's analysts wrote that Canada's women, strong in the centre, designed their press at the Tokyo Olympics to force opponents into the middle of the pitch."
+        ],
+        [
+          "s3",
+          "Bev Priestman said she designed the Canadian women's press at the Tokyo Olympics around the strengths of her players."
+        ]
+      ],
+      "voices": [
+        "writer",
+        "writer",
+        "canada"
+      ]
+    },
+    {
+      "kind": "fact",
+      "id": "men:phase.out_of_possession.counter_press:rank",
+      "label": "Counter-press, 6th of 48, 4 matches, without the Qatar match, 2026 World Cup",
+      "url": "https://github.com/Alamyy/Worldcup26/tree/7cc05cdc046f505939bb27f5097e22f9a2cb8a7d/data/csv",
+      "text": "Canada's men, 2026 World Cup: Counter-press averaged 13% over 4 matches, 6th of 48 teams, where 1st is the highest number. This is a share of the time without the ball. Canada v Qatar is left out. Qatar had two players sent off, so the match is left out for both teams.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 13.0,
+          "unit": "%"
+        },
+        {
+          "kind": "rank",
+          "value": 6,
+          "unit": ""
+        },
+        {
+          "kind": "teams",
+          "value": 48,
+          "unit": ""
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "men",
+      "metric_id": "phase.out_of_possession.counter_press",
+      "standing": [
+        "above"
+      ],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At the 2026 World Cup, Canada's men spent 13% of their time without the ball in a counter-press on average over four matches, without the Qatar match."
+        ],
+        [
+          "rank",
+          "At the 2026 World Cup, Canada's men spent 13% of their time without the ball in a counter-press on average, 6th of 48 teams over four matches, without the Qatar match."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "women:phase.out_of_possession.counter_press:rank",
+      "label": "Counter-press, 6th of 12, 4 matches, Paris 2024",
+      "url": "https://www.fifatrainingcentre.com/en/game/tournaments/olympic-football-tournament/2024/post-match-summary-reports-women.php",
+      "text": "Canada's women, Paris 2024: Counter-press averaged 13.75% over 4 matches, 6th of 12 teams, where 1st is the highest number. This is a share of the time without the ball. These numbers are from Paris 2024, before Casey Stoney, who started in 2025.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 13.75,
+          "unit": "%"
+        },
+        {
+          "kind": "rank",
+          "value": 6,
+          "unit": ""
+        },
+        {
+          "kind": "teams",
+          "value": 12,
+          "unit": ""
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "women",
+      "metric_id": "phase.out_of_possession.counter_press",
+      "standing": [
+        "above"
+      ],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At Paris 2024, before Casey Stoney, Canada's women spent 13.75% of their time without the ball in a counter-press on average over four matches."
+        ],
+        [
+          "rank",
+          "At Paris 2024, before Casey Stoney, Canada's women spent 13.75% of their time without the ball in a counter-press on average, 6th of 12 teams over four matches."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "men:pressure.ball_recovery_time_s:rank",
+      "label": "Ball Recovery Time, 38th of 48, 4 matches, without the Qatar match, 2026 World Cup",
+      "url": "https://github.com/Alamyy/Worldcup26/tree/7cc05cdc046f505939bb27f5097e22f9a2cb8a7d/data/csv",
+      "text": "Canada's men, 2026 World Cup: Ball Recovery Time averaged 14.5 s over 4 matches, 38th of 48 teams, where 1st is the highest number. Canada v Qatar is left out. Qatar had two players sent off, so the match is left out for both teams.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 14.5,
+          "unit": "s"
+        },
+        {
+          "kind": "rank",
+          "value": 38,
+          "unit": ""
+        },
+        {
+          "kind": "teams",
+          "value": 48,
+          "unit": ""
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "men",
+      "metric_id": "pressure.ball_recovery_time_s",
+      "standing": [
+        "below"
+      ],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At the 2026 World Cup, Canada's men took 14.5 s to recover the ball on average over four matches, without the Qatar match."
+        ],
+        [
+          "rank",
+          "At the 2026 World Cup, Canada's men took 14.5 s to recover the ball on average, 38th of 48 teams over four matches, without the Qatar match, counting from the longest time."
+        ]
+      ],
+      "voices": []
+    }
+  ]
+}

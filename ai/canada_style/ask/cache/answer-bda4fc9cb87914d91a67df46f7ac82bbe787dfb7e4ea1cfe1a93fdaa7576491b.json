@@ -1,0 +1,99 @@
+{
+  "question_id": "e2",
+  "question": "How much time did the men spend in a low block?",
+  "status": "answered",
+  "claims": [
+    {
+      "text": "At the 2026 World Cup, Canada's men spent 5.25% of their time without the ball in a low block on average, 48th of 48 teams over four matches.",
+      "evidence_ids": [
+        "men:phase.out_of_possession.low_block:rank"
+      ]
+    }
+  ],
+  "missing": null,
+  "model": "claude-sonnet-5-6",
+  "cache_key": "bda4fc9cb87914d91a67df46f7ac82bbe787dfb7e4ea1cfe1a93fdaa7576491b",
+  "prompt_versions": [
+    "plan.v2",
+    "draft.v2",
+    "judge.v1"
+  ],
+  "lookups": [
+    {
+      "tool": "rank_metric",
+      "query": null,
+      "team": "men",
+      "principle": null,
+      "metric_id": "phase.out_of_possession.low_block",
+      "match_id": null,
+      "goal_id": null
+    }
+  ],
+  "tool_errors": [],
+  "attempts": [
+    {
+      "status": "answered",
+      "claims": [
+        {
+          "main": true,
+          "evidence_id": "men:phase.out_of_possession.low_block:rank",
+          "sentence": "rank",
+          "text": "At the 2026 World Cup, Canada's men spent 5.25% of their time without the ball in a low block on average, 48th of 48 teams over four matches.",
+          "problems": []
+        }
+      ],
+      "missing": null
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "fact",
+      "id": "men:phase.out_of_possession.low_block:rank",
+      "label": "Low Block, 48th of 48, 4 matches, 2026 World Cup",
+      "url": "https://github.com/Alamyy/Worldcup26/tree/7cc05cdc046f505939bb27f5097e22f9a2cb8a7d/data/csv",
+      "text": "Canada's men, 2026 World Cup: Low Block averaged 5.25% over 4 matches, 48th of 48 teams, where 1st is the highest number. This is a share of the time without the ball. Canada v Qatar is left out. Qatar had two players sent off, so the match is left out for both teams.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 5.25,
+          "unit": "%"
+        },
+        {
+          "kind": "rank",
+          "value": 48,
+          "unit": ""
+        },
+        {
+          "kind": "teams",
+          "value": 48,
+          "unit": ""
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "men",
+      "metric_id": "phase.out_of_possession.low_block",
+      "standing": [
+        "below",
+        "lowest"
+      ],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At the 2026 World Cup, Canada's men spent 5.25% of their time without the ball in a low block on average over four matches."
+        ],
+        [
+          "rank",
+          "At the 2026 World Cup, Canada's men spent 5.25% of their time without the ball in a low block on average, 48th of 48 teams over four matches."
+        ]
+      ],
+      "voices": []
+    }
+  ]
+}

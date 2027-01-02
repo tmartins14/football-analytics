@@ -1,0 +1,844 @@
+# The library: one entry per document. Tyler approves this list at gate A.
+#
+# - summary: fresh words, never the article's. Each paragraph becomes one passage. The sentences that an answer
+#   may show are also listed in sentences.yaml, so change both.
+# - quote: at most one per document, under 15 words, copied exactly. A summary may use it, and no other quote.
+# - Match statistics are left out of summaries on purpose. Numbers come from the facts table.
+# - team: men, women or both. principle: press, attack_quickly, compact, all, or context for background.
+# - date: null where the page shows none.
+# - Entries whose url points at literature_notes/ are Tyler's own notes. Their passages come from the file.
+#
+# Every page was opened on 2027-01-01.
+sources:
+  # --- What the coaches say: both teams ---
+  - id: tsn-style
+    title: "Fast, aggressive and united: Inside Canada Soccer's plan to create a national style"
+    publisher: TSN
+    url: https://www.tsn.ca/soccer/article/fast-aggressive-and-united-inside-canada-soccers-plan-to-create-a-national-style/
+    date: 2026-10-02
+    team: both
+    principle: all
+    speaker: Kenneth Heiner-Møller
+    licence: All rights reserved. Summary and one short quote only.
+    summary: |
+      TSN reported that Canada Soccer wants its national teams to be fast and aggressive, to play
+      forward and to put opponents under pressure. TSN reported that Canada's national teams are meant
+      to be able to control the ball, to attack quickly after winning it and to crowd the opponent after
+      losing it. TSN reported in October 2026 that Jesse Marsch, Casey Stoney and sporting director
+      Kenneth Heiner-Møller are writing one set of playing principles for all of Canada's national
+      teams. TSN reported that Canada's men and women can share the same broad principles, though each
+      team will apply them in its own way. The plan covers every level, from the youth sides to the
+      senior teams.
+
+      TSN reported that staying compact on the ball is one of Canada Soccer's principles, under the name
+      optimal width: players spread only as far as the attack needs. TSN reported that Kenneth
+      Heiner-Møller, Canada Soccer's sporting director, says players should be "as wide as needed, but
+      as narrow as possible" when Canada has the ball. TSN reported that Canada's players should stay
+      compact in possession, to be in position to win the ball back if an attack breaks down.
+
+      TSN reported that Casey Stoney is asking the Canadian women's team for more control in
+      possession, along with more intensity. TSN reported that Casey Stoney described teams that play
+      with high intensity, give opponents no room, win the ball back and counter-attack quickly. TSN
+      reported that Casey Stoney described teams that stay in control with the ball, score goals and
+      hurt the opponent. TSN reported that Casey Stoney sees aggression in the way Canada wants to
+      play. TSN reported that Casey Stoney wants training for young players to be disorderly and
+      intense, with the players under pressure. She warns that a tidy practice can mislead a coach.
+
+      TSN reported that Jesse Marsch, the men's coach, wants Canada to play at a high tempo, press, go
+      forward directly and take the initiative. TSN reported that Jesse Marsch wants to control every
+      phase of the game, through intense pressing, dynamic possession or quick reactions in transition.
+      TSN reported that Jesse Marsch sees Belgium, with its technical players and dynamic possession, as
+      a useful model for Canada. TSN reported that Jesse Marsch sees Colombia, which uses its
+      athleticism in transition, as a useful model for Canada. The article suggests that Canada could
+      borrow from both countries.
+
+      TSN reported that coaches of Canada's youth national teams will be expected to teach the shared
+      principles and to use the same vocabulary. TSN reported that professional clubs and local
+      academies in Canada will stay free to play as they choose. TSN reported in October 2026 that
+      Canada Soccer expected to publish its style-of-play document in late spring, after hearing from
+      former players, youth coaches and coach educators. A shared language should also make it easier
+      for staff to switch teams and for young players to step up.
+    quote: "as wide as needed, but as narrow as possible"
+
+  - id: elite-soccer-marsch
+    title: "Jesse Marsch: A national identity"
+    publisher: Elite Soccer
+    url: https://elitesoccercoaching.net/player-and-coach-development/jesse-marsch-a-national-identity
+    date: 2026-07-29
+    team: both
+    principle: all
+    speaker: Jesse Marsch
+    licence: All rights reserved. Summary and one short quote only. Only the free part of the page was read.
+    summary: |
+      Elite Soccer reported that Jesse Marsch wants one playing identity for all of Canada's national
+      teams: men, women, boys and girls. Elite Soccer reported that Casey Stoney is working with Jesse
+      Marsch on bringing one identity to Canada's men's and women's national teams. Elite Soccer
+      reported that Jesse Marsch describes his approach with the words "we always want to be the
+      aggressor". Elite Soccer reported that Jesse Marsch builds his approach on tactical roles and on
+      how players work together on the pitch. Elite Soccer reported that Jesse Marsch wants his team to
+      dominate every part of the game, while admitting that this is impossible. He calls the approach a
+      belief system.
+    quote: "we always want to be the aggressor"
+
+  - id: tsn-heiner-moller
+    title: Canada Soccer names former CanWNT manager Kenneth Heiner-Møller sporting director
+    publisher: TSN
+    url: https://www.tsn.ca/soccer/article/canada-soccer-names-former-canwnt-manager-heiner-moller-sporting-director/
+    date: 2026-01-23
+    team: both
+    principle: context
+    speaker: Kenneth Heiner-Møller
+    licence: All rights reserved. Summary only.
+    summary: |
+      TSN reported in January 2026 that Canada Soccer had named Kenneth Heiner-Møller, a former coach of
+      its women's team, as sporting director. TSN reported in January 2026 that Kenneth Heiner-Møller
+      wanted to set a clear sporting direction and to work closely with clubs, leagues, provinces and
+      territories. The Dane had been in charge of the women's team between 2018 and 2020, and joined
+      from San Diego's Major League Soccer club.
+    quote: null
+
+  # --- What the coaches say: men ---
+  - id: tsn-marsch-vision
+    title: "Fast, fearless, and vocal: Jesse Marsch's vision for Canada's soccer future"
+    publisher: TSN
+    url: https://www.tsn.ca/soccer/article/fast-fearless-and-vocal-marschs-vision-for-canadas-soccer-future/
+    date: 2025-09-18
+    team: men
+    principle: press
+    speaker: Jesse Marsch
+    licence: All rights reserved. Summary and one short quote only.
+    summary: |
+      Jesse Marsch wants to build Canada's men's team on speed and pressing, not on long spells of
+      elegant passing. Jesse Marsch asked Canada's men to commit to pressing: to keep running and to
+      hound opponents for the whole match. Kevin Blue, Canada Soccer's chief executive, said Jesse
+      Marsch's coaching style suits the speed and athleticism of the men's squad. Early in the job
+      Marsch presented figures which showed that the team's own errors in possession were behind most of
+      the goals it let in.
+
+      Jesse Marsch wants Canada's men to press, to go at opponents with the ball and to be ready for
+      fast breaks. Jesse Marsch described what stands out in football at the highest level: "It's the
+      power and the speed and the dynamism of everything that happens." Jesse Marsch thinks his young
+      men's squad is too quiet on the pitch, and uses exercises to get the players talking.
+    quote: "It's the power and the speed and the dynamism of everything that happens."
+
+  - id: mls-marsch-start
+    title: "\"My patience has paid off\": Jesse Marsch's Canada journey begins vs. Netherlands, France"
+    publisher: MLSsoccer.com
+    url: https://www.mlssoccer.com/news/my-patience-has-paid-off-jesse-marsch-s-canada-journey-begins-vs-netherlands-france
+    date: 2024-06-05
+    team: men
+    principle: press
+    speaker: Jesse Marsch
+    licence: All rights reserved. Summary only.
+    summary: |
+      Before his first match in charge of Canada's men, against the Netherlands, Jesse Marsch said the
+      team would try to stay organised in every phase and to make the Dutch uncomfortable on the ball.
+      Alphonso Davies said Jesse Marsch was trying to bring intensity and to use the Canadian men's
+      pace, defending and hard work. Alistair Johnston described the Canadian men's new identity under
+      Jesse Marsch as aggressive, with a defence that sets out to unsettle opponents. MLSsoccer.com
+      traced Jesse Marsch's style back to the Red Bull clubs, known for hard running and high
+      pressing.
+    quote: null
+
+  - id: si-nations-league-usa
+    title: Canada's tactics and takeaways as depth, emotion dominates in Concacaf Nations League win
+    publisher: Sports Illustrated
+    url: https://www.si.com/soccer/canada-tactics-takeaways-concacaf-nations-league-win-vs-usmnt
+    date: 2025-03-24
+    team: men
+    principle: press
+    speaker: null
+    licence: All rights reserved. Summary only.
+    summary: |
+      After the win over the United States in March 2025, assistant coach Mauro Biello said Canada's men
+      could use their speed, power and quality to take over games. After the win over the United States
+      in March 2025, assistant coach Mauro Biello said Canada's men had kept pressing when they were
+      ahead. Sports Illustrated wrote that a new strike partner let Jonathan David press higher for
+      Canada's men against the United States in March 2025. Sports Illustrated wrote that Niko Sigur
+      helped Canada's men to bring their attackers into play quickly in transition against the United
+      States in March 2025. Runners also got in behind the American defence.
+    quote: null
+
+  - id: si-nations-league-mexico
+    title: "Canada's high-stakes failure: takeaways, tactics in a disappointing Concacaf Nations League effort vs. Mexico"
+    publisher: Sports Illustrated
+    url: https://www.si.com/soccer/canada-high-stakes-failure-takeaways-tactics-concacaf-nations-league-vs-mexico
+    date: 2025-03-21
+    team: men
+    principle: attack_quickly
+    speaker: null
+    licence: All rights reserved. Summary only.
+    summary: |
+      Sports Illustrated wrote in March 2025 that Canada's men can thrive in fast transitions. After the
+      loss to Mexico in March 2025, Sports Illustrated wrote that opponents can disrupt the Canadian
+      men's transitions by drawing fouls and turning their aggression against them. Sports Illustrated
+      wrote in March 2025 that Jesse Marsch had given Canada's men an aggressive approach, whoever the
+      opponent is. Sports Illustrated saw a 4-2-3-1 and a 4-4-2 as options for Canada's men in March
+      2025.
+    quote: null
+
+  - id: cbc-set-pieces
+    title: "Slim margins: Recognizing a need to improve, Marsch looks to bolster Canada's set-piece potency"
+    publisher: CBC Sports
+    url: https://www.cbc.ca/lite/story/1.7386649
+    date: 2024-11-19
+    team: men
+    principle: context
+    speaker: Jesse Marsch
+    licence: All rights reserved. Summary and one short quote only.
+    summary: |
+      In November 2024 Jesse Marsch said "I value set pieces a lot" and promised to hire a full-time
+      set-piece coach for Canada's men the following year. In November 2024, after the win away to
+      Suriname, Jesse Marsch took some of the responsibility for the Canadian men's trouble with set
+      pieces, and said they had not prepared enough. In November 2024 Jesse Marsch said that Canada's
+      men, as a strong and athletic team, should take pride in becoming good at set pieces. Most of
+      his limited training time had gone on open play and on trying out new players. Set pieces
+      include corners and free kicks.
+    quote: "I value set pieces a lot"
+
+  # --- What the coaches say: women ---
+  - id: canpl-stoney-first-press
+    title: "'We want to entertain': Highlights from Casey Stoney's first press conference as CanWNT head coach"
+    publisher: Canadian Premier League
+    url: https://canpl.ca/article/we-want-to-entertain-highlights-from-casey-stoneys-first-press-conference-as-canwnt-head-coach
+    date: 2025-01-14
+    team: women
+    principle: attack_quickly
+    speaker: Casey Stoney
+    licence: All rights reserved. Summary and one short quote only.
+    summary: |
+      At her first press conference, in January 2025, Casey Stoney said the Canadian women's team could
+      defend and that she wanted it to create more scoring chances. In January 2025 Casey Stoney said
+      she wanted Canada's women to get the ball past opponents' lines and to their attacking players as
+      quickly as possible. Casey Stoney said "I'm not a possession for possession sake coach", and that
+      what matters is how Canada's women can hurt the opponent. In January 2025 Casey Stoney said she
+      wanted the Canadian women's creative players to have freedom inside a set structure.
+    quote: "I'm not a possession for possession sake coach"
+
+  - id: equalizer-stoney
+    title: Casey Stoney brings professionalism and a refreshing approach to Canada
+    publisher: The Equalizer
+    url: https://equalizersoccer.com/2025/04/11/casey-stoney-canada-wnt-friendlies-new-approach/
+    date: 2025-04-11
+    team: women
+    principle: attack_quickly
+    speaker: null
+    licence: All rights reserved. Summary only.
+    summary: |
+      The Equalizer wrote in April 2025 that Casey Stoney had brought an aggressive, attack-minded
+      approach to the Canadian women's team. The Equalizer wrote in April 2025 that Canada's women
+      wanted to dictate matches by keeping the ball, attacking down the flanks at speed and using their
+      height at set pieces. In April 2025 Casey Stoney asked Canada's women for calm when a chance
+      arrives, earlier crosses and changes of tempo in the final third. The Equalizer wrote in April
+      2025 that the Canadian women's finishing was inconsistent. In the past the team sat back and
+      waited for opponents to lose the ball.
+    quote: null
+
+  - id: tsn-stoney-identity
+    title: "'This is not a friendly': Canadian women honing identity ahead of qualifiers"
+    publisher: TSN / The Canadian Press
+    url: https://www.tsn.ca/soccer/article/this-is-not-a-friendly-canadian-women-honing-identity-ahead-of-qualifiers/
+    date: 2026-10-08
+    team: women
+    principle: attack_quickly
+    speaker: Casey Stoney
+    licence: All rights reserved. Summary and one short quote only.
+    summary: |
+      TSN reported in October 2026 that Casey Stoney wanted Canada's women to take different risks and
+      create more chances, while staying hard to beat. TSN reported that Casey Stoney asked Canada's
+      women for care on the ball and in transition before their matches against Denmark in October 2026.
+      Denmark can hurt teams on the break, she said.
+    quote: "we need to take different risks now"
+
+  - id: tsn-stoney-clinical
+    title: Casey Stoney wants Canada to be 'more clinical' in second friendly against Denmark
+    publisher: TSN / The Canadian Press
+    url: https://www.tsn.ca/soccer/article/stoney-wants-canada-to-be-more-clinical-in-second-friendly-against-denmark/
+    date: 2026-10-11
+    team: women
+    principle: attack_quickly
+    speaker: Casey Stoney
+    licence: All rights reserved. Summary and one short quote only.
+    summary: |
+      TSN reported in October 2026 that Casey Stoney wanted Canada's women to finish more of their
+      chances. TSN reported that Casey Stoney hoped for more patience from Canada's women in the final
+      third in their second match against Denmark in October 2026, instead of balls forced into the
+      penalty area. TSN reported in October 2026 that Casey Stoney saw the final third as the area
+      where Canada's women needed to improve. She wanted the team to play back around, pull defenders
+      out, and perhaps shoot from range a bit more. This followed a draw with Denmark in which Canada
+      had most of the ball.
+    quote: "We do need to be more clinical."
+
+  # --- Reported style and results: women ---
+  - id: espn-women-2027
+    title: "2027 Women's World Cup: One thing to know about the 29 teams"
+    publisher: ESPN
+    url: https://global.espn.com/football/story/_/id/50712807/2027-women-world-cup-qualified-teams-analysis
+    date: 2026-12-11
+    team: women
+    principle: all
+    speaker: null
+    licence: All rights reserved. Summary only.
+    summary: |
+      ESPN reported that Casey Stoney generally sets up the Canadian women's team in a compact 4-2-3-1.
+      ESPN reported that the Canadian women's team picks its moments to press, and looks to play forward
+      quickly after winning the ball. ESPN reported gaps between the Canadian women's defensive lines
+      when they defend in a 4-1-4-1. ESPN reported that Canada's women won the 2026 Concacaf W
+      Championship and had made good progress under Casey Stoney. The article gives no measurements of
+      Canada's shape or pressing.
+    quote: null
+
+  - id: iwf-w-final
+    title: Contrasting styles, same aim. Canada and Jamaica battle to be champions of Concacaf
+    publisher: Inside World Football
+    url: https://www.insideworldfootball.com/2026/12/04/contrasting-styles-same-aim-canada-and-jamaica-battle-to-be-champions-of-concacaf/
+    date: 2026-12-04
+    team: women
+    principle: attack_quickly
+    speaker: null
+    licence: All rights reserved. Summary only.
+    summary: |
+      Inside World Football reported that Casey Stoney has built the Canadian women's game on
+      controlling possession, a solid defence and explosive attacks down the wings. Inside World
+      Football reported, before the 2026 W Championship final, that Canada's women had not scored enough
+      goals from the chances they created.
+    quote: null
+
+  - id: concacaf-w-final
+    title: Canada claims its third W Championship crown
+    publisher: Concacaf
+    url: https://concacaf.com/competitions/w-championship/news/canada-claims-its-third-w-championship-crown
+    date: 2026-12-06
+    team: women
+    principle: context
+    speaker: null
+    licence: All rights reserved. Summary only.
+    summary: |
+      Concacaf reported that Canada's women won the 2026 W Championship by beating Jamaica in the final
+      in Houston. They had last won it in 2010. The scorers were Delaney Pridham, Olivia Smith and
+      Évelyne Viens. Jamaica had more possession and more shots in the final. The report has no data on
+      pressing or team shape.
+    quote: null
+
+  - id: cbc-paris-2024
+    title: Canada leaves France without an Olympic soccer medal, but the 22 indefatigable players lost on their own terms
+    publisher: CBC Sports
+    url: https://www.cbc.ca/lite/story/1.7285211
+    date: 2024-08-04
+    team: women
+    principle: context
+    speaker: null
+    licence: All rights reserved. Summary only.
+    summary: |
+      At Paris 2024, before Casey Stoney took over, Canada's women won every group match and then lost
+      to Germany on penalties in the quarter-final. At Paris 2024, before Casey Stoney took over, Andy
+      Spence led Canada's women after head coach Bev Priestman had left. The team had been given a
+      points penalty for drone spying. The tournament says nothing about Stoney's style.
+    quote: null
+
+  - id: fifa-tokyo-canada
+    title: "Game Insights Episode 7: Canada at the Women's Olympic Football Tournament Tokyo 2020"
+    publisher: FIFA Training Centre
+    url: https://fifatrainingcentre.com/en/game/game-insights/canada-at-womens-olympic-football-tournament-tokyo-2020.php
+    date: 2023-01-11
+    team: women
+    principle: press
+    speaker: null
+    licence: FIFA, all rights reserved. Summary only.
+    summary: |
+      FIFA's analysts wrote that Canada's women defended with a high line and a compact shape at the
+      Tokyo Olympics, under Bev Priestman. FIFA's analysts wrote that Canada's women, strong in the
+      centre, designed their press at the Tokyo Olympics to force opponents into the middle of the
+      pitch. Bev Priestman said she designed the Canadian women's press at the Tokyo Olympics around the
+      strengths of her players. Canada won gold. This describes an earlier coach and team.
+    quote: null
+
+  - id: fifa-olympic-press
+    title: "Women's Olympic Football Tournament: The press"
+    publisher: FIFA Training Centre
+    url: https://www.fifatrainingcentre.com/en/game/tournaments/olympic-football-tournament/woft/the-press.php
+    date: 2021-11-10
+    team: women
+    principle: press
+    speaker: null
+    licence: FIFA, all rights reserved. Summary only.
+    summary: |
+      In a high press, FIFA's experts write, a team pushes deep into the opponent's half and tries to
+      win the ball in the final third. In a mid-press, FIFA's experts write, a team lets opponents
+      build up in their own half. FIFA's experts wrote that Canada's women pressed in a unique way at
+      the Tokyo Olympics: they steered opponents through the centre instead of out to the wings.
+      FIFA's experts wrote that the forwards of Canada's women curved their runs at the Tokyo Olympics
+      to close off the wings, while a midfield diamond waited in the centre.
+    quote: null
+
+  # --- Reported style and results: men ---
+  - id: tfa-copa-2024
+    title: "Jesse Marsch Tactics At Canada 2024: Maple Leafs' Strategic Blueprint For Copa America Success"
+    publisher: Total Football Analysis
+    url: https://totalfootballanalysis.com/head-coach-analysis/jesse-marsch-canada-copa-america-2024-tactical-analysis-tactics
+    date: 2024-07-01  # first published; the page now shows 12 June 2025
+    team: men
+    principle: press
+    speaker: null
+    licence: All rights reserved. Summary only.
+    summary: |
+      Total Football Analysis wrote that Canada's men stayed compact in their opening match against
+      Argentina at Copa América 2024 and left little room in the middle. Total Football Analysis wrote
+      after the group stage of Copa América 2024 that a pass out wide to a full-back had been a trigger
+      for Canada's men to press aggressively. Total Football Analysis wrote that Jesse Marsch set up
+      Canada's men in a 4-2-2-2 and a 4-2-3-1 in his first games. The shape changed to match the way
+      each opponent built up.
+
+      Total Football Analysis wrote in 2024 that the Canadian men's high line carried a risk: it left
+      space behind it for fast opponents. Total Football Analysis wrote in 2024 that Canada's men tended
+      to give the ball away cheaply while building up.
+    quote: null
+
+  - id: espn-copa-2024
+    title: Jesse Marsch finds coaching redemption in Canada's Copa América run
+    publisher: ESPN
+    url: https://global.espn.com/football/story/_/id/40504229/canadas-copa-america-run-sparks-redemption-arc-marsch
+    date: 2024-07-06
+    team: men
+    principle: attack_quickly
+    speaker: null
+    licence: All rights reserved. Summary only.
+    summary: |
+      ESPN wrote that Canada's men moved the ball forward quickly and directly against Venezuela at Copa
+      América 2024. ESPN wrote after the quarter-final of Copa América 2024 that Canada's men had
+      created decent chances at the tournament but struggled to finish them. No other side there moved
+      the ball upfield as quickly, and Jesse Marsch is known for an up-tempo style.
+    quote: null
+
+  - id: fox-copa-2024
+    title: Despite loss to Argentina, Jesse Marsch has quickly molded Canada in his own image
+    publisher: FOX Sports
+    url: https://www.foxsports.com/stories/soccer/despite-loss-argentina-jesse-marsch-has-quickly-molded-canada-his-own-image
+    date: 2024-07-10
+    team: men
+    principle: attack_quickly
+    speaker: Jesse Marsch
+    licence: All rights reserved. Summary and one short quote only.
+    summary: |
+      At Copa América 2024, Jesse Marsch said Canada's men had created big chances, but "we just lacked
+      efficiency in the final third". Alistair Johnston said in July 2024 that Jesse Marsch finds
+      Canada's men almost too nice and wants a bit more arrogance from them. Canada lost the semi-final
+      to Argentina.
+    quote: "we just lacked efficiency in the final third"
+
+  - id: mls-copa-2024
+    title: Canada command "respect" at Copa América with semifinal berth
+    publisher: MLSsoccer.com
+    url: https://www.mlssoccer.com/news/canada-command-respect-at-copa-america-with-semifinal-berth
+    date: 2024-07-06
+    team: men
+    principle: press
+    speaker: null
+    licence: All rights reserved. Summary only.
+    summary: |
+      MLSsoccer.com wrote that Canada's men looked overwhelmed by Jesse Marsch's demands at first, then
+      got fitter and adapted to a high-pressing style. MLSsoccer.com wrote that Canada's men struggled
+      to finish their chances against Venezuela at Copa América 2024. A penalty shoot-out win over
+      Venezuela put Canada in the semi-finals.
+    quote: null
+
+  - id: cbc-copa-2024
+    title: Canada coach Marsch sees many positives in Copa campaign but says more work needed
+    publisher: CBC Sports / The Canadian Press
+    url: https://www.cbc.ca/lite/story/1.7259984
+    date: 2024-07-10
+    team: men
+    principle: attack_quickly
+    speaker: Jesse Marsch
+    licence: All rights reserved. Summary and one short quote only.
+    summary: |
+      At Copa América 2024, Jesse Marsch said of the Canadian men's finishing: "We have to do better
+      there". In July 2024 Jesse Marsch said that getting big chances and playing the way Canada wants
+      would make the men more effective in the end. He accepted that more goals would have made matches
+      easier to manage.
+    quote: "We have to do better there"
+
+  - id: tsn-world-cup-lessons
+    title: Canada's FIFA World Cup run must serve as learning experience
+    publisher: TSN
+    url: https://www.tsn.ca/soccer/fifa-world-cup/article/canadas-world-cup-run-must-serve-as-learning-experience/
+    date: 2026-07-07
+    team: men
+    principle: attack_quickly
+    speaker: null
+    licence: All rights reserved. Summary only.
+    summary: |
+      TSN wrote that the Canadian men's defending at the 2026 World Cup was admirable for the most part,
+      with some lapses. TSN wrote that Canada's men lacked firepower at the 2026 World Cup, and that
+      their attackers wasted many of their chances. TSN wrote that Canada's men attacked well for much
+      of the first half against Morocco at the 2026 World Cup but got nothing from it. Most of Canada's
+      goals came in the single match against Qatar.
+    quote: null
+
+  - id: si-what-if
+    title: Canada, Jesse Marsch Must Ask 'What If?' Despite Historic World Cup Run
+    publisher: Sports Illustrated
+    url: https://www.si.com/soccer/canada-jesse-marsch-must-ask-what-if-despite-historic-world-cup-run
+    date: 2026-07-04
+    team: men
+    principle: press
+    speaker: null
+    licence: All rights reserved. Summary only.
+    summary: |
+      Morocco's coach, Mohamed Ouahbi, said Canada's men pressed very intensely against his team at
+      the 2026 World Cup and were very aggressive in certain areas. Sports Illustrated wrote that
+      Canada's men put Morocco under constant pressure in the first half of their match at the 2026
+      World Cup. Morocco had most of the ball before half-time but did little with it. Ouahbi said his
+      team had to avoid playing in the areas where Canada was aggressive.
+    quote: null
+
+  - id: mls-world-cup-exit
+    title: Canada embrace "so many firsts" as World Cup dream ends in Round of 16
+    publisher: MLSsoccer.com
+    url: https://www.mlssoccer.com/news/canada-embrace-so-many-firsts-as-world-cup-dream-ends
+    date: 2026-07-04
+    team: men
+    principle: press
+    speaker: null
+    licence: All rights reserved. Summary only.
+    summary: |
+      MLSsoccer.com wrote that Canada's men raised their intensity to press Morocco at the 2026 World
+      Cup. MLSsoccer.com wrote that Canada's men created clear chances against Morocco at the 2026 World
+      Cup but lacked a clinical edge. The match was in the round of 16. The writer compares it with the
+      Copa América 2024 opener against Argentina: a strong first half, and then a defeat.
+    quote: null
+
+  - id: fox-morocco-2026
+    title: "Canada's Jesse Marsch After Morocco Loss: 'I'd Rather Be Us Than Them'"
+    publisher: FOX Sports
+    url: https://www.foxsports.com/stories/soccer/morocco-canada-world-cup-jesse-marsch
+    date: 2026-07-04
+    team: men
+    principle: attack_quickly
+    speaker: Jesse Marsch
+    licence: All rights reserved. Summary and one short quote only.
+    summary: |
+      After the loss to Morocco at the 2026 World Cup, Jesse Marsch said of Canada's men: "We went after
+      the game." After the loss to Morocco at the 2026 World Cup, Jesse Marsch was proud that Canada's
+      men attacked and did not play defensively. He had no complaint about the plan or the intensity.
+      What was missing, he thought, was a bit of quality near goal.
+    quote: "We went after the game."
+
+  - id: goal-morocco-2026
+    title: Winners and losers from Canada's World Cup exit vs Morocco
+    publisher: GOAL
+    url: https://www.goal.com/en-us/lists/canada-vs-morocco-winners-and-losers-azzedine-ounahi-soufiane-rahimi-jesse-marsch/blte9cde887898255cb
+    date: 2026-07-04
+    team: men
+    principle: press
+    speaker: null
+    licence: All rights reserved. Summary only.
+    summary: |
+      GOAL wrote that pressing when the ball went wide was a strength of Canada's men against Morocco at
+      the 2026 World Cup. GOAL wrote that the full-backs' runs inside were a strength of Canada's men
+      against Morocco at the 2026 World Cup. GOAL wrote after Canada's exit from the 2026 World Cup
+      that finishing is a defining problem of the Canadian men's team. GOAL wrote after Canada's exit
+      from the 2026 World Cup that Canada's men still struggle to make a difference in the final third.
+    quote: null
+
+  # --- What the words mean ---
+  - id: fifa-efi-explained
+    title: FIFA Enhanced Football Intelligence (EFI) Explanation Document, version 1.1
+    publisher: FIFA Training Centre
+    url: https://fifatrainingcentre.com/media/native/tournaments/womens-world-cup/2023/FIFA%20Enhanced%20Football%20Intelligence%20(EFI)%20Explainations_EN%20v1.1.pdf
+    date: 2023-07-11
+    team: both
+    principle: all
+    speaker: null
+    licence: FIFA, all rights reserved. Summary only.
+    summary: |
+      In a high press, FIFA says, a team goes after the ball high up the pitch and puts aggressive
+      pressure on the attacking team. FIFA says a high press is typically seen when a team's attackers
+      close down the opponent's defenders during build-up. In a counter-press, FIFA says, a team that
+      has just lost the ball tries to win it back at once with aggressive pressure. FIFA says a
+      counter-press can happen anywhere on the pitch, and is typically seen after a team loses the ball
+      in the final third. By FIFA's definitions, a counter-press starts when a team loses the ball,
+      while a high press is about engaging the opponent high up the pitch.
+
+      In a mid-block, FIFA says, a team keeps an organised, compact and narrow shape in the middle third
+      of the pitch. In a low block, FIFA says, a team keeps a compact and narrow shape in its defensive
+      third to protect its goal and its penalty area. FIFA uses the word recovery for a team running
+      back quickly towards its own goal after losing the ball.
+
+      In FIFA's terms, a counter-attack is when a team wins the ball back and attacks at once with speed
+      and intensity. FIFA says a counter-attack is direct and uses the space between and behind the
+      opponent's defensive lines. FIFA lists attacking transition as a phase of play with the ball, but
+      its guide does not define it. FIFA calls build-up opposed when the other team puts pressure on the
+      players on the ball, and unopposed when there is little pressure. Each phase is counted as a share
+      of a team's time with the ball or without it.
+
+      FIFA measures team length from a team's deepest outfield player to its highest one, and leaves out
+      the goalkeeper. FIFA measures defensive line height from a team's deepest defender to its own goal
+      line.
+    quote: null
+
+  - id: fifa-phases-of-play
+    title: "EFI metric: phases of play"
+    publisher: FIFA Training Centre
+    url: https://fifatrainingcentre.com/en/fwc2022/efi-metrics/efi-metric--phases-of-play.php
+    date: 2022-11-11
+    team: both
+    principle: context
+    speaker: null
+    licence: FIFA, all rights reserved. Summary only.
+    summary: |
+      FIFA's phases of play metric splits the time when the ball is in play into categories, to show a
+      team's strategy and tactics.
+    quote: null
+
+  - id: fifa-line-breaks
+    title: "EFI metric: line breaks"
+    publisher: FIFA Training Centre
+    url: https://fifatrainingcentre.com/en/fwc2022/efi-metrics/efi-metric--line-breaks.php
+    date: 2022-11-11
+    team: both
+    principle: attack_quickly
+    speaker: null
+    licence: FIFA, all rights reserved. Summary only.
+    summary: |
+      In FIFA's terms, a line break is when the attacking team gets the ball past the deepest player of
+      an opposing unit.
+    quote: null
+
+  - id: fifa-line-height-length
+    title: "EFI metric: defensive line height and team length"
+    publisher: FIFA Training Centre
+    url: https://fifatrainingcentre.com/en/fwc2022/efi-metrics/efi-metric--defensive-line-height-and-team-length.php
+    date: 2022-11-11
+    team: both
+    principle: compact
+    speaker: null
+    licence: FIFA, all rights reserved. Summary only.
+    summary: |
+      FIFA's line height shows how deep a team defends without the ball, and how far up the pitch its
+      defence moves with the ball. It is the distance from the goal line to the deepest outfield player.
+    quote: null
+
+  - id: fifa-team-shape
+    title: "EFI metric: team shape"
+    publisher: FIFA Training Centre
+    url: https://www.fifatrainingcentre.com/en/fwc2022/efi-metrics/efi-metric--team-shape.php
+    date: 2022-11-11
+    team: both
+    principle: compact
+    speaker: null
+    licence: FIFA, all rights reserved. Summary only.
+    summary: |
+      FIFA's team shape metric shows the structures a team uses with and without the ball, and what they
+      ask of each player.
+    quote: null
+
+  - id: fifa-pressure-on-ball
+    title: "EFI metric: pressure on the ball"
+    publisher: FIFA Training Centre
+    url: https://fifatrainingcentre.com/en/fwc2022/efi-metrics/efi-metric--pressure-on-the-ball.php
+    date: 2022-11-11
+    team: both
+    principle: press
+    speaker: null
+    licence: FIFA, all rights reserved. Summary only.
+    summary: |
+      In FIFA's data, pressure on the ball is when a player closes the space to the opponent in
+      possession, who then has limited time and options.
+    quote: null
+
+  - id: fifa-ball-recovery
+    title: "EFI metric: ball recovery time"
+    publisher: FIFA Training Centre
+    url: https://fifatrainingcentre.com/en/fwc2022/efi-metrics/efi-metric--ball-recovery-time.php
+    date: 2022-11-11
+    team: both
+    principle: press
+    speaker: null
+    licence: FIFA, all rights reserved. Summary only.
+    summary: |
+      FIFA's ball recovery time measures how long a team takes to win the ball back, as a sign of how
+      efficient it is at doing so.
+    quote: null
+
+  - id: fifa-losing-the-ball
+    title: The reaction to losing the ball
+    publisher: FIFA Training Centre
+    url: https://www.fifatrainingcentre.com/en/game/game-analysis/transition-to-defending/the-reaction-to-losing-the-ball.php
+    date: 2021-11-08
+    team: both
+    principle: press
+    speaker: null
+    licence: FIFA, all rights reserved. Summary only.
+    summary: |
+      In an individual counter-press, FIFA says, the player who lost the ball often leads the effort to
+      win it back. In a collective counter-press, FIFA says, the whole team uses shared triggers to win
+      the ball back in a structured way. FIFA says a collective counter-press depends on speed,
+      intensity, organisation and fitness. If the opponent plays its way out of an individual
+      counter-press, the team's defensive organisation is less likely to suffer.
+    quote: null
+
+  - id: fifa-regaining-high
+    title: Regaining possession high up the pitch
+    publisher: FIFA Training Centre
+    url: https://www.fifatrainingcentre.com/en/game/game-analysis/transition-to-defending/regaining-possession-high-up-the-pitch.php
+    date: 2021-11-04
+    team: both
+    principle: press
+    speaker: null
+    licence: FIFA, all rights reserved. Summary only.
+    summary: |
+      FIFA describes counter-pressing, also called gegenpressing, as pressing the opponent straight
+      after losing the ball to win it back. FIFA says players need to be in the right positions before
+      the ball is lost for a counter-press to work. FIFA says that big gaps between a team's units let
+      the opponent play over the counter-press and attack.
+    quote: null
+
+  - id: fa-mid-block
+    title: What is defending in a mid-block?
+    publisher: The FA Boot Room
+    url: https://www.thefa.com/learning/coaching/what-is-defending-in-a-mid-block
+    date: 2020-06-19
+    team: both
+    principle: compact
+    speaker: null
+    licence: All rights reserved. Summary only.
+    summary: |
+      In a mid-block, The FA says, a team defends the middle of the pitch and stays tight to stop
+      opponents from playing through it. The FA says a mid-block can force opponents into wide areas and
+      use the touchline as part of the press. The FA says a team may use a mid-block to protect a lead,
+      to save energy, or to draw opponents forward and attack the space behind them.
+    quote: null
+
+  # --- Tyler's own notes ---
+  - id: notes-defending-pressing
+    title: "Defensive structure and pressing"
+    publisher: Tyler Martins
+    url: https://github.com/tmartins14/football-analytics/blob/main/literature_notes/tactics/defensive_structure_and_pressing.md
+    date: null
+    team: both
+    principle: press
+    speaker: null
+    licence: Tyler's own notes, in this repo.
+    summary: Notes on gegenpressing, pressing traps, high lines and low blocks.
+    quote: null
+
+  - id: notes-attacking-structure
+    title: "Attacking structure and buildup play"
+    publisher: Tyler Martins
+    url: https://github.com/tmartins14/football-analytics/blob/main/literature_notes/tactics/attacking_structure_and_buildup_play.md
+    date: null
+    team: both
+    principle: context
+    speaker: null
+    licence: Tyler's own notes, in this repo.
+    summary: Notes on positional play and build-up.
+    quote: null
+
+  - id: notes-possession-value
+    title: "Possession value review"
+    publisher: Tyler Martins
+    url: https://github.com/tmartins14/football-analytics/blob/main/literature_notes/action_valuation/possession_value_review.md
+    date: null
+    team: both
+    principle: context
+    speaker: null
+    licence: Tyler's own notes, in this repo.
+    summary: Notes comparing ways to value possessions.
+    quote: null
+
+  - id: notes-xt
+    title: "Expected threat"
+    publisher: Tyler Martins
+    url: https://github.com/tmartins14/football-analytics/blob/main/literature_notes/action_valuation/xt.md
+    date: null
+    team: both
+    principle: context
+    speaker: null
+    licence: Tyler's own notes, in this repo.
+    summary: Notes on expected threat (xT), which the key-moment rule uses.
+    quote: null
+
+  - id: notes-vaep
+    title: "VAEP"
+    publisher: Tyler Martins
+    url: https://github.com/tmartins14/football-analytics/blob/main/literature_notes/action_valuation/vaep.md
+    date: null
+    team: both
+    principle: context
+    speaker: null
+    licence: Tyler's own notes, in this repo.
+    summary: Notes on VAEP, a model that values actions.
+    quote: null
+
+  - id: notes-xt-vaep
+    title: "xT compared with VAEP"
+    publisher: Tyler Martins
+    url: https://github.com/tmartins14/football-analytics/blob/main/literature_notes/action_valuation/xt_v_vaep_comp.md
+    date: null
+    team: both
+    principle: context
+    speaker: null
+    licence: Tyler's own notes, in this repo.
+    summary: Notes comparing xT with VAEP. epv.md holds the same text, so it is indexed once.
+    quote: null
+
+  - id: notes-xg-review
+    title: "Expected goals literature review"
+    publisher: Tyler Martins
+    url: https://github.com/tmartins14/football-analytics/blob/main/literature_notes/action_valuation/xg_lit_review.md
+    date: null
+    team: both
+    principle: context
+    speaker: null
+    licence: Tyler's own notes, in this repo.
+    summary: Notes on expected goals research.
+    quote: null
+
+  - id: notes-xg-psxg
+    title: "xG and post-shot xG"
+    publisher: Tyler Martins
+    url: https://github.com/tmartins14/football-analytics/blob/main/literature_notes/action_valuation/xg_psxg.md
+    date: null
+    team: both
+    principle: context
+    speaker: null
+    licence: Tyler's own notes, in this repo.
+    summary: Notes on the difference between xG and post-shot xG.
+    quote: null
+
+  - id: notes-ghosting
+    title: "Ghosting"
+    publisher: Tyler Martins
+    url: https://github.com/tmartins14/football-analytics/blob/main/literature_notes/spatial_and_off_ball/ghosting.md
+    date: null
+    team: both
+    principle: context
+    speaker: null
+    licence: Tyler's own notes, in this repo.
+    summary: Notes on modelling where defenders should have been.
+    quote: null
+
+  - id: notes-progressive-passing
+    title: "Progressive passing with tracking data"
+    publisher: Tyler Martins
+    url: https://github.com/tmartins14/football-analytics/blob/main/literature_notes/spatial_and_off_ball/brefeld.md
+    date: null
+    team: both
+    principle: context
+    speaker: null
+    licence: Tyler's own notes, in this repo.
+    summary: Notes on a tracking-data paper. skillcorner_progressive_passing.md holds the same text, so it is indexed once.
+    quote: null
+
+  - id: notes-wide-open-spaces
+    title: "Wide open spaces"
+    publisher: Tyler Martins
+    url: https://github.com/tmartins14/football-analytics/blob/main/literature_notes/spatial_and_off_ball/wide_open_spaces.md
+    date: null
+    team: both
+    principle: context
+    speaker: null
+    licence: Tyler's own notes, in this repo.
+    summary: Notes on creating and using space. obso.md holds the same text, so it is indexed once.
+    quote: null

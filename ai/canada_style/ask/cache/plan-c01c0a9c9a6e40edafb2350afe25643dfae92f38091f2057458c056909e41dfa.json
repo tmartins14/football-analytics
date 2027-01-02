@@ -1,0 +1,24 @@
+{
+  "question_id": "i3",
+  "question": "What has Casey Stoney said about pressing opponents?",
+  "lookups": [
+    {
+      "tool": "search_passages",
+      "query": "Casey Stoney on pressing opponents",
+      "team": "women",
+      "principle": "press",
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "search_passages",
+      "query": "Casey Stoney wants her team to win the ball back high, aggressive defending",
+      "team": "women",
+      "principle": null,
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    }
+  ]
+}

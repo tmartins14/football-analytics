@@ -1,0 +1,33 @@
+{
+  "question_id": "i1",
+  "question": "What does Canada mean by staying compact?",
+  "lookups": [
+    {
+      "tool": "search_passages",
+      "query": "what Canada means by staying compact out of possession",
+      "team": null,
+      "principle": "compact",
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "search_passages",
+      "query": "men's coach on being compact, distances between lines when defending",
+      "team": "men",
+      "principle": "compact",
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "search_passages",
+      "query": "women's coach on being compact, distances between lines when defending",
+      "team": "women",
+      "principle": "compact",
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    }
+  ]
+}

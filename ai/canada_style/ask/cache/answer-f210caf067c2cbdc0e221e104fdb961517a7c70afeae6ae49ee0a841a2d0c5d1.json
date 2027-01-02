@@ -1,0 +1,424 @@
+{
+  "question_id": "e1",
+  "question": "How often did the men press high compared with other teams?",
+  "status": "answered",
+  "claims": [
+    {
+      "text": "At the 2026 World Cup, Canada's men spent 7.25% of their time without the ball in a high press on average, 5th of 48 teams over four matches.",
+      "evidence_ids": [
+        "men:phase.out_of_possession.high_press:rank"
+      ]
+    }
+  ],
+  "missing": null,
+  "model": "claude-sonnet-5-6",
+  "cache_key": "f210caf067c2cbdc0e221e104fdb961517a7c70afeae6ae49ee0a841a2d0c5d1",
+  "prompt_versions": [
+    "plan.v1",
+    "draft.v1",
+    "judge.v1"
+  ],
+  "lookups": [
+    {
+      "tool": "rank_metric",
+      "query": null,
+      "team": "men",
+      "principle": null,
+      "metric_id": "phase.out_of_possession.high_press",
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "get_metric",
+      "query": null,
+      "team": "men",
+      "principle": null,
+      "metric_id": "phase.out_of_possession.high_press",
+      "match_id": "each",
+      "goal_id": null
+    },
+    {
+      "tool": "search_passages",
+      "query": "definition of high press phase out of possession",
+      "team": null,
+      "principle": "press",
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    }
+  ],
+  "tool_errors": [],
+  "attempts": [
+    {
+      "status": "answered",
+      "claims": [
+        {
+          "main": true,
+          "evidence_id": "men:phase.out_of_possession.high_press:rank",
+          "sentence": "rank",
+          "text": "At the 2026 World Cup, Canada's men spent 7.25% of their time without the ball in a high press on average, 5th of 48 teams over four matches.",
+          "problems": []
+        }
+      ],
+      "missing": null
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "fact",
+      "id": "men:phase.out_of_possession.high_press:rank",
+      "label": "High Press, 5th of 48, 4 matches, 2026 World Cup",
+      "url": "https://github.com/Alamyy/Worldcup26/tree/7cc05cdc046f505939bb27f5097e22f9a2cb8a7d/data/csv",
+      "text": "Canada's men, 2026 World Cup: High Press averaged 7.25% over 4 matches, 5th of 48 teams, where 1st is the highest number. This is a share of the time without the ball. Canada v Qatar is left out. Qatar had two players sent off, so the match is left out for both teams.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 7.25,
+          "unit": "%"
+        },
+        {
+          "kind": "rank",
+          "value": 5,
+          "unit": ""
+        },
+        {
+          "kind": "teams",
+          "value": 48,
+          "unit": ""
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "men",
+      "metric_id": "phase.out_of_possession.high_press",
+      "standing": [
+        "above"
+      ],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At the 2026 World Cup, Canada's men spent 7.25% of their time without the ball in a high press on average over four matches."
+        ],
+        [
+          "rank",
+          "At the 2026 World Cup, Canada's men spent 7.25% of their time without the ball in a high press on average, 5th of 48 teams over four matches."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "men:phase.out_of_possession.high_press:2026-M003-CAN-BIH",
+      "label": "High Press, Canada v Bosnia and Herzegovina, 2026 World Cup",
+      "url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M03-CAN-V-BIH-V2.pdf",
+      "text": "Canada's men, 2026 World Cup, Canada v Bosnia and Herzegovina: High Press: 6% for Canada and 2% for the opponent. This is a share of the time without the ball.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 6.0,
+          "unit": "%"
+        },
+        {
+          "kind": "value",
+          "value": 2.0,
+          "unit": "%"
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "men",
+      "metric_id": "phase.out_of_possession.high_press",
+      "standing": [
+        "above"
+      ],
+      "opponent": "Bosnia and Herzegovina",
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At the 2026 World Cup, Canada's men spent 6% of their time without the ball in a high press against Bosnia and Herzegovina."
+        ],
+        [
+          "against_opponents",
+          "At the 2026 World Cup, Canada's men spent 6% of their time without the ball in a high press against Bosnia and Herzegovina, above their opponents' 2%."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "men:phase.out_of_possession.high_press:2026-M051-SUI-CAN",
+      "label": "High Press, Switzerland v Canada, 2026 World Cup",
+      "url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M51-SUI-V-CAN.pdf",
+      "text": "Canada's men, 2026 World Cup, Switzerland v Canada: High Press: 10% for Canada and 3% for the opponent. That was Canada's highest in the 4 matches that count. This is a share of the time without the ball.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 10.0,
+          "unit": "%"
+        },
+        {
+          "kind": "value",
+          "value": 3.0,
+          "unit": "%"
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "men",
+      "metric_id": "phase.out_of_possession.high_press",
+      "standing": [
+        "above",
+        "highest"
+      ],
+      "opponent": "Switzerland",
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At the 2026 World Cup, Canada's men spent 10% of their time without the ball in a high press against Switzerland."
+        ],
+        [
+          "against_opponents",
+          "At the 2026 World Cup, Canada's men spent 10% of their time without the ball in a high press against Switzerland, above their opponents' 3%."
+        ],
+        [
+          "highest",
+          "At the 2026 World Cup, Canada's men spent 10% of their time without the ball in a high press against Switzerland, their highest in the four matches that count."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "men:phase.out_of_possession.high_press:2026-M073-RSA-CAN",
+      "label": "High Press, South Africa v Canada, 2026 World Cup",
+      "url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M73-RSA-V-CAN.pdf",
+      "text": "Canada's men, 2026 World Cup, South Africa v Canada: High Press: 7% for Canada and 2% for the opponent. This is a share of the time without the ball.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 7.0,
+          "unit": "%"
+        },
+        {
+          "kind": "value",
+          "value": 2.0,
+          "unit": "%"
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "men",
+      "metric_id": "phase.out_of_possession.high_press",
+      "standing": [
+        "above"
+      ],
+      "opponent": "South Africa",
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At the 2026 World Cup, Canada's men spent 7% of their time without the ball in a high press against South Africa."
+        ],
+        [
+          "against_opponents",
+          "At the 2026 World Cup, Canada's men spent 7% of their time without the ball in a high press against South Africa, above their opponents' 2%."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "men:phase.out_of_possession.high_press:2026-M090-CAN-MAR",
+      "label": "High Press, Canada v Morocco, 2026 World Cup",
+      "url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M90-CAN-V-MAR.pdf",
+      "text": "Canada's men, 2026 World Cup, Canada v Morocco: High Press: 6% for Canada and 4% for the opponent. This is a share of the time without the ball.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 6.0,
+          "unit": "%"
+        },
+        {
+          "kind": "value",
+          "value": 4.0,
+          "unit": "%"
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "men",
+      "metric_id": "phase.out_of_possession.high_press",
+      "standing": [
+        "above"
+      ],
+      "opponent": "Morocco",
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At the 2026 World Cup, Canada's men spent 6% of their time without the ball in a high press against Morocco."
+        ],
+        [
+          "against_opponents",
+          "At the 2026 World Cup, Canada's men spent 6% of their time without the ball in a high press against Morocco, above their opponents' 4%."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "passage",
+      "id": "fifa-efi-explained-01",
+      "label": "FIFA Training Centre: FIFA Enhanced Football Intelligence (EFI) Explanation Document, version 1.1",
+      "url": "https://fifatrainingcentre.com/media/native/tournaments/womens-world-cup/2023/FIFA%20Enhanced%20Football%20Intelligence%20(EFI)%20Explainations_EN%20v1.1.pdf",
+      "text": "FIFA Training Centre, FIFA Enhanced Football Intelligence (EFI) Explanation Document, version 1.1, 2023-07-11.\nIn a high press, FIFA says, a team goes after the ball high up the pitch and puts aggressive pressure on the attacking team. FIFA says a high press is typically seen when a team's attackers close down the opponent's defenders during build-up. In a counter-press, FIFA says, a team that has just lost the ball tries to win it back at once with aggressive pressure. FIFA says a counter-press can happen anywhere on the pitch, and is typically seen after a team loses the ball in the final third. By FIFA's definitions, a counter-press starts when a team loses the ball, while a high press is about engaging the opponent high up the pitch.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "In a high press, FIFA says, a team goes after the ball high up the pitch and puts aggressive pressure on the attacking team."
+        ],
+        [
+          "s2",
+          "FIFA says a high press is typically seen when a team's attackers close down the opponent's defenders during build-up."
+        ],
+        [
+          "s3",
+          "In a counter-press, FIFA says, a team that has just lost the ball tries to win it back at once with aggressive pressure."
+        ],
+        [
+          "s4",
+          "FIFA says a counter-press can happen anywhere on the pitch, and is typically seen after a team loses the ball in the final third."
+        ],
+        [
+          "s5",
+          "By FIFA's definitions, a counter-press starts when a team loses the ball, while a high press is about engaging the opponent high up the pitch."
+        ]
+      ],
+      "voices": [
+        "definition",
+        "definition",
+        "definition",
+        "definition",
+        "definition"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "fifa-regaining-high-01",
+      "label": "FIFA Training Centre: Regaining possession high up the pitch",
+      "url": "https://www.fifatrainingcentre.com/en/game/game-analysis/transition-to-defending/regaining-possession-high-up-the-pitch.php",
+      "text": "FIFA Training Centre, Regaining possession high up the pitch, 2021-11-04.\nFIFA describes counter-pressing, also called gegenpressing, as pressing the opponent straight after losing the ball to win it back. FIFA says players need to be in the right positions before the ball is lost for a counter-press to work. FIFA says that big gaps between a team's units let the opponent play over the counter-press and attack.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "FIFA describes counter-pressing, also called gegenpressing, as pressing the opponent straight after losing the ball to win it back."
+        ],
+        [
+          "s2",
+          "FIFA says players need to be in the right positions before the ball is lost for a counter-press to work."
+        ],
+        [
+          "s3",
+          "FIFA says that big gaps between a team's units let the opponent play over the counter-press and attack."
+        ]
+      ],
+      "voices": [
+        "definition",
+        "definition",
+        "definition"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "notes-defending-pressing-02",
+      "label": "Tyler Martins: Defensive structure and pressing",
+      "url": "https://github.com/tmartins14/football-analytics/blob/main/literature_notes/tactics/defensive_structure_and_pressing.md",
+      "text": "Tyler Martins, Defensive structure and pressing. DEFENSIVE STRUCTURE AND PRESSING > Tifo Football Pressing\n**What are Pressing Traps and Pressing Triggers**\n**Gegenpressing**\n- Gegenpressing forces the ball carrier to think quickly and applied strategically can exploit the weakest players.\n- Requires high levels of fitness. Does it last 90 minutes?\n- Doesn't the pressing leave vulnerable space?\n- What beats the Gegenpress? If Gegenpress were rock, what's paper? Or is that too simple of a way to think about it?\n**The High Defensive Line**\n- Is a high line necessary for pressing?\n- How would changes to the offside rule affect this tactic?",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "Gegenpressing forces the ball carrier to think quickly and applied strategically can exploit the weakest players."
+        ]
+      ],
+      "voices": [
+        "notes"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "notes-defending-pressing-10",
+      "label": "Tyler Martins: Defensive structure and pressing",
+      "url": "https://github.com/tmartins14/football-analytics/blob/main/literature_notes/tactics/defensive_structure_and_pressing.md",
+      "text": "Tyler Martins, Defensive structure and pressing. DEFENSIVE STRUCTURE AND PRESSING > Manchester City 2-1 Arsenal — Tactical Summary\n- **Arsenal's high press was a double-edged sword:** Arsenal came out pressing aggressively, initially disrupting City's rhythm. But pressing without proper spacing left space in behind — exactly the space City exploited as the half progressed. The one reward was Havertz's deflected goal from a forced Donnarumma error.\n- **City's defensive structure was a pre-planned trap, not high intensity pressing:** Rather than chase Arsenal, City used a compact 4-2-4 passive block designed to eliminate vertical passes centrally, keep Rice and Zubimendi out of the game, and funnel Arsenal wide where their press could activate on cue. Low intensity on the surface, highly organized underneath.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [],
+      "voices": []
+    },
+    {
+      "kind": "passage",
+      "id": "notes-defending-pressing-08",
+      "label": "Tyler Martins: Defensive structure and pressing",
+      "url": "https://github.com/tmartins14/football-analytics/blob/main/literature_notes/tactics/defensive_structure_and_pressing.md",
+      "text": "Tyler Martins, Defensive structure and pressing. DEFENSIVE STRUCTURE AND PRESSING > Everton 1-2 Liverpool — Match Analysis Summary\n- **Liverpool's structural contradiction:** Liverpool played a high defensive line without the pressing intensity to protect it — a high-risk combination that left space in behind and resulted in Everton generating consistent chances throughout the match.\n- **Pressing breakdown is systemic, not situational:** Liverpool's reduced pressing intensity (down 20% from last season, worst in the PL) is a season-long issue driven by integrating too many new signings simultaneously. Wirtz and Isak in particular showed poor pressing coordination in their first derby.\n- **The Salah goal — reactive or triggered?** The one successful press leading to Salah's goal likely came on a coached back-pass trigger, but occurred immediately after Everton's disallowed goal. Whether it was the system finally firing or an emotional response remains an open question worth testing in future matches.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [],
+      "voices": []
+    }
+  ]
+}

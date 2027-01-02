@@ -1,0 +1,358 @@
+{
+  "question_id": "i1",
+  "question": "What does Canada mean by staying compact?",
+  "status": "answered",
+  "claims": [
+    {
+      "text": "TSN reported that staying compact on the ball is one of Canada Soccer's principles, under the name optimal width: players spread only as far as the attack needs.",
+      "evidence_ids": [
+        "tsn-style-02"
+      ]
+    },
+    {
+      "text": "TSN reported that Kenneth Heiner-Møller, Canada Soccer's sporting director, says players should be \"as wide as needed, but as narrow as possible\" when Canada has the ball.",
+      "evidence_ids": [
+        "tsn-style-02"
+      ]
+    },
+    {
+      "text": "TSN reported that Canada's players should stay compact in possession, to be in position to win the ball back if an attack breaks down.",
+      "evidence_ids": [
+        "tsn-style-02"
+      ]
+    }
+  ],
+  "missing": null,
+  "model": "claude-sonnet-5-6",
+  "cache_key": "1fad2cdc25b1452d5d923173aef6ef501ec187cca56569e48619f2f14e07bf0a",
+  "prompt_versions": [
+    "plan.v1",
+    "draft.v1",
+    "judge.v1"
+  ],
+  "lookups": [
+    {
+      "tool": "search_passages",
+      "query": "what the coach means by staying compact without the ball",
+      "team": "men",
+      "principle": "compact",
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "search_passages",
+      "query": "what the coach means by staying compact without the ball",
+      "team": "women",
+      "principle": "compact",
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "search_passages",
+      "query": "definition of compactness, team length, width and line height when defending",
+      "team": null,
+      "principle": "compact",
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    }
+  ],
+  "tool_errors": [],
+  "attempts": [
+    {
+      "status": "answered",
+      "claims": [
+        {
+          "main": true,
+          "evidence_id": "tsn-style-02",
+          "sentence": "s1",
+          "text": "TSN reported that staying compact on the ball is one of Canada Soccer's principles, under the name optimal width: players spread only as far as the attack needs.",
+          "problems": []
+        },
+        {
+          "main": false,
+          "evidence_id": "tsn-style-02",
+          "sentence": "s2",
+          "text": "TSN reported that Kenneth Heiner-Møller, Canada Soccer's sporting director, says players should be \"as wide as needed, but as narrow as possible\" when Canada has the ball.",
+          "problems": []
+        },
+        {
+          "main": false,
+          "evidence_id": "tsn-style-02",
+          "sentence": "s3",
+          "text": "TSN reported that Canada's players should stay compact in possession, to be in position to win the ball back if an attack breaks down.",
+          "problems": []
+        }
+      ],
+      "missing": null
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "passage",
+      "id": "tsn-style-02",
+      "label": "TSN: Fast, aggressive and united: Inside Canada Soccer's plan to create a national style",
+      "url": "https://www.tsn.ca/soccer/article/fast-aggressive-and-united-inside-canada-soccers-plan-to-create-a-national-style/",
+      "text": "TSN, Fast, aggressive and united: Inside Canada Soccer's plan to create a national style, 2026-10-02.\nTSN reported that staying compact on the ball is one of Canada Soccer's principles, under the name optimal width: players spread only as far as the attack needs. TSN reported that Kenneth Heiner-Møller, Canada Soccer's sporting director, says players should be \"as wide as needed, but as narrow as possible\" when Canada has the ball. TSN reported that Canada's players should stay compact in possession, to be in position to win the ball back if an attack breaks down.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": true,
+      "sentences": [
+        [
+          "s1",
+          "TSN reported that staying compact on the ball is one of Canada Soccer's principles, under the name optimal width: players spread only as far as the attack needs."
+        ],
+        [
+          "s2",
+          "TSN reported that Kenneth Heiner-Møller, Canada Soccer's sporting director, says players should be \"as wide as needed, but as narrow as possible\" when Canada has the ball."
+        ],
+        [
+          "s3",
+          "TSN reported that Canada's players should stay compact in possession, to be in position to win the ball back if an attack breaks down."
+        ]
+      ],
+      "voices": [
+        "canada",
+        "canada",
+        "canada"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "fifa-efi-explained-02",
+      "label": "FIFA Training Centre: FIFA Enhanced Football Intelligence (EFI) Explanation Document, version 1.1",
+      "url": "https://fifatrainingcentre.com/media/native/tournaments/womens-world-cup/2023/FIFA%20Enhanced%20Football%20Intelligence%20(EFI)%20Explainations_EN%20v1.1.pdf",
+      "text": "FIFA Training Centre, FIFA Enhanced Football Intelligence (EFI) Explanation Document, version 1.1, 2023-07-11.\nIn a mid-block, FIFA says, a team keeps an organised, compact and narrow shape in the middle third of the pitch. In a low block, FIFA says, a team keeps a compact and narrow shape in its defensive third to protect its goal and its penalty area. FIFA uses the word recovery for a team running back quickly towards its own goal after losing the ball.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "In a mid-block, FIFA says, a team keeps an organised, compact and narrow shape in the middle third of the pitch."
+        ],
+        [
+          "s2",
+          "In a low block, FIFA says, a team keeps a compact and narrow shape in its defensive third to protect its goal and its penalty area."
+        ],
+        [
+          "s3",
+          "FIFA uses the word recovery for a team running back quickly towards its own goal after losing the ball."
+        ]
+      ],
+      "voices": [
+        "definition",
+        "definition",
+        "definition"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "fa-mid-block-01",
+      "label": "The FA Boot Room: What is defending in a mid-block?",
+      "url": "https://www.thefa.com/learning/coaching/what-is-defending-in-a-mid-block",
+      "text": "The FA Boot Room, What is defending in a mid-block?, 2020-06-19.\nIn a mid-block, The FA says, a team defends the middle of the pitch and stays tight to stop opponents from playing through it. The FA says a mid-block can force opponents into wide areas and use the touchline as part of the press. The FA says a team may use a mid-block to protect a lead, to save energy, or to draw opponents forward and attack the space behind them.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "In a mid-block, The FA says, a team defends the middle of the pitch and stays tight to stop opponents from playing through it."
+        ],
+        [
+          "s2",
+          "The FA says a mid-block can force opponents into wide areas and use the touchline as part of the press."
+        ],
+        [
+          "s3",
+          "The FA says a team may use a mid-block to protect a lead, to save energy, or to draw opponents forward and attack the space behind them."
+        ]
+      ],
+      "voices": [
+        "definition",
+        "definition",
+        "definition"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "tsn-style-03",
+      "label": "TSN: Fast, aggressive and united: Inside Canada Soccer's plan to create a national style",
+      "url": "https://www.tsn.ca/soccer/article/fast-aggressive-and-united-inside-canada-soccers-plan-to-create-a-national-style/",
+      "text": "TSN, Fast, aggressive and united: Inside Canada Soccer's plan to create a national style, 2026-10-02.\nTSN reported that Casey Stoney is asking the Canadian women's team for more control in possession, along with more intensity. TSN reported that Casey Stoney described teams that play with high intensity, give opponents no room, win the ball back and counter-attack quickly. TSN reported that Casey Stoney described teams that stay in control with the ball, score goals and hurt the opponent. TSN reported that Casey Stoney sees aggression in the way Canada wants to play. TSN reported that Casey Stoney wants training for young players to be disorderly and intense, with the players under pressure. She warns that a tidy practice can mislead a coach.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": true,
+      "covers_women": true,
+      "sentences": [
+        [
+          "s1",
+          "TSN reported that Casey Stoney is asking the Canadian women's team for more control in possession, along with more intensity."
+        ],
+        [
+          "s2",
+          "TSN reported that Casey Stoney described teams that play with high intensity, give opponents no room, win the ball back and counter-attack quickly."
+        ],
+        [
+          "s3",
+          "TSN reported that Casey Stoney described teams that stay in control with the ball, score goals and hurt the opponent."
+        ],
+        [
+          "s4",
+          "TSN reported that Casey Stoney sees aggression in the way Canada wants to play."
+        ],
+        [
+          "s5",
+          "TSN reported that Casey Stoney wants training for young players to be disorderly and intense, with the players under pressure."
+        ]
+      ],
+      "voices": [
+        "canada",
+        "canada",
+        "canada",
+        "canada",
+        "canada"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "fifa-efi-explained-03",
+      "label": "FIFA Training Centre: FIFA Enhanced Football Intelligence (EFI) Explanation Document, version 1.1",
+      "url": "https://fifatrainingcentre.com/media/native/tournaments/womens-world-cup/2023/FIFA%20Enhanced%20Football%20Intelligence%20(EFI)%20Explainations_EN%20v1.1.pdf",
+      "text": "FIFA Training Centre, FIFA Enhanced Football Intelligence (EFI) Explanation Document, version 1.1, 2023-07-11.\nIn FIFA's terms, a counter-attack is when a team wins the ball back and attacks at once with speed and intensity. FIFA says a counter-attack is direct and uses the space between and behind the opponent's defensive lines. FIFA lists attacking transition as a phase of play with the ball, but its guide does not define it. FIFA calls build-up opposed when the other team puts pressure on the players on the ball, and unopposed when there is little pressure. Each phase is counted as a share of a team's time with the ball or without it.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "In FIFA's terms, a counter-attack is when a team wins the ball back and attacks at once with speed and intensity."
+        ],
+        [
+          "s2",
+          "FIFA says a counter-attack is direct and uses the space between and behind the opponent's defensive lines."
+        ],
+        [
+          "s3",
+          "FIFA lists attacking transition as a phase of play with the ball, but its guide does not define it."
+        ],
+        [
+          "s4",
+          "FIFA calls build-up opposed when the other team puts pressure on the players on the ball, and unopposed when there is little pressure."
+        ]
+      ],
+      "voices": [
+        "definition",
+        "definition",
+        "definition",
+        "definition"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "tsn-style-05",
+      "label": "TSN: Fast, aggressive and united: Inside Canada Soccer's plan to create a national style",
+      "url": "https://www.tsn.ca/soccer/article/fast-aggressive-and-united-inside-canada-soccers-plan-to-create-a-national-style/",
+      "text": "TSN, Fast, aggressive and united: Inside Canada Soccer's plan to create a national style, 2026-10-02.\nTSN reported that coaches of Canada's youth national teams will be expected to teach the shared principles and to use the same vocabulary. TSN reported that professional clubs and local academies in Canada will stay free to play as they choose. TSN reported in October 2026 that Canada Soccer expected to publish its style-of-play document in late spring, after hearing from former players, youth coaches and coach educators. A shared language should also make it easier for staff to switch teams and for young players to step up.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": true,
+      "sentences": [
+        [
+          "s1",
+          "TSN reported that coaches of Canada's youth national teams will be expected to teach the shared principles and to use the same vocabulary."
+        ],
+        [
+          "s2",
+          "TSN reported that professional clubs and local academies in Canada will stay free to play as they choose."
+        ],
+        [
+          "s3",
+          "TSN reported in October 2026 that Canada Soccer expected to publish its style-of-play document in late spring, after hearing from former players, youth coaches and coach educators."
+        ]
+      ],
+      "voices": [
+        "canada",
+        "canada",
+        "canada"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "fifa-line-height-length-01",
+      "label": "FIFA Training Centre: EFI metric: defensive line height and team length",
+      "url": "https://fifatrainingcentre.com/en/fwc2022/efi-metrics/efi-metric--defensive-line-height-and-team-length.php",
+      "text": "FIFA Training Centre, EFI metric: defensive line height and team length, 2022-11-11.\nFIFA's line height shows how deep a team defends without the ball, and how far up the pitch its defence moves with the ball. It is the distance from the goal line to the deepest outfield player.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "FIFA's line height shows how deep a team defends without the ball, and how far up the pitch its defence moves with the ball."
+        ]
+      ],
+      "voices": [
+        "definition"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "fifa-efi-explained-04",
+      "label": "FIFA Training Centre: FIFA Enhanced Football Intelligence (EFI) Explanation Document, version 1.1",
+      "url": "https://fifatrainingcentre.com/media/native/tournaments/womens-world-cup/2023/FIFA%20Enhanced%20Football%20Intelligence%20(EFI)%20Explainations_EN%20v1.1.pdf",
+      "text": "FIFA Training Centre, FIFA Enhanced Football Intelligence (EFI) Explanation Document, version 1.1, 2023-07-11.\nFIFA measures team length from a team's deepest outfield player to its highest one, and leaves out the goalkeeper. FIFA measures defensive line height from a team's deepest defender to its own goal line.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "FIFA measures team length from a team's deepest outfield player to its highest one, and leaves out the goalkeeper."
+        ],
+        [
+          "s2",
+          "FIFA measures defensive line height from a team's deepest defender to its own goal line."
+        ]
+      ],
+      "voices": [
+        "definition",
+        "definition"
+      ]
+    }
+  ]
+}

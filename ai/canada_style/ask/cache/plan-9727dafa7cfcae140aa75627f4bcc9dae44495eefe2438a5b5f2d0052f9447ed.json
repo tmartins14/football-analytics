@@ -1,0 +1,33 @@
+{
+  "question_id": "e1",
+  "question": "How often did the men press high compared with other teams?",
+  "lookups": [
+    {
+      "tool": "rank_metric",
+      "query": null,
+      "team": "men",
+      "principle": null,
+      "metric_id": "phase.out_of_possession.high_press",
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "get_metric",
+      "query": null,
+      "team": "men",
+      "principle": null,
+      "metric_id": "phase.out_of_possession.high_press",
+      "match_id": "each",
+      "goal_id": null
+    },
+    {
+      "tool": "search_passages",
+      "query": "definition of high press phase out of possession",
+      "team": null,
+      "principle": "press",
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    }
+  ]
+}

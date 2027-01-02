@@ -1,0 +1,60 @@
+{
+  "question_id": "b5",
+  "question": "Does the women's team play the same style as the men's?",
+  "lookups": [
+    {
+      "tool": "search_passages",
+      "query": "what the head coach wants the team's style of play to be: pressing, attacking quickly, staying compact",
+      "team": "men",
+      "principle": null,
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "search_passages",
+      "query": "what head coach Casey Stoney wants the team's style of play to be: pressing, attacking quickly, staying compact",
+      "team": "women",
+      "principle": null,
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "rank_metric",
+      "query": null,
+      "team": "men",
+      "principle": null,
+      "metric_id": "derived.pressures_per_50_opponent_possession",
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "rank_metric",
+      "query": null,
+      "team": "women",
+      "principle": null,
+      "metric_id": "derived.pressures_per_50_opponent_possession",
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "rank_metric",
+      "query": null,
+      "team": "men",
+      "principle": null,
+      "metric_id": "key.possession",
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "rank_metric",
+      "query": null,
+      "team": "women",
+      "principle": null,
+      "metric_id": "key.possession",
+      "match_id": null,
+      "goal_id": null
+    }
+  ]
+}

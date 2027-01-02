@@ -1,0 +1,60 @@
+{
+  "question_id": "b6",
+  "question": "Where does Canada's style break down?",
+  "lookups": [
+    {
+      "tool": "search_passages",
+      "query": "how Canada's men's and women's teams want to play: press, attack quickly, stay compact",
+      "team": null,
+      "principle": null,
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "search_passages",
+      "query": "where Canada struggles: problems and weaknesses in pressing, attacking and defending, men and women",
+      "team": null,
+      "principle": null,
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "rank_metric",
+      "query": null,
+      "team": "men",
+      "principle": null,
+      "metric_id": "key.forced_turnovers",
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "rank_metric",
+      "query": null,
+      "team": "women",
+      "principle": null,
+      "metric_id": "key.forced_turnovers",
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "rank_metric",
+      "query": null,
+      "team": "men",
+      "principle": null,
+      "metric_id": "key.goals",
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "rank_metric",
+      "query": null,
+      "team": "women",
+      "principle": null,
+      "metric_id": "key.goals",
+      "match_id": null,
+      "goal_id": null
+    }
+  ]
+}

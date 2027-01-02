@@ -4,7 +4,7 @@ One Claude Code session runs the whole Canada build. The main session coordinate
 
 ## Goal
 
-Specs 01, 01b and 02 to 05 built in order, each checked by an agent that did not write it, with no drift from the specs, contracts or mockup.
+Specs 01, 01b, 02 to 04, 04b, 04c and 05 built in order, each checked by an agent that did not write it, with no drift from the specs, contracts or mockup.
 
 ## The coordinator's job
 
@@ -29,6 +29,8 @@ Run one stage at a time, in the same checkout. Do not use `isolation: worktree`:
 | 2 | `canada-02-key-moments` | football-analytics | `claude/canada-02-key-moments` | stage 1b |
 | 3 | `canada-03-visuals` | football-analytics | `claude/canada-03-visuals` | stage 2 |
 | 4 | `canada-04-ask-the-match` | football-analytics | `claude/canada-04-ask-the-match` | stage 3 |
+| 4b | `canada-04b-width-and-press` | football-analytics | `claude/canada-04b-width-and-press` | stage 4 |
+| 4c | `canada-04c-proofs` | football-analytics | `claude/canada-04c-proofs` | stage 4b |
 | 5 | `canada-05-page` | tylermartins.com | `claude/canada-05-page` | `main` |
 
 Stage 1b is the only stage that may be skipped. If it returns BLOCKED or fails twice, tell Tyler, base stage 2 on stage 1, and carry on with the women's data as `null`.
@@ -68,7 +70,7 @@ A subagent starts with no memory of this session. Send these messages with the b
 | --- | --- |
 | A later stage reinterprets the plan | Specs and contracts are locked by hash |
 | Data shapes slowly change | Every output is validated against one schema file, by both the writer and the reader |
-| Numbers shift | Control values are repeated in the contracts and tested in stages 1, 1b, 3, 4 and 5 |
+| Numbers shift | Control values are repeated in the contracts and tested in stages 1, 1b, 3, 4, 4b, 4c and 5 |
 | A builder grades itself | A separate checker reruns everything and never sees the builder's report |
 | Long sessions forget | Each stage starts with fresh context; state lives in files |
 | The page stops matching the plan | Stage 5 is compared with `docs/specs/canada-mockup/` section by section |

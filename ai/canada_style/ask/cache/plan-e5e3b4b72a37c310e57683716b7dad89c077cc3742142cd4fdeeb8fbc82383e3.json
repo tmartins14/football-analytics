@@ -1,0 +1,15 @@
+{
+  "question_id": "e4",
+  "question": "How many corners did Canada win against Morocco?",
+  "lookups": [
+    {
+      "tool": "get_metric",
+      "query": null,
+      "team": "men",
+      "principle": null,
+      "metric_id": "set_play.summary.total_corners",
+      "match_id": "2026-M090-CAN-MAR",
+      "goal_id": null
+    }
+  ]
+}

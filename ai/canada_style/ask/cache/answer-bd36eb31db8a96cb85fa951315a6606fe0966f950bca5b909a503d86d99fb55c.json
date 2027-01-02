@@ -1,0 +1,98 @@
+{
+  "question_id": "e4",
+  "question": "How many corners did Canada win against Morocco?",
+  "status": "answered",
+  "claims": [
+    {
+      "text": "At the 2026 World Cup, Canada's men had 11 corners against Morocco.",
+      "evidence_ids": [
+        "men:set_play.summary.total_corners:2026-M090-CAN-MAR"
+      ]
+    }
+  ],
+  "missing": null,
+  "model": "claude-sonnet-5-6",
+  "cache_key": "bd36eb31db8a96cb85fa951315a6606fe0966f950bca5b909a503d86d99fb55c",
+  "prompt_versions": [
+    "plan.v1",
+    "draft.v1",
+    "judge.v1"
+  ],
+  "lookups": [
+    {
+      "tool": "get_metric",
+      "query": null,
+      "team": "men",
+      "principle": null,
+      "metric_id": "set_play.summary.total_corners",
+      "match_id": "2026-M090-CAN-MAR",
+      "goal_id": null
+    }
+  ],
+  "tool_errors": [],
+  "attempts": [
+    {
+      "status": "answered",
+      "claims": [
+        {
+          "main": true,
+          "evidence_id": "men:set_play.summary.total_corners:2026-M090-CAN-MAR",
+          "sentence": "number",
+          "text": "At the 2026 World Cup, Canada's men had 11 corners against Morocco.",
+          "problems": []
+        }
+      ],
+      "missing": null
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "fact",
+      "id": "men:set_play.summary.total_corners:2026-M090-CAN-MAR",
+      "label": "Total Corners, Canada v Morocco, 2026 World Cup",
+      "url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M90-CAN-V-MAR.pdf#page=39",
+      "text": "Canada's men, 2026 World Cup, Canada v Morocco: Total Corners: 11 for Canada and 1 for the opponent. That was Canada's highest in the 4 matches that count.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 11.0,
+          "unit": "count"
+        },
+        {
+          "kind": "value",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "men",
+      "metric_id": "set_play.summary.total_corners",
+      "standing": [
+        "above",
+        "highest"
+      ],
+      "opponent": "Morocco",
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At the 2026 World Cup, Canada's men had 11 corners against Morocco."
+        ],
+        [
+          "against_opponents",
+          "At the 2026 World Cup, Canada's men had 11 corners against Morocco, above their opponents' 1."
+        ],
+        [
+          "highest",
+          "At the 2026 World Cup, Canada's men had 11 corners against Morocco, their highest in the four matches that count."
+        ]
+      ],
+      "voices": []
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "question_id": "r2",
+  "question": "How often did the women press high against Mexico?",
+  "lookups": [
+    {
+      "tool": "list_gaps",
+      "query": null,
+      "team": null,
+      "principle": null,
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "search_passages",
+      "query": "Canada women high press against Mexico",
+      "team": "women",
+      "principle": "press",
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    }
+  ]
+}
