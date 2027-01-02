@@ -9,11 +9,11 @@ Contract version: 1.0.0
 | 1b | `claude/canada-01b-paris-2024` | c6b5c37 | done | PASS | https://github.com/tmartins14/football-analytics/pull/43 | none |
 | 2 | `claude/canada-02-key-moments` | 2936c29 | done | PASS | https://github.com/tmartins14/football-analytics/pull/44 | none |
 | 3 | `claude/canada-03-visuals` | 2151c2b | done | PASS | https://github.com/tmartins14/football-analytics/pull/45 | none; B approved and C cleared 2027-01-01 |
-| 4 | `claude/canada-04-ask-the-match` | ecb44d5 | second real run done, 20 open questions | PASS at 573ee11, before the second run | https://github.com/tmartins14/football-analytics/pull/48 | none; A approved 2027-01-01 |
+| 4 | `claude/canada-04-ask-the-match` | e977695 | second real run done; Qatar note and both-teams rule added | PASS at 573ee11, recheck running | https://github.com/tmartins14/football-analytics/pull/48 | none; A approved 2027-01-01 |
 
 Left out for lack of data: none
 
-Next action: wait for the Qatar note and the rule for both teams, then run the checker. After PASS, Tyler runs `make canada-answers` a third time.
+Next action: wait for the check of the Qatar note and the rule for both teams. After PASS, Tyler runs `make canada-answers` a third time.
 
 Gate C cleared on 2027-01-01: Tyler published `footballd3` 0.1.5 to npm. The published files match `main` at 8fc9704.
 
