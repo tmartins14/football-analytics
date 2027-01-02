@@ -1,0 +1,245 @@
+{
+  "question_id": "i3",
+  "question": "What has Casey Stoney said about pressing opponents?",
+  "status": "answered",
+  "claims": [
+    {
+      "text": "TSN reported that Casey Stoney described teams that play with high intensity, give opponents no room, win the ball back and counter-attack quickly.",
+      "evidence_ids": [
+        "tsn-style-03"
+      ]
+    }
+  ],
+  "missing": null,
+  "model": "claude-sonnet-5-6",
+  "cache_key": "61b055c46501cdb25c27d312d9fcbeecd95164ad7b60174063ad8feffd0cfe82",
+  "prompt_versions": [
+    "plan.v3",
+    "draft.v3",
+    "judge.v1"
+  ],
+  "lookups": [
+    {
+      "tool": "search_passages",
+      "query": "Casey Stoney on pressing opponents",
+      "team": "women",
+      "principle": "press",
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    }
+  ],
+  "tool_errors": [],
+  "attempts": [
+    {
+      "status": "answered",
+      "claims": [
+        {
+          "main": true,
+          "evidence_id": "tsn-style-03",
+          "sentence": "s2",
+          "text": "TSN reported that Casey Stoney described teams that play with high intensity, give opponents no room, win the ball back and counter-attack quickly.",
+          "problems": []
+        }
+      ],
+      "missing": null
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "passage",
+      "id": "tsn-style-03",
+      "label": "TSN: Fast, aggressive and united: Inside Canada Soccer's plan to create a national style",
+      "url": "https://www.tsn.ca/soccer/article/fast-aggressive-and-united-inside-canada-soccers-plan-to-create-a-national-style/",
+      "text": "TSN, Fast, aggressive and united: Inside Canada Soccer's plan to create a national style, 2026-10-02.\nTSN reported that Casey Stoney is asking the Canadian women's team for more control in possession, along with more intensity. TSN reported that Casey Stoney described teams that play with high intensity, give opponents no room, win the ball back and counter-attack quickly. TSN reported that Casey Stoney described teams that stay in control with the ball, score goals and hurt the opponent. TSN reported that Casey Stoney sees aggression in the way Canada wants to play. TSN reported that Casey Stoney wants training for young players to be disorderly and intense, with the players under pressure. She warns that a tidy practice can mislead a coach.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": true,
+      "covers_women": true,
+      "sentences": [
+        [
+          "s1",
+          "TSN reported that Casey Stoney is asking the Canadian women's team for more control in possession, along with more intensity."
+        ],
+        [
+          "s2",
+          "TSN reported that Casey Stoney described teams that play with high intensity, give opponents no room, win the ball back and counter-attack quickly."
+        ],
+        [
+          "s3",
+          "TSN reported that Casey Stoney described teams that stay in control with the ball, score goals and hurt the opponent."
+        ],
+        [
+          "s4",
+          "TSN reported that Casey Stoney sees aggression in the way Canada wants to play."
+        ],
+        [
+          "s5",
+          "TSN reported that Casey Stoney wants training for young players to be disorderly and intense, with the players under pressure."
+        ]
+      ],
+      "voices": [
+        "canada",
+        "canada",
+        "canada",
+        "canada",
+        "canada"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "elite-soccer-marsch-01",
+      "label": "Elite Soccer: Jesse Marsch: A national identity",
+      "url": "https://elitesoccercoaching.net/player-and-coach-development/jesse-marsch-a-national-identity",
+      "text": "Elite Soccer, Jesse Marsch: A national identity, 2026-07-29.\nElite Soccer reported that Jesse Marsch wants one playing identity for all of Canada's national teams: men, women, boys and girls. Elite Soccer reported that Casey Stoney is working with Jesse Marsch on bringing one identity to Canada's men's and women's national teams. Elite Soccer reported that Jesse Marsch describes his approach with the words \"we always want to be the aggressor\". Elite Soccer reported that Jesse Marsch builds his approach on tactical roles and on how players work together on the pitch. Elite Soccer reported that Jesse Marsch wants his team to dominate every part of the game, while admitting that this is impossible. He calls the approach a belief system.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": true,
+      "covers_women": true,
+      "sentences": [
+        [
+          "s1",
+          "Elite Soccer reported that Jesse Marsch wants one playing identity for all of Canada's national teams: men, women, boys and girls."
+        ],
+        [
+          "s2",
+          "Elite Soccer reported that Casey Stoney is working with Jesse Marsch on bringing one identity to Canada's men's and women's national teams."
+        ],
+        [
+          "s3",
+          "Elite Soccer reported that Jesse Marsch describes his approach with the words \"we always want to be the aggressor\"."
+        ],
+        [
+          "s4",
+          "Elite Soccer reported that Jesse Marsch builds his approach on tactical roles and on how players work together on the pitch."
+        ],
+        [
+          "s5",
+          "Elite Soccer reported that Jesse Marsch wants his team to dominate every part of the game, while admitting that this is impossible."
+        ]
+      ],
+      "voices": [
+        "canada",
+        "canada",
+        "canada",
+        "canada",
+        "canada"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "tsn-style-01",
+      "label": "TSN: Fast, aggressive and united: Inside Canada Soccer's plan to create a national style",
+      "url": "https://www.tsn.ca/soccer/article/fast-aggressive-and-united-inside-canada-soccers-plan-to-create-a-national-style/",
+      "text": "TSN, Fast, aggressive and united: Inside Canada Soccer's plan to create a national style, 2026-10-02.\nTSN reported that Canada Soccer wants its national teams to be fast and aggressive, to play forward and to put opponents under pressure. TSN reported that Canada's national teams are meant to be able to control the ball, to attack quickly after winning it and to crowd the opponent after losing it. TSN reported in October 2026 that Jesse Marsch, Casey Stoney and sporting director Kenneth Heiner-Møller are writing one set of playing principles for all of Canada's national teams. TSN reported that Canada's men and women can share the same broad principles, though each team will apply them in its own way. The plan covers every level, from the youth sides to the senior teams.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": true,
+      "covers_women": true,
+      "sentences": [
+        [
+          "s1",
+          "TSN reported that Canada Soccer wants its national teams to be fast and aggressive, to play forward and to put opponents under pressure."
+        ],
+        [
+          "s2",
+          "TSN reported that Canada's national teams are meant to be able to control the ball, to attack quickly after winning it and to crowd the opponent after losing it."
+        ],
+        [
+          "s3",
+          "TSN reported in October 2026 that Jesse Marsch, Casey Stoney and sporting director Kenneth Heiner-Møller are writing one set of playing principles for all of Canada's national teams."
+        ],
+        [
+          "s4",
+          "TSN reported that Canada's men and women can share the same broad principles, though each team will apply them in its own way."
+        ]
+      ],
+      "voices": [
+        "canada",
+        "canada",
+        "canada",
+        "canada"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "espn-women-2027-01",
+      "label": "ESPN: 2027 Women's World Cup: One thing to know about the 29 teams",
+      "url": "https://global.espn.com/football/story/_/id/50712807/2027-women-world-cup-qualified-teams-analysis",
+      "text": "ESPN, 2027 Women's World Cup: One thing to know about the 29 teams, 2026-12-11.\nESPN reported that Casey Stoney generally sets up the Canadian women's team in a compact 4-2-3-1. ESPN reported that the Canadian women's team picks its moments to press, and looks to play forward quickly after winning the ball. ESPN reported gaps between the Canadian women's defensive lines when they defend in a 4-1-4-1. ESPN reported that Canada's women won the 2026 Concacaf W Championship and had made good progress under Casey Stoney. The article gives no measurements of Canada's shape or pressing.",
+      "readings": [],
+      "team_set": "women",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": true,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "ESPN reported that Casey Stoney generally sets up the Canadian women's team in a compact 4-2-3-1."
+        ],
+        [
+          "s2",
+          "ESPN reported that the Canadian women's team picks its moments to press, and looks to play forward quickly after winning the ball."
+        ],
+        [
+          "s3",
+          "ESPN reported gaps between the Canadian women's defensive lines when they defend in a 4-1-4-1."
+        ],
+        [
+          "s4",
+          "ESPN reported that Canada's women won the 2026 Concacaf W Championship and had made good progress under Casey Stoney."
+        ]
+      ],
+      "voices": [
+        "writer",
+        "writer",
+        "writer",
+        "writer"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "fifa-regaining-high-01",
+      "label": "FIFA Training Centre: Regaining possession high up the pitch",
+      "url": "https://www.fifatrainingcentre.com/en/game/game-analysis/transition-to-defending/regaining-possession-high-up-the-pitch.php",
+      "text": "FIFA Training Centre, Regaining possession high up the pitch, 2021-11-04.\nFIFA describes counter-pressing, also called gegenpressing, as pressing the opponent straight after losing the ball to win it back. FIFA says players need to be in the right positions before the ball is lost for a counter-press to work. FIFA says that big gaps between a team's units let the opponent play over the counter-press and attack.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "FIFA describes counter-pressing, also called gegenpressing, as pressing the opponent straight after losing the ball to win it back."
+        ],
+        [
+          "s2",
+          "FIFA says players need to be in the right positions before the ball is lost for a counter-press to work."
+        ],
+        [
+          "s3",
+          "FIFA says that big gaps between a team's units let the opponent play over the counter-press and attack."
+        ]
+      ],
+      "voices": [
+        "definition",
+        "definition",
+        "definition"
+      ]
+    }
+  ]
+}

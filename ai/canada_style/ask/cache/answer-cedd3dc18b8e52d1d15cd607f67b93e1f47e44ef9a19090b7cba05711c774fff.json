@@ -1,0 +1,356 @@
+{
+  "question_id": "i4",
+  "question": "What does Jesse Marsch mean by dynamic possession?",
+  "status": "not_measured",
+  "claims": [],
+  "missing": "The evidence gathered does not answer this question.",
+  "model": "claude-sonnet-5-6",
+  "cache_key": "cedd3dc18b8e52d1d15cd607f67b93e1f47e44ef9a19090b7cba05711c774fff",
+  "prompt_versions": [
+    "plan.v3",
+    "draft.v3",
+    "judge.v1"
+  ],
+  "lookups": [
+    {
+      "tool": "search_passages",
+      "query": "Jesse Marsch dynamic possession meaning",
+      "team": "men",
+      "principle": null,
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "search_passages",
+      "query": "Marsch on what Canada should do with the ball: attack quickly, move forward, keep possession",
+      "team": "men",
+      "principle": "attack_quickly",
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    }
+  ],
+  "tool_errors": [],
+  "attempts": [
+    {
+      "status": "not_measured",
+      "claims": [],
+      "missing": "not-in-evidence"
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "passage",
+      "id": "tsn-style-04",
+      "label": "TSN: Fast, aggressive and united: Inside Canada Soccer's plan to create a national style",
+      "url": "https://www.tsn.ca/soccer/article/fast-aggressive-and-united-inside-canada-soccers-plan-to-create-a-national-style/",
+      "text": "TSN, Fast, aggressive and united: Inside Canada Soccer's plan to create a national style, 2026-10-02.\nTSN reported that Jesse Marsch, the men's coach, wants Canada to play at a high tempo, press, go forward directly and take the initiative. TSN reported that Jesse Marsch wants to control every phase of the game, through intense pressing, dynamic possession or quick reactions in transition. TSN reported that Jesse Marsch sees Belgium, with its technical players and dynamic possession, as a useful model for Canada. TSN reported that Jesse Marsch sees Colombia, which uses its athleticism in transition, as a useful model for Canada. The article suggests that Canada could borrow from both countries.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": true,
+      "sentences": [
+        [
+          "s1",
+          "TSN reported that Jesse Marsch, the men's coach, wants Canada to play at a high tempo, press, go forward directly and take the initiative."
+        ],
+        [
+          "s2",
+          "TSN reported that Jesse Marsch wants to control every phase of the game, through intense pressing, dynamic possession or quick reactions in transition."
+        ],
+        [
+          "s3",
+          "TSN reported that Jesse Marsch sees Belgium, with its technical players and dynamic possession, as a useful model for Canada."
+        ],
+        [
+          "s4",
+          "TSN reported that Jesse Marsch sees Colombia, which uses its athleticism in transition, as a useful model for Canada."
+        ]
+      ],
+      "voices": [
+        "canada",
+        "canada",
+        "canada",
+        "canada"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "tsn-marsch-vision-02",
+      "label": "TSN: Fast, fearless, and vocal: Jesse Marsch's vision for Canada's soccer future",
+      "url": "https://www.tsn.ca/soccer/article/fast-fearless-and-vocal-marschs-vision-for-canadas-soccer-future/",
+      "text": "TSN, Fast, fearless, and vocal: Jesse Marsch's vision for Canada's soccer future, 2025-09-18.\nJesse Marsch wants Canada's men to press, to go at opponents with the ball and to be ready for fast breaks. Jesse Marsch described what stands out in football at the highest level: \"It's the power and the speed and the dynamism of everything that happens.\" Jesse Marsch thinks his young men's squad is too quiet on the pitch, and uses exercises to get the players talking.",
+      "readings": [],
+      "team_set": "men",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "Jesse Marsch wants Canada's men to press, to go at opponents with the ball and to be ready for fast breaks."
+        ],
+        [
+          "s2",
+          "Jesse Marsch described what stands out in football at the highest level: \"It's the power and the speed and the dynamism of everything that happens.\""
+        ],
+        [
+          "s3",
+          "Jesse Marsch thinks his young men's squad is too quiet on the pitch, and uses exercises to get the players talking."
+        ]
+      ],
+      "voices": [
+        "canada",
+        "canada",
+        "canada"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "tsn-marsch-vision-01",
+      "label": "TSN: Fast, fearless, and vocal: Jesse Marsch's vision for Canada's soccer future",
+      "url": "https://www.tsn.ca/soccer/article/fast-fearless-and-vocal-marschs-vision-for-canadas-soccer-future/",
+      "text": "TSN, Fast, fearless, and vocal: Jesse Marsch's vision for Canada's soccer future, 2025-09-18.\nJesse Marsch wants to build Canada's men's team on speed and pressing, not on long spells of elegant passing. Jesse Marsch asked Canada's men to commit to pressing: to keep running and to hound opponents for the whole match. Kevin Blue, Canada Soccer's chief executive, said Jesse Marsch's coaching style suits the speed and athleticism of the men's squad. Early in the job Marsch presented figures which showed that the team's own errors in possession were behind most of the goals it let in.",
+      "readings": [],
+      "team_set": "men",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "Jesse Marsch wants to build Canada's men's team on speed and pressing, not on long spells of elegant passing."
+        ],
+        [
+          "s2",
+          "Jesse Marsch asked Canada's men to commit to pressing: to keep running and to hound opponents for the whole match."
+        ],
+        [
+          "s3",
+          "Kevin Blue, Canada Soccer's chief executive, said Jesse Marsch's coaching style suits the speed and athleticism of the men's squad."
+        ]
+      ],
+      "voices": [
+        "canada",
+        "canada",
+        "canada"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "mls-marsch-start-01",
+      "label": "MLSsoccer.com: \"My patience has paid off\": Jesse Marsch's Canada journey begins vs. Netherlands, France",
+      "url": "https://www.mlssoccer.com/news/my-patience-has-paid-off-jesse-marsch-s-canada-journey-begins-vs-netherlands-france",
+      "text": "MLSsoccer.com, \"My patience has paid off\": Jesse Marsch's Canada journey begins vs. Netherlands, France, 2024-06-05.\nBefore his first match in charge of Canada's men, against the Netherlands, Jesse Marsch said the team would try to stay organised in every phase and to make the Dutch uncomfortable on the ball. Alphonso Davies said Jesse Marsch was trying to bring intensity and to use the Canadian men's pace, defending and hard work. Alistair Johnston described the Canadian men's new identity under Jesse Marsch as aggressive, with a defence that sets out to unsettle opponents. MLSsoccer.com traced Jesse Marsch's style back to the Red Bull clubs, known for hard running and high pressing.",
+      "readings": [],
+      "team_set": "men",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "Before his first match in charge of Canada's men, against the Netherlands, Jesse Marsch said the team would try to stay organised in every phase and to make the Dutch uncomfortable on the ball."
+        ],
+        [
+          "s2",
+          "Alphonso Davies said Jesse Marsch was trying to bring intensity and to use the Canadian men's pace, defending and hard work."
+        ],
+        [
+          "s3",
+          "Alistair Johnston described the Canadian men's new identity under Jesse Marsch as aggressive, with a defence that sets out to unsettle opponents."
+        ],
+        [
+          "s4",
+          "MLSsoccer.com traced Jesse Marsch's style back to the Red Bull clubs, known for hard running and high pressing."
+        ]
+      ],
+      "voices": [
+        "canada",
+        "canada",
+        "canada",
+        "writer"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "elite-soccer-marsch-01",
+      "label": "Elite Soccer: Jesse Marsch: A national identity",
+      "url": "https://elitesoccercoaching.net/player-and-coach-development/jesse-marsch-a-national-identity",
+      "text": "Elite Soccer, Jesse Marsch: A national identity, 2026-07-29.\nElite Soccer reported that Jesse Marsch wants one playing identity for all of Canada's national teams: men, women, boys and girls. Elite Soccer reported that Casey Stoney is working with Jesse Marsch on bringing one identity to Canada's men's and women's national teams. Elite Soccer reported that Jesse Marsch describes his approach with the words \"we always want to be the aggressor\". Elite Soccer reported that Jesse Marsch builds his approach on tactical roles and on how players work together on the pitch. Elite Soccer reported that Jesse Marsch wants his team to dominate every part of the game, while admitting that this is impossible. He calls the approach a belief system.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": true,
+      "covers_women": true,
+      "sentences": [
+        [
+          "s1",
+          "Elite Soccer reported that Jesse Marsch wants one playing identity for all of Canada's national teams: men, women, boys and girls."
+        ],
+        [
+          "s2",
+          "Elite Soccer reported that Casey Stoney is working with Jesse Marsch on bringing one identity to Canada's men's and women's national teams."
+        ],
+        [
+          "s3",
+          "Elite Soccer reported that Jesse Marsch describes his approach with the words \"we always want to be the aggressor\"."
+        ],
+        [
+          "s4",
+          "Elite Soccer reported that Jesse Marsch builds his approach on tactical roles and on how players work together on the pitch."
+        ],
+        [
+          "s5",
+          "Elite Soccer reported that Jesse Marsch wants his team to dominate every part of the game, while admitting that this is impossible."
+        ]
+      ],
+      "voices": [
+        "canada",
+        "canada",
+        "canada",
+        "canada",
+        "canada"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "tsn-style-01",
+      "label": "TSN: Fast, aggressive and united: Inside Canada Soccer's plan to create a national style",
+      "url": "https://www.tsn.ca/soccer/article/fast-aggressive-and-united-inside-canada-soccers-plan-to-create-a-national-style/",
+      "text": "TSN, Fast, aggressive and united: Inside Canada Soccer's plan to create a national style, 2026-10-02.\nTSN reported that Canada Soccer wants its national teams to be fast and aggressive, to play forward and to put opponents under pressure. TSN reported that Canada's national teams are meant to be able to control the ball, to attack quickly after winning it and to crowd the opponent after losing it. TSN reported in October 2026 that Jesse Marsch, Casey Stoney and sporting director Kenneth Heiner-Møller are writing one set of playing principles for all of Canada's national teams. TSN reported that Canada's men and women can share the same broad principles, though each team will apply them in its own way. The plan covers every level, from the youth sides to the senior teams.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": true,
+      "covers_women": true,
+      "sentences": [
+        [
+          "s1",
+          "TSN reported that Canada Soccer wants its national teams to be fast and aggressive, to play forward and to put opponents under pressure."
+        ],
+        [
+          "s2",
+          "TSN reported that Canada's national teams are meant to be able to control the ball, to attack quickly after winning it and to crowd the opponent after losing it."
+        ],
+        [
+          "s3",
+          "TSN reported in October 2026 that Jesse Marsch, Casey Stoney and sporting director Kenneth Heiner-Møller are writing one set of playing principles for all of Canada's national teams."
+        ],
+        [
+          "s4",
+          "TSN reported that Canada's men and women can share the same broad principles, though each team will apply them in its own way."
+        ]
+      ],
+      "voices": [
+        "canada",
+        "canada",
+        "canada",
+        "canada"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "fox-copa-2024-01",
+      "label": "FOX Sports: Despite loss to Argentina, Jesse Marsch has quickly molded Canada in his own image",
+      "url": "https://www.foxsports.com/stories/soccer/despite-loss-argentina-jesse-marsch-has-quickly-molded-canada-his-own-image",
+      "text": "FOX Sports, Despite loss to Argentina, Jesse Marsch has quickly molded Canada in his own image, 2024-07-10.\nAt Copa América 2024, Jesse Marsch said Canada's men had created big chances, but \"we just lacked efficiency in the final third\". Alistair Johnston said in July 2024 that Jesse Marsch finds Canada's men almost too nice and wants a bit more arrogance from them. Canada lost the semi-final to Argentina.",
+      "readings": [],
+      "team_set": "men",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "At Copa América 2024, Jesse Marsch said Canada's men had created big chances, but \"we just lacked efficiency in the final third\"."
+        ],
+        [
+          "s2",
+          "Alistair Johnston said in July 2024 that Jesse Marsch finds Canada's men almost too nice and wants a bit more arrogance from them."
+        ]
+      ],
+      "voices": [
+        "canada",
+        "canada"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "cbc-copa-2024-01",
+      "label": "CBC Sports / The Canadian Press: Canada coach Marsch sees many positives in Copa campaign but says more work needed",
+      "url": "https://www.cbc.ca/lite/story/1.7259984",
+      "text": "CBC Sports / The Canadian Press, Canada coach Marsch sees many positives in Copa campaign but says more work needed, 2024-07-10.\nAt Copa América 2024, Jesse Marsch said of the Canadian men's finishing: \"We have to do better there\". In July 2024 Jesse Marsch said that getting big chances and playing the way Canada wants would make the men more effective in the end. He accepted that more goals would have made matches easier to manage.",
+      "readings": [],
+      "team_set": "men",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "At Copa América 2024, Jesse Marsch said of the Canadian men's finishing: \"We have to do better there\"."
+        ],
+        [
+          "s2",
+          "In July 2024 Jesse Marsch said that getting big chances and playing the way Canada wants would make the men more effective in the end."
+        ]
+      ],
+      "voices": [
+        "canada",
+        "canada"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "tsn-style-02",
+      "label": "TSN: Fast, aggressive and united: Inside Canada Soccer's plan to create a national style",
+      "url": "https://www.tsn.ca/soccer/article/fast-aggressive-and-united-inside-canada-soccers-plan-to-create-a-national-style/",
+      "text": "TSN, Fast, aggressive and united: Inside Canada Soccer's plan to create a national style, 2026-10-02.\nTSN reported that staying compact on the ball is one of Canada Soccer's principles, under the name optimal width: players spread only as far as the attack needs. TSN reported that Kenneth Heiner-Møller, Canada Soccer's sporting director, says players should be \"as wide as needed, but as narrow as possible\" when Canada has the ball. TSN reported that Canada's players should stay compact in possession, to be in position to win the ball back if an attack breaks down.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": true,
+      "sentences": [
+        [
+          "s1",
+          "TSN reported that staying compact on the ball is one of Canada Soccer's principles, under the name optimal width: players spread only as far as the attack needs."
+        ],
+        [
+          "s2",
+          "TSN reported that Kenneth Heiner-Møller, Canada Soccer's sporting director, says players should be \"as wide as needed, but as narrow as possible\" when Canada has the ball."
+        ],
+        [
+          "s3",
+          "TSN reported that Canada's players should stay compact in possession, to be in position to win the ball back if an attack breaks down."
+        ]
+      ],
+      "voices": [
+        "canada",
+        "canada",
+        "canada"
+      ]
+    }
+  ]
+}

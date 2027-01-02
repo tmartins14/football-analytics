@@ -1,0 +1,24 @@
+{
+  "question_id": "i4",
+  "question": "What does Jesse Marsch mean by dynamic possession?",
+  "lookups": [
+    {
+      "tool": "search_passages",
+      "query": "Jesse Marsch dynamic possession meaning",
+      "team": "men",
+      "principle": null,
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "search_passages",
+      "query": "Marsch on what Canada should do with the ball: attack quickly, move forward, keep possession",
+      "team": "men",
+      "principle": "attack_quickly",
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    }
+  ]
+}

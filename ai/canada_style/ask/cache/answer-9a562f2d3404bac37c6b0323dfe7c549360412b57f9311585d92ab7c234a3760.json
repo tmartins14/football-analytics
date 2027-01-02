@@ -1,0 +1,98 @@
+{
+  "question_id": "b3",
+  "question": "How did Canada's goals start in the matches with event data?",
+  "status": "answered",
+  "claims": [
+    {
+      "text": "Of 8 goals by Canada's men and women with open event data, from 2022 to 2024, 1 started from a corner, 2 from a free kick, 1 from the goalkeeper, 2 from open play and 2 from a throw-in. The sample is small.",
+      "evidence_ids": [
+        "goal:starts"
+      ]
+    }
+  ],
+  "missing": null,
+  "model": "claude-sonnet-5-6",
+  "cache_key": "9a562f2d3404bac37c6b0323dfe7c549360412b57f9311585d92ab7c234a3760",
+  "prompt_versions": [
+    "plan.v3",
+    "draft.v3",
+    "judge.v1"
+  ],
+  "lookups": [
+    {
+      "tool": "get_goal",
+      "query": null,
+      "team": null,
+      "principle": null,
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    }
+  ],
+  "tool_errors": [],
+  "attempts": [
+    {
+      "status": "answered",
+      "claims": [
+        {
+          "main": true,
+          "evidence_id": "goal:starts",
+          "sentence": "all_starts",
+          "text": "Of 8 goals by Canada's men and women with open event data, from 2022 to 2024, 1 started from a corner, 2 from a free kick, 1 from the goalkeeper, 2 from open play and 2 from a throw-in. The sample is small.",
+          "problems": []
+        }
+      ],
+      "missing": null
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "goal",
+      "id": "goal:starts",
+      "label": "How 8 Canada goals started, 2022 to 2024",
+      "url": "https://github.com/statsbomb/open-data",
+      "text": "Of Canada's 8 goals with open event data, 5 started from a throw-in, corner or free kick. All starts: 1 from corner, 2 from free kick, 1 from goalkeeper, 2 from open play, 2 from throw in. The goals are from World Cup 2022, Women's World Cup 2023, Copa América 2024, for the men and the women together, between 2022 and 2024. This is a small sample, and none of the goals is from 2026.",
+      "readings": [
+        {
+          "kind": "count",
+          "value": 8,
+          "unit": ""
+        },
+        {
+          "kind": "count",
+          "value": 5,
+          "unit": ""
+        },
+        {
+          "kind": "count",
+          "value": 1,
+          "unit": ""
+        },
+        {
+          "kind": "count",
+          "value": 2,
+          "unit": ""
+        }
+      ],
+      "team_set": null,
+      "metric_id": null,
+      "standing": [
+        "above"
+      ],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "set_pieces",
+          "Of 8 goals by Canada's men and women with open event data, from 2022 to 2024, 5 started from a throw-in, corner or free kick. The sample is small."
+        ],
+        [
+          "all_starts",
+          "Of 8 goals by Canada's men and women with open event data, from 2022 to 2024, 1 started from a corner, 2 from a free kick, 1 from the goalkeeper, 2 from open play and 2 from a throw-in. The sample is small."
+        ]
+      ],
+      "voices": []
+    }
+  ]
+}

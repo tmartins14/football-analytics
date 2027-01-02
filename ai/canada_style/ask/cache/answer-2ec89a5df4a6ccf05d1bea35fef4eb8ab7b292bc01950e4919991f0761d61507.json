@@ -1,0 +1,126 @@
+{
+  "question_id": "e5",
+  "question": "What was the key moment in Davies's goal against Croatia in 2022?",
+  "status": "answered",
+  "claims": [
+    {
+      "text": "The key moment before Alphonso Davies's goal against Croatia at the 2022 World Cup, picked by a rule, was Tajon Buchanan's cross: the biggest swing in Canada's chance of scoring in the 20 seconds before the goal.",
+      "evidence_ids": [
+        "goal:3857281-1"
+      ]
+    },
+    {
+      "text": "Before Alphonso Davies's goal against Croatia at the 2022 World Cup, Tajon Buchanan's cross took 4 opponents out of the play.",
+      "evidence_ids": [
+        "goal:3857281-1"
+      ]
+    }
+  ],
+  "missing": null,
+  "model": "claude-sonnet-5-6",
+  "cache_key": "2ec89a5df4a6ccf05d1bea35fef4eb8ab7b292bc01950e4919991f0761d61507",
+  "prompt_versions": [
+    "plan.v3",
+    "draft.v3",
+    "judge.v1"
+  ],
+  "lookups": [
+    {
+      "tool": "get_goal",
+      "query": null,
+      "team": null,
+      "principle": null,
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": "3857281-1"
+    }
+  ],
+  "tool_errors": [],
+  "attempts": [
+    {
+      "status": "answered",
+      "claims": [
+        {
+          "main": true,
+          "evidence_id": "goal:3857281-1",
+          "sentence": "key_moment",
+          "text": "The key moment before Alphonso Davies's goal against Croatia at the 2022 World Cup, picked by a rule, was Tajon Buchanan's cross: the biggest swing in Canada's chance of scoring in the 20 seconds before the goal.",
+          "problems": []
+        },
+        {
+          "main": false,
+          "evidence_id": "goal:3857281-1",
+          "sentence": "taken_out",
+          "text": "Before Alphonso Davies's goal against Croatia at the 2022 World Cup, Tajon Buchanan's cross took 4 opponents out of the play.",
+          "problems": []
+        }
+      ],
+      "missing": null
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "goal",
+      "id": "goal:3857281-1",
+      "label": "Goal v Croatia, World Cup 2022",
+      "url": "https://github.com/statsbomb/open-data/blob/master/data/events/3857281.json",
+      "text": "Canada's men v Croatia, World Cup 2022: goal in minute 1, scored by Alphonso Davies. The move started from open play. Key moment, picked by rule: Tajon Buchanan's cross, the biggest swing before the goal. Buchanan's cross raised Canada's chance of scoring more than any other action in the 20 seconds before the goal. The camera showed 15 players at the key moment. Of those, 4 were opponents nearer the goal line than the ball, goalkeeper included. The cross took 4 opponents out of the play. The rule sees the ball, not the runs, and does not say what caused the goal.",
+      "readings": [
+        {
+          "kind": "minute",
+          "value": 1,
+          "unit": ""
+        },
+        {
+          "kind": "value",
+          "value": 20,
+          "unit": "s"
+        },
+        {
+          "kind": "count",
+          "value": 15,
+          "unit": ""
+        },
+        {
+          "kind": "count",
+          "value": 4,
+          "unit": ""
+        },
+        {
+          "kind": "count",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "men",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "scorer",
+          "Alphonso Davies scored for Canada's men against Croatia at the 2022 World Cup, in minute 1."
+        ],
+        [
+          "start",
+          "The move before Alphonso Davies's goal against Croatia at the 2022 World Cup started from open play."
+        ],
+        [
+          "key_moment",
+          "The key moment before Alphonso Davies's goal against Croatia at the 2022 World Cup, picked by a rule, was Tajon Buchanan's cross: the biggest swing in Canada's chance of scoring in the 20 seconds before the goal."
+        ],
+        [
+          "players",
+          "At the key moment before Alphonso Davies's goal against Croatia at the 2022 World Cup, the camera showed 15 players. Of those, 4 were opponents nearer the goal line than the ball, goalkeeper included."
+        ],
+        [
+          "taken_out",
+          "Before Alphonso Davies's goal against Croatia at the 2022 World Cup, Tajon Buchanan's cross took 4 opponents out of the play."
+        ]
+      ],
+      "voices": []
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "question_id": "e2",
+  "question": "How much time did the men spend in a low block?",
+  "lookups": [
+    {
+      "tool": "rank_metric",
+      "query": null,
+      "team": "men",
+      "principle": null,
+      "metric_id": "phase.out_of_possession.low_block",
+      "match_id": null,
+      "goal_id": null
+    }
+  ]
+}

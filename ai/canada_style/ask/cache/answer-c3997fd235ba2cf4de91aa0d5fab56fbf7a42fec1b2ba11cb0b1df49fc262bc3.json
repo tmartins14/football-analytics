@@ -1,0 +1,639 @@
+{
+  "question_id": "b6",
+  "question": "Where does Canada's style break down?",
+  "status": "answered",
+  "claims": [
+    {
+      "text": "At the 2026 World Cup, Canada's men had 0.75 goals a match on average, 34th of 48 teams over four matches, without the Qatar match.",
+      "evidence_ids": [
+        "men:key.goals:rank"
+      ]
+    },
+    {
+      "text": "At the 2026 World Cup, Canada's men had 49.25 forced turnovers a match on average, 3rd of 48 teams over four matches, without the Qatar match.",
+      "evidence_ids": [
+        "men:key.forced_turnovers:rank"
+      ]
+    },
+    {
+      "text": "TSN wrote that Canada's men lacked firepower at the 2026 World Cup, and that their attackers wasted many of their chances.",
+      "evidence_ids": [
+        "tsn-world-cup-lessons-01"
+      ]
+    },
+    {
+      "text": "ESPN reported gaps between the Canadian women's defensive lines when they defend in a 4-1-4-1.",
+      "evidence_ids": [
+        "espn-women-2027-01"
+      ]
+    }
+  ],
+  "missing": null,
+  "model": "claude-sonnet-5-6",
+  "cache_key": "c3997fd235ba2cf4de91aa0d5fab56fbf7a42fec1b2ba11cb0b1df49fc262bc3",
+  "prompt_versions": [
+    "plan.v3",
+    "draft.v3",
+    "judge.v1"
+  ],
+  "lookups": [
+    {
+      "tool": "search_passages",
+      "query": "how Canada's men's and women's teams want to play: press, attack quickly, stay compact",
+      "team": null,
+      "principle": null,
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "search_passages",
+      "query": "where Canada struggles: problems and weaknesses in pressing, attacking and defending, men and women",
+      "team": null,
+      "principle": null,
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "rank_metric",
+      "query": null,
+      "team": "men",
+      "principle": null,
+      "metric_id": "key.forced_turnovers",
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "rank_metric",
+      "query": null,
+      "team": "women",
+      "principle": null,
+      "metric_id": "key.forced_turnovers",
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "rank_metric",
+      "query": null,
+      "team": "men",
+      "principle": null,
+      "metric_id": "key.goals",
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "rank_metric",
+      "query": null,
+      "team": "women",
+      "principle": null,
+      "metric_id": "key.goals",
+      "match_id": null,
+      "goal_id": null
+    }
+  ],
+  "tool_errors": [],
+  "attempts": [
+    {
+      "status": "answered",
+      "claims": [
+        {
+          "main": true,
+          "evidence_id": "men:key.goals:rank",
+          "sentence": "rank",
+          "text": "At the 2026 World Cup, Canada's men had 0.75 goals a match on average, 34th of 48 teams over four matches, without the Qatar match.",
+          "problems": []
+        },
+        {
+          "main": false,
+          "evidence_id": "men:key.forced_turnovers:rank",
+          "sentence": "rank",
+          "text": "At the 2026 World Cup, Canada's men had 49.25 forced turnovers a match on average, 3rd of 48 teams over four matches, without the Qatar match.",
+          "problems": []
+        },
+        {
+          "main": false,
+          "evidence_id": "tsn-world-cup-lessons-01",
+          "sentence": "s2",
+          "text": "TSN wrote that Canada's men lacked firepower at the 2026 World Cup, and that their attackers wasted many of their chances.",
+          "problems": []
+        },
+        {
+          "main": false,
+          "evidence_id": "espn-women-2027-01",
+          "sentence": "s3",
+          "text": "ESPN reported gaps between the Canadian women's defensive lines when they defend in a 4-1-4-1.",
+          "problems": []
+        }
+      ],
+      "missing": null
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "passage",
+      "id": "tsn-style-01",
+      "label": "TSN: Fast, aggressive and united: Inside Canada Soccer's plan to create a national style",
+      "url": "https://www.tsn.ca/soccer/article/fast-aggressive-and-united-inside-canada-soccers-plan-to-create-a-national-style/",
+      "text": "TSN, Fast, aggressive and united: Inside Canada Soccer's plan to create a national style, 2026-10-02.\nTSN reported that Canada Soccer wants its national teams to be fast and aggressive, to play forward and to put opponents under pressure. TSN reported that Canada's national teams are meant to be able to control the ball, to attack quickly after winning it and to crowd the opponent after losing it. TSN reported in October 2026 that Jesse Marsch, Casey Stoney and sporting director Kenneth Heiner-Møller are writing one set of playing principles for all of Canada's national teams. TSN reported that Canada's men and women can share the same broad principles, though each team will apply them in its own way. The plan covers every level, from the youth sides to the senior teams.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": true,
+      "covers_women": true,
+      "sentences": [
+        [
+          "s1",
+          "TSN reported that Canada Soccer wants its national teams to be fast and aggressive, to play forward and to put opponents under pressure."
+        ],
+        [
+          "s2",
+          "TSN reported that Canada's national teams are meant to be able to control the ball, to attack quickly after winning it and to crowd the opponent after losing it."
+        ],
+        [
+          "s3",
+          "TSN reported in October 2026 that Jesse Marsch, Casey Stoney and sporting director Kenneth Heiner-Møller are writing one set of playing principles for all of Canada's national teams."
+        ],
+        [
+          "s4",
+          "TSN reported that Canada's men and women can share the same broad principles, though each team will apply them in its own way."
+        ]
+      ],
+      "voices": [
+        "canada",
+        "canada",
+        "canada",
+        "canada"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "tsn-style-03",
+      "label": "TSN: Fast, aggressive and united: Inside Canada Soccer's plan to create a national style",
+      "url": "https://www.tsn.ca/soccer/article/fast-aggressive-and-united-inside-canada-soccers-plan-to-create-a-national-style/",
+      "text": "TSN, Fast, aggressive and united: Inside Canada Soccer's plan to create a national style, 2026-10-02.\nTSN reported that Casey Stoney is asking the Canadian women's team for more control in possession, along with more intensity. TSN reported that Casey Stoney described teams that play with high intensity, give opponents no room, win the ball back and counter-attack quickly. TSN reported that Casey Stoney described teams that stay in control with the ball, score goals and hurt the opponent. TSN reported that Casey Stoney sees aggression in the way Canada wants to play. TSN reported that Casey Stoney wants training for young players to be disorderly and intense, with the players under pressure. She warns that a tidy practice can mislead a coach.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": true,
+      "covers_women": true,
+      "sentences": [
+        [
+          "s1",
+          "TSN reported that Casey Stoney is asking the Canadian women's team for more control in possession, along with more intensity."
+        ],
+        [
+          "s2",
+          "TSN reported that Casey Stoney described teams that play with high intensity, give opponents no room, win the ball back and counter-attack quickly."
+        ],
+        [
+          "s3",
+          "TSN reported that Casey Stoney described teams that stay in control with the ball, score goals and hurt the opponent."
+        ],
+        [
+          "s4",
+          "TSN reported that Casey Stoney sees aggression in the way Canada wants to play."
+        ],
+        [
+          "s5",
+          "TSN reported that Casey Stoney wants training for young players to be disorderly and intense, with the players under pressure."
+        ]
+      ],
+      "voices": [
+        "canada",
+        "canada",
+        "canada",
+        "canada",
+        "canada"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "tsn-style-02",
+      "label": "TSN: Fast, aggressive and united: Inside Canada Soccer's plan to create a national style",
+      "url": "https://www.tsn.ca/soccer/article/fast-aggressive-and-united-inside-canada-soccers-plan-to-create-a-national-style/",
+      "text": "TSN, Fast, aggressive and united: Inside Canada Soccer's plan to create a national style, 2026-10-02.\nTSN reported that staying compact on the ball is one of Canada Soccer's principles, under the name optimal width: players spread only as far as the attack needs. TSN reported that Kenneth Heiner-Møller, Canada Soccer's sporting director, says players should be \"as wide as needed, but as narrow as possible\" when Canada has the ball. TSN reported that Canada's players should stay compact in possession, to be in position to win the ball back if an attack breaks down.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": true,
+      "sentences": [
+        [
+          "s1",
+          "TSN reported that staying compact on the ball is one of Canada Soccer's principles, under the name optimal width: players spread only as far as the attack needs."
+        ],
+        [
+          "s2",
+          "TSN reported that Kenneth Heiner-Møller, Canada Soccer's sporting director, says players should be \"as wide as needed, but as narrow as possible\" when Canada has the ball."
+        ],
+        [
+          "s3",
+          "TSN reported that Canada's players should stay compact in possession, to be in position to win the ball back if an attack breaks down."
+        ]
+      ],
+      "voices": [
+        "canada",
+        "canada",
+        "canada"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "espn-women-2027-01",
+      "label": "ESPN: 2027 Women's World Cup: One thing to know about the 29 teams",
+      "url": "https://global.espn.com/football/story/_/id/50712807/2027-women-world-cup-qualified-teams-analysis",
+      "text": "ESPN, 2027 Women's World Cup: One thing to know about the 29 teams, 2026-12-11.\nESPN reported that Casey Stoney generally sets up the Canadian women's team in a compact 4-2-3-1. ESPN reported that the Canadian women's team picks its moments to press, and looks to play forward quickly after winning the ball. ESPN reported gaps between the Canadian women's defensive lines when they defend in a 4-1-4-1. ESPN reported that Canada's women won the 2026 Concacaf W Championship and had made good progress under Casey Stoney. The article gives no measurements of Canada's shape or pressing.",
+      "readings": [],
+      "team_set": "women",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": true,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "ESPN reported that Casey Stoney generally sets up the Canadian women's team in a compact 4-2-3-1."
+        ],
+        [
+          "s2",
+          "ESPN reported that the Canadian women's team picks its moments to press, and looks to play forward quickly after winning the ball."
+        ],
+        [
+          "s3",
+          "ESPN reported gaps between the Canadian women's defensive lines when they defend in a 4-1-4-1."
+        ],
+        [
+          "s4",
+          "ESPN reported that Canada's women won the 2026 Concacaf W Championship and had made good progress under Casey Stoney."
+        ]
+      ],
+      "voices": [
+        "writer",
+        "writer",
+        "writer",
+        "writer"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "tsn-stoney-identity-01",
+      "label": "TSN / The Canadian Press: 'This is not a friendly': Canadian women honing identity ahead of qualifiers",
+      "url": "https://www.tsn.ca/soccer/article/this-is-not-a-friendly-canadian-women-honing-identity-ahead-of-qualifiers/",
+      "text": "TSN / The Canadian Press, 'This is not a friendly': Canadian women honing identity ahead of qualifiers, 2026-10-08.\nTSN reported in October 2026 that Casey Stoney wanted Canada's women to take different risks and create more chances, while staying hard to beat. TSN reported that Casey Stoney asked Canada's women for care on the ball and in transition before their matches against Denmark in October 2026. Denmark can hurt teams on the break, she said. Casey Stoney: \"we need to take different risks now\"",
+      "readings": [],
+      "team_set": "women",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": true,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "TSN reported in October 2026 that Casey Stoney wanted Canada's women to take different risks and create more chances, while staying hard to beat."
+        ],
+        [
+          "s2",
+          "TSN reported that Casey Stoney asked Canada's women for care on the ball and in transition before their matches against Denmark in October 2026."
+        ]
+      ],
+      "voices": [
+        "canada",
+        "canada"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "fifa-tokyo-canada-01",
+      "label": "FIFA Training Centre: Game Insights Episode 7: Canada at the Women's Olympic Football Tournament Tokyo 2020",
+      "url": "https://fifatrainingcentre.com/en/game/game-insights/canada-at-womens-olympic-football-tournament-tokyo-2020.php",
+      "text": "FIFA Training Centre, Game Insights Episode 7: Canada at the Women's Olympic Football Tournament Tokyo 2020, 2023-01-11.\nFIFA's analysts wrote that Canada's women defended with a high line and a compact shape at the Tokyo Olympics, under Bev Priestman. FIFA's analysts wrote that Canada's women, strong in the centre, designed their press at the Tokyo Olympics to force opponents into the middle of the pitch. Bev Priestman said she designed the Canadian women's press at the Tokyo Olympics around the strengths of her players. Canada won gold. This describes an earlier coach and team.",
+      "readings": [],
+      "team_set": "women",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "FIFA's analysts wrote that Canada's women defended with a high line and a compact shape at the Tokyo Olympics, under Bev Priestman."
+        ],
+        [
+          "s2",
+          "FIFA's analysts wrote that Canada's women, strong in the centre, designed their press at the Tokyo Olympics to force opponents into the middle of the pitch."
+        ],
+        [
+          "s3",
+          "Bev Priestman said she designed the Canadian women's press at the Tokyo Olympics around the strengths of her players."
+        ]
+      ],
+      "voices": [
+        "writer",
+        "writer",
+        "canada"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "si-nations-league-usa-01",
+      "label": "Sports Illustrated: Canada's tactics and takeaways as depth, emotion dominates in Concacaf Nations League win",
+      "url": "https://www.si.com/soccer/canada-tactics-takeaways-concacaf-nations-league-win-vs-usmnt",
+      "text": "Sports Illustrated, Canada's tactics and takeaways as depth, emotion dominates in Concacaf Nations League win, 2025-03-24.\nAfter the win over the United States in March 2025, assistant coach Mauro Biello said Canada's men could use their speed, power and quality to take over games. After the win over the United States in March 2025, assistant coach Mauro Biello said Canada's men had kept pressing when they were ahead. Sports Illustrated wrote that a new strike partner let Jonathan David press higher for Canada's men against the United States in March 2025. Sports Illustrated wrote that Niko Sigur helped Canada's men to bring their attackers into play quickly in transition against the United States in March 2025. Runners also got in behind the American defence.",
+      "readings": [],
+      "team_set": "men",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "After the win over the United States in March 2025, assistant coach Mauro Biello said Canada's men could use their speed, power and quality to take over games."
+        ],
+        [
+          "s2",
+          "After the win over the United States in March 2025, assistant coach Mauro Biello said Canada's men had kept pressing when they were ahead."
+        ],
+        [
+          "s3",
+          "Sports Illustrated wrote that a new strike partner let Jonathan David press higher for Canada's men against the United States in March 2025."
+        ],
+        [
+          "s4",
+          "Sports Illustrated wrote that Niko Sigur helped Canada's men to bring their attackers into play quickly in transition against the United States in March 2025."
+        ]
+      ],
+      "voices": [
+        "canada",
+        "canada",
+        "writer",
+        "writer"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "mls-copa-2024-01",
+      "label": "MLSsoccer.com: Canada command \"respect\" at Copa América with semifinal berth",
+      "url": "https://www.mlssoccer.com/news/canada-command-respect-at-copa-america-with-semifinal-berth",
+      "text": "MLSsoccer.com, Canada command \"respect\" at Copa América with semifinal berth, 2024-07-06.\nMLSsoccer.com wrote that Canada's men looked overwhelmed by Jesse Marsch's demands at first, then got fitter and adapted to a high-pressing style. MLSsoccer.com wrote that Canada's men struggled to finish their chances against Venezuela at Copa América 2024. A penalty shoot-out win over Venezuela put Canada in the semi-finals.",
+      "readings": [],
+      "team_set": "men",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "MLSsoccer.com wrote that Canada's men looked overwhelmed by Jesse Marsch's demands at first, then got fitter and adapted to a high-pressing style."
+        ],
+        [
+          "s2",
+          "MLSsoccer.com wrote that Canada's men struggled to finish their chances against Venezuela at Copa América 2024."
+        ]
+      ],
+      "voices": [
+        "writer",
+        "writer"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "tsn-world-cup-lessons-01",
+      "label": "TSN: Canada's FIFA World Cup run must serve as learning experience",
+      "url": "https://www.tsn.ca/soccer/fifa-world-cup/article/canadas-world-cup-run-must-serve-as-learning-experience/",
+      "text": "TSN, Canada's FIFA World Cup run must serve as learning experience, 2026-07-07.\nTSN wrote that the Canadian men's defending at the 2026 World Cup was admirable for the most part, with some lapses. TSN wrote that Canada's men lacked firepower at the 2026 World Cup, and that their attackers wasted many of their chances. TSN wrote that Canada's men attacked well for much of the first half against Morocco at the 2026 World Cup but got nothing from it. Most of Canada's goals came in the single match against Qatar.",
+      "readings": [],
+      "team_set": "men",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "TSN wrote that the Canadian men's defending at the 2026 World Cup was admirable for the most part, with some lapses."
+        ],
+        [
+          "s2",
+          "TSN wrote that Canada's men lacked firepower at the 2026 World Cup, and that their attackers wasted many of their chances."
+        ],
+        [
+          "s3",
+          "TSN wrote that Canada's men attacked well for much of the first half against Morocco at the 2026 World Cup but got nothing from it."
+        ]
+      ],
+      "voices": [
+        "writer",
+        "writer",
+        "writer"
+      ]
+    },
+    {
+      "kind": "fact",
+      "id": "men:key.forced_turnovers:rank",
+      "label": "Forced Turnovers, 3rd of 48, 4 matches, without the Qatar match, 2026 World Cup",
+      "url": "https://github.com/Alamyy/Worldcup26/tree/7cc05cdc046f505939bb27f5097e22f9a2cb8a7d/data/csv",
+      "text": "Canada's men, 2026 World Cup: Forced Turnovers averaged 49.25 over 4 matches, 3rd of 48 teams, where 1st is the highest number. Canada v Qatar is left out. Qatar had two players sent off, so the match is left out for both teams.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 49.25,
+          "unit": "count"
+        },
+        {
+          "kind": "rank",
+          "value": 3,
+          "unit": ""
+        },
+        {
+          "kind": "teams",
+          "value": 48,
+          "unit": ""
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "men",
+      "metric_id": "key.forced_turnovers",
+      "standing": [
+        "above"
+      ],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At the 2026 World Cup, Canada's men had 49.25 forced turnovers a match on average over four matches, without the Qatar match."
+        ],
+        [
+          "rank",
+          "At the 2026 World Cup, Canada's men had 49.25 forced turnovers a match on average, 3rd of 48 teams over four matches, without the Qatar match."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "women:key.forced_turnovers:rank",
+      "label": "Forced Turnovers, 1st of 12, 4 matches, Paris 2024",
+      "url": "https://www.fifatrainingcentre.com/en/game/tournaments/olympic-football-tournament/2024/post-match-summary-reports-women.php",
+      "text": "Canada's women, Paris 2024: Forced Turnovers averaged 61.25 over 4 matches, 1st of 12 teams, where 1st is the highest number. These numbers are from Paris 2024, before Casey Stoney, who started in 2025.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 61.25,
+          "unit": "count"
+        },
+        {
+          "kind": "rank",
+          "value": 1,
+          "unit": ""
+        },
+        {
+          "kind": "teams",
+          "value": 12,
+          "unit": ""
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "women",
+      "metric_id": "key.forced_turnovers",
+      "standing": [
+        "above",
+        "highest"
+      ],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At Paris 2024, before Casey Stoney, Canada's women had 61.25 forced turnovers a match on average over four matches."
+        ],
+        [
+          "rank",
+          "At Paris 2024, before Casey Stoney, Canada's women had 61.25 forced turnovers a match on average, 1st of 12 teams over four matches."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "men:key.goals:rank",
+      "label": "Goals, 34th of 48, 4 matches, without the Qatar match, 2026 World Cup",
+      "url": "https://github.com/Alamyy/Worldcup26/tree/7cc05cdc046f505939bb27f5097e22f9a2cb8a7d/data/csv",
+      "text": "Canada's men, 2026 World Cup: Goals averaged 0.75 over 4 matches, 34th of 48 teams, where 1st is the highest number. Canada v Qatar is left out. Qatar had two players sent off, so the match is left out for both teams.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 0.75,
+          "unit": "count"
+        },
+        {
+          "kind": "rank",
+          "value": 34,
+          "unit": ""
+        },
+        {
+          "kind": "teams",
+          "value": 48,
+          "unit": ""
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "men",
+      "metric_id": "key.goals",
+      "standing": [
+        "below"
+      ],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At the 2026 World Cup, Canada's men had 0.75 goals a match on average over four matches, without the Qatar match."
+        ],
+        [
+          "rank",
+          "At the 2026 World Cup, Canada's men had 0.75 goals a match on average, 34th of 48 teams over four matches, without the Qatar match."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "women:key.goals:rank",
+      "label": "Goals, 9th of 12, 4 matches, Paris 2024",
+      "url": "https://www.fifatrainingcentre.com/en/game/tournaments/olympic-football-tournament/2024/post-match-summary-reports-women.php",
+      "text": "Canada's women, Paris 2024: Goals averaged 1.25 over 4 matches, 9th of 12 teams, where 1st is the highest number. These numbers are from Paris 2024, before Casey Stoney, who started in 2025.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 1.25,
+          "unit": "count"
+        },
+        {
+          "kind": "rank",
+          "value": 9,
+          "unit": ""
+        },
+        {
+          "kind": "teams",
+          "value": 12,
+          "unit": ""
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "women",
+      "metric_id": "key.goals",
+      "standing": [
+        "below"
+      ],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At Paris 2024, before Casey Stoney, Canada's women had 1.25 goals a match on average over four matches."
+        ],
+        [
+          "rank",
+          "At Paris 2024, before Casey Stoney, Canada's women had 1.25 goals a match on average, 9th of 12 teams over four matches."
+        ]
+      ],
+      "voices": []
+    }
+  ]
+}

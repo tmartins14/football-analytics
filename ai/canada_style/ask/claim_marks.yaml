@@ -4,10 +4,10 @@
   claim: 'TSN reported that staying compact on the ball is one of Canada Soccer''s principles, under the name optimal width: players spread only as far as the attack needs.'
   supported: null
 - question_id: i1
-  claim: TSN reported that Kenneth Heiner-Møller, Canada Soccer's sporting director, says players should be "as wide as needed, but as narrow as possible" when Canada has the ball.
+  claim: TSN reported that Canada's players should stay compact in possession, to be in position to win the ball back if an attack breaks down.
   supported: null
 - question_id: i1
-  claim: TSN reported that Canada's players should stay compact in possession, to be in position to win the ball back if an attack breaks down.
+  claim: TSN reported that Kenneth Heiner-Møller, Canada Soccer's sporting director, says players should be "as wide as needed, but as narrow as possible" when Canada has the ball.
   supported: null
 - question_id: i2
   claim: TSN reported that Canada Soccer wants its national teams to be fast and aggressive, to play forward and to put opponents under pressure.
@@ -37,13 +37,16 @@
   claim: FIFA says a counter-press can happen anywhere on the pitch, and is typically seen after a team loses the ball in the final third.
   supported: null
 - question_id: e1
-  claim: At the 2026 World Cup, Canada's men spent 7.25% of their time without the ball in a high press on average, 5th of 48 teams over four matches.
+  claim: At the 2026 World Cup, Canada's men spent 7.25% of their time without the ball in a high press on average, 5th of 48 teams over four matches, without the Qatar match.
   supported: null
 - question_id: e2
-  claim: At the 2026 World Cup, Canada's men spent 5.25% of their time without the ball in a low block on average, 48th of 48 teams over four matches.
+  claim: At the 2026 World Cup, Canada's men spent 5.25% of their time without the ball in a low block on average, 48th of 48 teams over four matches, without the Qatar match.
+  supported: null
+- question_id: e3
+  claim: At the 2026 World Cup, Canada's men had 0.75 goals a match on average, 34th of 48 teams over four matches, without the Qatar match.
   supported: null
 - question_id: e4
-  claim: At the 2026 World Cup, Canada's men had 11 corners against Morocco, above their opponents' 1.
+  claim: At the 2026 World Cup, Canada's men had 11 corners against Morocco.
   supported: null
 - question_id: e5
   claim: 'The key moment before Alphonso Davies''s goal against Croatia at the 2022 World Cup, picked by a rule, was Tajon Buchanan''s cross: the biggest swing in Canada''s chance of scoring in the 20 seconds before the goal.'
@@ -54,30 +57,54 @@
 - question_id: e6
   claim: At Paris 2024, before Casey Stoney, Canada's women spent 5% of their time without the ball in a high press on average, 2nd of 12 teams over four matches.
   supported: null
+- question_id: b1
+  claim: At the 2026 World Cup, Canada's men had 0.75 goals a match on average, 34th of 48 teams over four matches, without the Qatar match.
+  supported: null
+- question_id: b1
+  claim: At the 2026 World Cup, Canada's men spent 1.75% of their possession in counter-attacks on average, 14th of 48 teams over four matches, without the Qatar match.
+  supported: null
+- question_id: b1
+  claim: At Paris 2024, before Casey Stoney, Canada's women had 1.25 goals a match on average, 9th of 12 teams over four matches.
+  supported: null
+- question_id: b1
+  claim: At Paris 2024, before Casey Stoney, Canada's women spent 1% of their possession in counter-attacks on average, 7th of 12 teams over four matches.
+  supported: null
 - question_id: b2
-  claim: At the 2026 World Cup, Canada's men spent 7.25% of their time without the ball in a high press on average, 5th of 48 teams over four matches.
+  claim: At the 2026 World Cup, Canada's men spent 7.25% of their time without the ball in a high press on average, 5th of 48 teams over four matches, without the Qatar match.
   supported: null
 - question_id: b2
   claim: 'Jesse Marsch asked Canada''s men to commit to pressing: to keep running and to hound opponents for the whole match.'
   supported: null
 - question_id: b2
-  claim: At the 2026 World Cup, Canada's men spent 13% of their time without the ball in a counter-press on average, 6th of 48 teams over four matches.
+  claim: At the 2026 World Cup, Canada's men spent 13% of their time without the ball in a counter-press on average, 6th of 48 teams over four matches, without the Qatar match.
   supported: null
 - question_id: b2
-  claim: At the 2026 World Cup, Canada's men had 287.85 pressures, scaled to an even share of the ball, on average, 23rd of 48 teams over four matches.
+  claim: At the 2026 World Cup, Canada's men had 287.85 pressures, scaled to an even share of the ball, on average, 23rd of 48 teams over four matches, without the Qatar match.
   supported: null
 - question_id: b3
   claim: Of 8 goals by Canada's men and women with open event data, from 2022 to 2024, 1 started from a corner, 2 from a free kick, 1 from the goalkeeper, 2 from open play and 2 from a throw-in. The sample is small.
   supported: null
 - question_id: b5
-  claim: At the 2026 World Cup, Canada's men spent 7.25% of their time without the ball in a high press on average, 5th of 48 teams over four matches.
+  claim: TSN reported that Canada's men and women can share the same broad principles, though each team will apply them in its own way.
   supported: null
 - question_id: b5
-  claim: At Paris 2024, before Casey Stoney, Canada's women spent 5% of their time without the ball in a high press on average, 2nd of 12 teams over four matches.
+  claim: TSN reported that Canada Soccer wants its national teams to be fast and aggressive, to play forward and to put opponents under pressure.
   supported: null
 - question_id: b5
-  claim: At the 2026 World Cup, Canada's men spent 1.75% of their possession in counter-attacks on average, 14th of 48 teams over four matches.
+  claim: At the 2026 World Cup, Canada's men spent 7.25% of their time without the ball in a high press on average over four matches, without the Qatar match.
   supported: null
 - question_id: b5
-  claim: At Paris 2024, before Casey Stoney, Canada's women spent 1% of their possession in counter-attacks on average, 7th of 12 teams over four matches.
+  claim: At Paris 2024, before Casey Stoney, Canada's women spent 5% of their time without the ball in a high press on average over four matches.
+  supported: null
+- question_id: b6
+  claim: At the 2026 World Cup, Canada's men had 0.75 goals a match on average, 34th of 48 teams over four matches, without the Qatar match.
+  supported: null
+- question_id: b6
+  claim: At the 2026 World Cup, Canada's men had 49.25 forced turnovers a match on average, 3rd of 48 teams over four matches, without the Qatar match.
+  supported: null
+- question_id: b6
+  claim: TSN wrote that Canada's men lacked firepower at the 2026 World Cup, and that their attackers wasted many of their chances.
+  supported: null
+- question_id: b6
+  claim: ESPN reported gaps between the Canadian women's defensive lines when they defend in a 4-1-4-1.
   supported: null
