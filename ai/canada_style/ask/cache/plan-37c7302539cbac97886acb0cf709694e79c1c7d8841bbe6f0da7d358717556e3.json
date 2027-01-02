@@ -1,0 +1,51 @@
+{
+  "question_id": "b7",
+  "question": "Does Canada try to win the ball back straight after losing it?",
+  "lookups": [
+    {
+      "tool": "search_passages",
+      "query": "Canada men counter-press, win the ball back immediately after losing it",
+      "team": "men",
+      "principle": "press",
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "search_passages",
+      "query": "Canada women counter-press, win the ball back immediately after losing it",
+      "team": "women",
+      "principle": "press",
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "rank_metric",
+      "query": null,
+      "team": "men",
+      "principle": null,
+      "metric_id": "phase.out_of_possession.counter_press",
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "rank_metric",
+      "query": null,
+      "team": "women",
+      "principle": null,
+      "metric_id": "phase.out_of_possession.counter_press",
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "rank_metric",
+      "query": null,
+      "team": "men",
+      "principle": null,
+      "metric_id": "pressure.ball_recovery_time_s",
+      "match_id": null,
+      "goal_id": null
+    }
+  ]
+}

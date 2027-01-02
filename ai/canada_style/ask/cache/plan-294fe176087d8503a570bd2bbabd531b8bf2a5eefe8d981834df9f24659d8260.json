@@ -1,0 +1,24 @@
+{
+  "question_id": "e7",
+  "question": "In which match did Canada spend the most time in a high press?",
+  "lookups": [
+    {
+      "tool": "get_metric",
+      "query": null,
+      "team": "men",
+      "principle": null,
+      "metric_id": "phase.out_of_possession.high_press",
+      "match_id": "each",
+      "goal_id": null
+    },
+    {
+      "tool": "get_metric",
+      "query": null,
+      "team": "women",
+      "principle": null,
+      "metric_id": "phase.out_of_possession.high_press",
+      "match_id": "each",
+      "goal_id": null
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "question_id": "r5",
+  "question": "Who will win the 2027 Women's World Cup?",
+  "status": "not_measured",
+  "claims": [],
+  "missing": "This asks for a prediction. The data only describes matches that have been played.",
+  "model": "claude-sonnet-5-6",
+  "cache_key": "9e53347ad3d10d2909d93c42878a24bcec7eab832a776b3fb747f75a2635b9e0",
+  "prompt_versions": [
+    "plan.v3",
+    "draft.v3",
+    "judge.v1"
+  ],
+  "lookups": [
+    {
+      "tool": "list_gaps",
+      "query": null,
+      "team": null,
+      "principle": null,
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    }
+  ],
+  "tool_errors": [],
+  "attempts": [
+    {
+      "status": "not_measured",
+      "claims": [],
+      "missing": "prediction"
+    }
+  ],
+  "evidence": []
+}

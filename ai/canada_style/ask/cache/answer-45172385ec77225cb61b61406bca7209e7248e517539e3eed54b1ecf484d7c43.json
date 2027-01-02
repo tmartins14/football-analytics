@@ -1,0 +1,431 @@
+{
+  "question_id": "e7",
+  "question": "In which match did Canada spend the most time in a high press?",
+  "status": "answered",
+  "claims": [
+    {
+      "text": "At the 2026 World Cup, Canada's men spent 10% of their time without the ball in a high press against Switzerland, their highest in the four matches that count, without the Qatar match.",
+      "evidence_ids": [
+        "men:phase.out_of_possession.high_press:2026-M051-SUI-CAN"
+      ]
+    },
+    {
+      "text": "At Paris 2024, before Casey Stoney, Canada's women spent 7% of their time without the ball in a high press against Colombia, their highest in the four matches that count.",
+      "evidence_ids": [
+        "women:phase.out_of_possession.high_press:134623"
+      ]
+    }
+  ],
+  "missing": null,
+  "model": "claude-sonnet-5-6",
+  "cache_key": "45172385ec77225cb61b61406bca7209e7248e517539e3eed54b1ecf484d7c43",
+  "prompt_versions": [
+    "plan.v3",
+    "draft.v3",
+    "judge.v1"
+  ],
+  "lookups": [
+    {
+      "tool": "get_metric",
+      "query": null,
+      "team": "men",
+      "principle": null,
+      "metric_id": "phase.out_of_possession.high_press",
+      "match_id": "each",
+      "goal_id": null
+    },
+    {
+      "tool": "get_metric",
+      "query": null,
+      "team": "women",
+      "principle": null,
+      "metric_id": "phase.out_of_possession.high_press",
+      "match_id": "each",
+      "goal_id": null
+    }
+  ],
+  "tool_errors": [],
+  "attempts": [
+    {
+      "status": "answered",
+      "claims": [
+        {
+          "main": true,
+          "evidence_id": "men:phase.out_of_possession.high_press:2026-M051-SUI-CAN",
+          "sentence": "highest",
+          "text": "At the 2026 World Cup, Canada's men spent 10% of their time without the ball in a high press against Switzerland, their highest in the four matches that count, without the Qatar match.",
+          "problems": []
+        },
+        {
+          "main": false,
+          "evidence_id": "women:phase.out_of_possession.high_press:134623",
+          "sentence": "highest",
+          "text": "At Paris 2024, before Casey Stoney, Canada's women spent 7% of their time without the ball in a high press against Colombia, their highest in the four matches that count.",
+          "problems": []
+        }
+      ],
+      "missing": null
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "fact",
+      "id": "men:phase.out_of_possession.high_press:2026-M003-CAN-BIH",
+      "label": "High Press, Canada v Bosnia and Herzegovina, 2026 World Cup",
+      "url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M03-CAN-V-BIH-V2.pdf",
+      "text": "Canada's men, 2026 World Cup, Canada v Bosnia and Herzegovina: High Press: 6% for Canada and 2% for the opponent. This is a share of the time without the ball.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 6.0,
+          "unit": "%"
+        },
+        {
+          "kind": "value",
+          "value": 2.0,
+          "unit": "%"
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "men",
+      "metric_id": "phase.out_of_possession.high_press",
+      "standing": [
+        "above"
+      ],
+      "opponent": "Bosnia and Herzegovina",
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At the 2026 World Cup, Canada's men spent 6% of their time without the ball in a high press against Bosnia and Herzegovina."
+        ],
+        [
+          "against_opponents",
+          "At the 2026 World Cup, Canada's men spent 6% of their time without the ball in a high press against Bosnia and Herzegovina, above their opponents' 2%."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "men:phase.out_of_possession.high_press:2026-M051-SUI-CAN",
+      "label": "High Press, Switzerland v Canada, 2026 World Cup",
+      "url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M51-SUI-V-CAN.pdf",
+      "text": "Canada's men, 2026 World Cup, Switzerland v Canada: High Press: 10% for Canada and 3% for the opponent. That was Canada's highest in the 4 matches that count, without the Qatar match. This is a share of the time without the ball.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 10.0,
+          "unit": "%"
+        },
+        {
+          "kind": "value",
+          "value": 3.0,
+          "unit": "%"
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "men",
+      "metric_id": "phase.out_of_possession.high_press",
+      "standing": [
+        "above",
+        "highest"
+      ],
+      "opponent": "Switzerland",
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At the 2026 World Cup, Canada's men spent 10% of their time without the ball in a high press against Switzerland."
+        ],
+        [
+          "against_opponents",
+          "At the 2026 World Cup, Canada's men spent 10% of their time without the ball in a high press against Switzerland, above their opponents' 3%."
+        ],
+        [
+          "highest",
+          "At the 2026 World Cup, Canada's men spent 10% of their time without the ball in a high press against Switzerland, their highest in the four matches that count, without the Qatar match."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "men:phase.out_of_possession.high_press:2026-M073-RSA-CAN",
+      "label": "High Press, South Africa v Canada, 2026 World Cup",
+      "url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M73-RSA-V-CAN.pdf",
+      "text": "Canada's men, 2026 World Cup, South Africa v Canada: High Press: 7% for Canada and 2% for the opponent. This is a share of the time without the ball.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 7.0,
+          "unit": "%"
+        },
+        {
+          "kind": "value",
+          "value": 2.0,
+          "unit": "%"
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "men",
+      "metric_id": "phase.out_of_possession.high_press",
+      "standing": [
+        "above"
+      ],
+      "opponent": "South Africa",
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At the 2026 World Cup, Canada's men spent 7% of their time without the ball in a high press against South Africa."
+        ],
+        [
+          "against_opponents",
+          "At the 2026 World Cup, Canada's men spent 7% of their time without the ball in a high press against South Africa, above their opponents' 2%."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "men:phase.out_of_possession.high_press:2026-M090-CAN-MAR",
+      "label": "High Press, Canada v Morocco, 2026 World Cup",
+      "url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M90-CAN-V-MAR.pdf",
+      "text": "Canada's men, 2026 World Cup, Canada v Morocco: High Press: 6% for Canada and 4% for the opponent. This is a share of the time without the ball.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 6.0,
+          "unit": "%"
+        },
+        {
+          "kind": "value",
+          "value": 4.0,
+          "unit": "%"
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "men",
+      "metric_id": "phase.out_of_possession.high_press",
+      "standing": [
+        "above"
+      ],
+      "opponent": "Morocco",
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At the 2026 World Cup, Canada's men spent 6% of their time without the ball in a high press against Morocco."
+        ],
+        [
+          "against_opponents",
+          "At the 2026 World Cup, Canada's men spent 6% of their time without the ball in a high press against Morocco, above their opponents' 4%."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "women:phase.out_of_possession.high_press:134619",
+      "label": "High Press, Canada v New Zealand, Paris 2024",
+      "url": "https://www.fifatrainingcentre.com/media/native/tournaments/olympic-football-tournament/report_134619.pdf#page=4",
+      "text": "Canada's women, Paris 2024, Canada v New Zealand: High Press: 6% for Canada and 0% for the opponent. This is a share of the time without the ball. These numbers are from Paris 2024, before Casey Stoney, who started in 2025.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 6.0,
+          "unit": "%"
+        },
+        {
+          "kind": "value",
+          "value": 0.0,
+          "unit": "%"
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "women",
+      "metric_id": "phase.out_of_possession.high_press",
+      "standing": [
+        "above"
+      ],
+      "opponent": "New Zealand",
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At Paris 2024, before Casey Stoney, Canada's women spent 6% of their time without the ball in a high press against New Zealand."
+        ],
+        [
+          "against_opponents",
+          "At Paris 2024, before Casey Stoney, Canada's women spent 6% of their time without the ball in a high press against New Zealand, above their opponents' 0%."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "women:phase.out_of_possession.high_press:134621",
+      "label": "High Press, France v Canada, Paris 2024",
+      "url": "https://www.fifatrainingcentre.com/media/native/tournaments/olympic-football-tournament/report_134621.pdf#page=4",
+      "text": "Canada's women, Paris 2024, France v Canada: High Press: 4% for Canada and 3% for the opponent. This is a share of the time without the ball. These numbers are from Paris 2024, before Casey Stoney, who started in 2025.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 4.0,
+          "unit": "%"
+        },
+        {
+          "kind": "value",
+          "value": 3.0,
+          "unit": "%"
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "women",
+      "metric_id": "phase.out_of_possession.high_press",
+      "standing": [
+        "above"
+      ],
+      "opponent": "France",
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At Paris 2024, before Casey Stoney, Canada's women spent 4% of their time without the ball in a high press against France."
+        ],
+        [
+          "against_opponents",
+          "At Paris 2024, before Casey Stoney, Canada's women spent 4% of their time without the ball in a high press against France, above their opponents' 3%."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "women:phase.out_of_possession.high_press:134623",
+      "label": "High Press, Colombia v Canada, Paris 2024",
+      "url": "https://www.fifatrainingcentre.com/media/native/tournaments/olympic-football-tournament/report_134623.pdf#page=4",
+      "text": "Canada's women, Paris 2024, Colombia v Canada: High Press: 7% for Canada and 2% for the opponent. That was Canada's highest in the 4 matches that count. This is a share of the time without the ball. These numbers are from Paris 2024, before Casey Stoney, who started in 2025.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 7.0,
+          "unit": "%"
+        },
+        {
+          "kind": "value",
+          "value": 2.0,
+          "unit": "%"
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "women",
+      "metric_id": "phase.out_of_possession.high_press",
+      "standing": [
+        "above",
+        "highest"
+      ],
+      "opponent": "Colombia",
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At Paris 2024, before Casey Stoney, Canada's women spent 7% of their time without the ball in a high press against Colombia."
+        ],
+        [
+          "against_opponents",
+          "At Paris 2024, before Casey Stoney, Canada's women spent 7% of their time without the ball in a high press against Colombia, above their opponents' 2%."
+        ],
+        [
+          "highest",
+          "At Paris 2024, before Casey Stoney, Canada's women spent 7% of their time without the ball in a high press against Colombia, their highest in the four matches that count."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "women:phase.out_of_possession.high_press:134639",
+      "label": "High Press, Canada v Germany, Paris 2024",
+      "url": "https://www.fifatrainingcentre.com/media/native/tournaments/olympic-football-tournament/report_134639.pdf#page=4",
+      "text": "Canada's women, Paris 2024, Canada v Germany: High Press: 3% for Canada and 2% for the opponent. That was Canada's lowest in the 4 matches that count. This is a share of the time without the ball. These numbers are from Paris 2024, before Casey Stoney, who started in 2025.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 3.0,
+          "unit": "%"
+        },
+        {
+          "kind": "value",
+          "value": 2.0,
+          "unit": "%"
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "women",
+      "metric_id": "phase.out_of_possession.high_press",
+      "standing": [
+        "above",
+        "lowest"
+      ],
+      "opponent": "Germany",
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At Paris 2024, before Casey Stoney, Canada's women spent 3% of their time without the ball in a high press against Germany."
+        ],
+        [
+          "against_opponents",
+          "At Paris 2024, before Casey Stoney, Canada's women spent 3% of their time without the ball in a high press against Germany, above their opponents' 2%."
+        ],
+        [
+          "lowest",
+          "At Paris 2024, before Casey Stoney, Canada's women spent 3% of their time without the ball in a high press against Germany, their lowest in the four matches that count."
+        ]
+      ],
+      "voices": []
+    }
+  ]
+}

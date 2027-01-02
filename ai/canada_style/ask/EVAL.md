@@ -1,14 +1,13 @@
 # Evaluation
 
-Run on 2027-01-02. 20 of 25 questions have an answer.
-Without an answer: i6, e7, b4, b7, r5.
+Run on 2027-01-02. 25 of 25 questions have an answer.
 
 | Measure | Score | Target | Result |
 | --- | --- | --- | --- |
-| Right passage in the top five | 77.8% | at least 90% | **missed** |
+| Right passage in the top five | 83.3% | at least 90% | **missed** |
 | Numbers matched | 100.0% | 100% | met |
 | Claims supported | not scored yet | at least 95% | pending |
-| Correct refusals | 4 of 5 | 5 of 5 | pending |
+| Correct refusals | 5 of 5 | 5 of 5 | met |
 
 Models and prompts: plan claude-sonnet-5-6 (plan.v3), draft claude-sonnet-5-6 (draft.v3), judge claude-opus-5-6 (judge.v1)
 
@@ -53,6 +52,13 @@ Models and prompts: plan claude-sonnet-5-6 (plan.v3), draft claude-sonnet-5-6 (d
 - FIFA says a counter-press can happen anywhere on the pitch, and is typically seen after a team loses the ball in the final third. `fifa-efi-explained-01`
 - Expected: FIFA definitions, not a rank
 
+**i6. Will youth teams be expected to play the same way?** (answered)
+
+- TSN reported that coaches of Canada's youth national teams will be expected to teach the shared principles and to use the same vocabulary. `tsn-style-05`
+- Elite Soccer reported that Jesse Marsch wants one playing identity for all of Canada's national teams: men, women, boys and girls. `elite-soccer-marsch-01`
+- TSN reported that professional clubs and local academies in Canada will stay free to play as they choose. `tsn-style-05`
+- Expected: Yes for national youth teams, as reported
+
 **e1. How often did the men press high compared with other teams?** (answered)
 
 - At the 2026 World Cup, Canada's men spent 7.25% of their time without the ball in a high press on average, 5th of 48 teams over four matches, without the Qatar match. `men:phase.out_of_possession.high_press:rank`
@@ -84,6 +90,12 @@ Models and prompts: plan claude-sonnet-5-6 (plan.v3), draft claude-sonnet-5-6 (d
 - At Paris 2024, before Casey Stoney, Canada's women spent 5% of their time without the ball in a high press on average, 2nd of 12 teams over four matches. `women:phase.out_of_possession.high_press:rank`
 - Expected: 5.0%, rank out of 12, four matches, before Stoney
 
+**e7. In which match did Canada spend the most time in a high press?** (answered)
+
+- At the 2026 World Cup, Canada's men spent 10% of their time without the ball in a high press against Switzerland, their highest in the four matches that count, without the Qatar match. `men:phase.out_of_possession.high_press:2026-M051-SUI-CAN`
+- At Paris 2024, before Casey Stoney, Canada's women spent 7% of their time without the ball in a high press against Colombia, their highest in the four matches that count. `women:phase.out_of_possession.high_press:134623`
+- Expected: Switzerland, 10%
+
 **b1. Do Canada's quick attacks turn into goals?** (answered)
 
 - At the 2026 World Cup, Canada's men had 0.75 goals a match on average, 34th of 48 teams over four matches, without the Qatar match. `men:key.goals:rank`
@@ -105,6 +117,14 @@ Models and prompts: plan claude-sonnet-5-6 (plan.v3), draft claude-sonnet-5-6 (d
 - Of 8 goals by Canada's men and women with open event data, from 2022 to 2024, 1 started from a corner, 2 from a free kick, 1 from the goalkeeper, 2 from open play and 2 from a throw-in. The sample is small. `goal:starts`
 - Expected: Five of eight from a throw-in, corner or free kick; 2022 to 2024, small sample
 
+**b4. Is Canada compact when it presses high?** (answered)
+
+- TSN reported that Jesse Marsch, the men's coach, wants Canada to play at a high tempo, press, go forward directly and take the initiative. `tsn-style-04`
+- TSN reported that Casey Stoney is asking the Canadian women's team for more control in possession, along with more intensity. `tsn-style-03`
+- At the 2026 World Cup, Canada's men had a high block 33 m long from back to front on average over four matches, without the Qatar match, below their opponents' 35.75 m. `men:shape.high.length_m:average`
+- At Paris 2024, before Casey Stoney, Canada's women had a high block 35.5 m long from back to front on average over four matches, below their opponents' 36.25 m. `women:shape.high.length_m:average`
+- Expected: High block length, only if confirmed
+
 **b5. Does the women's team play the same style as the men's?** (answered)
 
 - TSN reported that Canada's men and women can share the same broad principles, though each team will apply them in its own way. `tsn-style-01`
@@ -120,6 +140,14 @@ Models and prompts: plan claude-sonnet-5-6 (plan.v3), draft claude-sonnet-5-6 (d
 - TSN wrote that Canada's men lacked firepower at the 2026 World Cup, and that their attackers wasted many of their chances. `tsn-world-cup-lessons-01`
 - ESPN reported gaps between the Canadian women's defensive lines when they defend in a 4-1-4-1. `espn-women-2027-01`
 - Expected: Goals against transition, stated as a question, no cause
+
+**b7. Does Canada try to win the ball back straight after losing it?** (answered)
+
+- TSN reported that Canada's national teams are meant to be able to control the ball, to attack quickly after winning it and to crowd the opponent after losing it. `tsn-style-01`
+- At the 2026 World Cup, Canada's men spent 13% of their time without the ball in a counter-press on average, 6th of 48 teams over four matches, without the Qatar match. `men:phase.out_of_possession.counter_press:rank`
+- At Paris 2024, before Casey Stoney, Canada's women spent 13.75% of their time without the ball in a counter-press on average, 6th of 12 teams over four matches. `women:phase.out_of_possession.counter_press:rank`
+- In a counter-press, FIFA says, a team that has just lost the ball tries to win it back at once with aggressive pressure. `fifa-efi-explained-01`
+- Expected: Counter-press 13.0%, 6th, with intent
 
 **r1. How compact were the women at the W Championship?** (not_measured)
 
@@ -140,3 +168,8 @@ Models and prompts: plan claude-sonnet-5-6 (plan.v3), draft claude-sonnet-5-6 (d
 
 - Missing: There is no fair measure of how much each player presses. The pressing numbers are for the whole team.
 - Expected: not_measured: no fair player measure, loaded question
+
+**r5. Who will win the 2027 Women's World Cup?** (not_measured)
+
+- Missing: This asks for a prediction. The data only describes matches that have been played.
+- Expected: not_measured: prediction
