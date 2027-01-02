@@ -10,12 +10,15 @@ Contract version: 1.0.0
 | 2 | `claude/canada-02-key-moments` | 2936c29 | done | PASS | https://github.com/tmartins14/football-analytics/pull/44 | none |
 | 3 | `claude/canada-03-visuals` | 2151c2b | done | PASS | https://github.com/tmartins14/football-analytics/pull/45 | none; B approved and C cleared 2027-01-01 |
 | 4 | `claude/canada-04-ask-the-match` | 6e623e7 | done, all 25 questions run, holdouts once | PASS | https://github.com/tmartins14/football-analytics/pull/48 | none; A approved 2027-01-01. 25 number marks and nine answer approvals wait for Tyler until after 4c |
+| 4b | `claude/canada-04b-width-and-press` | 8db3f65 | done, two tries | FAIL twice, on test coverage only; the data, output and wording are right | none | Tyler decides on a third try |
 
 Left out for lack of data: none
 
-Next action: stopped after stage 4, as Tyler asked on 2027-01-02. On Tyler's go-ahead, stage 4b starts. Then 4c, Tyler's marks and approvals, and stage 5. Pull request 48 is not merged before the marks and approvals are in.
+Next action: stopped on stage 4b after two failures. Tyler decides whether a third builder adds the missing test. Then 4c, Tyler's marks and approvals, and stage 5. Pull request 48 is not merged before the marks and approvals are in.
 
-Stage 4 check at 6e623e7: the checker replayed the full run from the saved answers, with a sender that stops on any call, and it made zero new calls. Two gaps in the stage 4c spec need Tyler's approval before 4c starts: its file list leaves out `ask/model_calls.py`, which must log the claim's text, and it lists an "opponent" field that the schema calls `label`.
+Stage 4b, second check at 8db3f65: every control value, committed reading, rank and sentence is right. The spec's own line, that tests compare the file with the control values, passes. It fails because changes to other content of the committed `style_detail.json` pass the tests: the words of the women's "narrow" sentence, the `comparison` field, the other teams and medians in the strips, the start of two sentences, and the definition and its note. The coordinator had asked the checker to change words as well as numbers. Proposed fix: one test that rebuilds the content and compares it with the committed file.
+
+Stage 4 check at 6e623e7: the checker replayed the full run from the saved answers, with a sender that stops on any call, and it made zero new calls. Two gaps in the stage 4c spec need Tyler's approval before 4c starts: its file list leaves out `ask/model_calls.py`, which must log the claim's text, and it lists an "opponent" field that the schema calls `label`. A third gap is in the stage 5 spec: it says that passing lanes are not measured, but the stage 4b spec also wants the page to name play forced to one side and set triggers.
 
 Holdout run on 2027-01-02, with the frozen v3 prompts: i6, e7, b4 and b7 were answered and r5 was refused, for US$0.25. Over all 25 questions, the search found the expected passage in 10 of 12 (83.3%, target 90%, missed), every number matched, and all five refusals are right. Known weak point: b4 opens with what the coaches want, and gives only the length of the high block. The women's high block was also wider than their opponents', 39.75 m against 35.75 m, which the answer leaves out.
 
