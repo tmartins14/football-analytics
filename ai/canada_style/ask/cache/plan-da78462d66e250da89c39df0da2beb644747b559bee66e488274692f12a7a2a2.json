@@ -1,0 +1,15 @@
+{
+  "question_id": "e3",
+  "question": "How many goals did the men score per match without the Qatar game?",
+  "lookups": [
+    {
+      "tool": "get_metric",
+      "query": null,
+      "team": "men",
+      "principle": null,
+      "metric_id": "key.goals",
+      "match_id": "each",
+      "goal_id": null
+    }
+  ]
+}

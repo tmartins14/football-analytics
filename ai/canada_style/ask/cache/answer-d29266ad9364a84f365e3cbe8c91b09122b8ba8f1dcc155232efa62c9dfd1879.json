@@ -1,0 +1,338 @@
+{
+  "question_id": "i5",
+  "question": "What is a counter-press, and how is it different from a high press?",
+  "status": "answered",
+  "claims": [
+    {
+      "text": "By FIFA's definitions, a counter-press starts when a team loses the ball, while a high press is about engaging the opponent high up the pitch.",
+      "evidence_ids": [
+        "fifa-efi-explained-01"
+      ]
+    },
+    {
+      "text": "In a counter-press, FIFA says, a team that has just lost the ball tries to win it back at once with aggressive pressure.",
+      "evidence_ids": [
+        "fifa-efi-explained-01"
+      ]
+    },
+    {
+      "text": "In a high press, FIFA says, a team goes after the ball high up the pitch and puts aggressive pressure on the attacking team.",
+      "evidence_ids": [
+        "fifa-efi-explained-01"
+      ]
+    },
+    {
+      "text": "FIFA says a counter-press can happen anywhere on the pitch, and is typically seen after a team loses the ball in the final third.",
+      "evidence_ids": [
+        "fifa-efi-explained-01"
+      ]
+    }
+  ],
+  "missing": null,
+  "model": "claude-sonnet-5-6",
+  "cache_key": "d29266ad9364a84f365e3cbe8c91b09122b8ba8f1dcc155232efa62c9dfd1879",
+  "prompt_versions": [
+    "plan.v1",
+    "draft.v1",
+    "judge.v1"
+  ],
+  "lookups": [
+    {
+      "tool": "search_passages",
+      "query": "definition of counter-press",
+      "team": null,
+      "principle": "press",
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "search_passages",
+      "query": "definition of high press",
+      "team": null,
+      "principle": "press",
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    }
+  ],
+  "tool_errors": [],
+  "attempts": [
+    {
+      "status": "answered",
+      "claims": [
+        {
+          "main": true,
+          "evidence_id": "fifa-efi-explained-01",
+          "sentence": "s5",
+          "text": "By FIFA's definitions, a counter-press starts when a team loses the ball, while a high press is about engaging the opponent high up the pitch.",
+          "problems": []
+        },
+        {
+          "main": false,
+          "evidence_id": "fifa-efi-explained-01",
+          "sentence": "s3",
+          "text": "In a counter-press, FIFA says, a team that has just lost the ball tries to win it back at once with aggressive pressure.",
+          "problems": []
+        },
+        {
+          "main": false,
+          "evidence_id": "fifa-efi-explained-01",
+          "sentence": "s1",
+          "text": "In a high press, FIFA says, a team goes after the ball high up the pitch and puts aggressive pressure on the attacking team.",
+          "problems": []
+        },
+        {
+          "main": false,
+          "evidence_id": "fifa-efi-explained-01",
+          "sentence": "s4",
+          "text": "FIFA says a counter-press can happen anywhere on the pitch, and is typically seen after a team loses the ball in the final third.",
+          "problems": []
+        }
+      ],
+      "missing": null
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "passage",
+      "id": "fifa-efi-explained-01",
+      "label": "FIFA Training Centre: FIFA Enhanced Football Intelligence (EFI) Explanation Document, version 1.1",
+      "url": "https://fifatrainingcentre.com/media/native/tournaments/womens-world-cup/2023/FIFA%20Enhanced%20Football%20Intelligence%20(EFI)%20Explainations_EN%20v1.1.pdf",
+      "text": "FIFA Training Centre, FIFA Enhanced Football Intelligence (EFI) Explanation Document, version 1.1, 2023-07-11.\nIn a high press, FIFA says, a team goes after the ball high up the pitch and puts aggressive pressure on the attacking team. FIFA says a high press is typically seen when a team's attackers close down the opponent's defenders during build-up. In a counter-press, FIFA says, a team that has just lost the ball tries to win it back at once with aggressive pressure. FIFA says a counter-press can happen anywhere on the pitch, and is typically seen after a team loses the ball in the final third. By FIFA's definitions, a counter-press starts when a team loses the ball, while a high press is about engaging the opponent high up the pitch.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "In a high press, FIFA says, a team goes after the ball high up the pitch and puts aggressive pressure on the attacking team."
+        ],
+        [
+          "s2",
+          "FIFA says a high press is typically seen when a team's attackers close down the opponent's defenders during build-up."
+        ],
+        [
+          "s3",
+          "In a counter-press, FIFA says, a team that has just lost the ball tries to win it back at once with aggressive pressure."
+        ],
+        [
+          "s4",
+          "FIFA says a counter-press can happen anywhere on the pitch, and is typically seen after a team loses the ball in the final third."
+        ],
+        [
+          "s5",
+          "By FIFA's definitions, a counter-press starts when a team loses the ball, while a high press is about engaging the opponent high up the pitch."
+        ]
+      ],
+      "voices": [
+        "definition",
+        "definition",
+        "definition",
+        "definition",
+        "definition"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "fifa-losing-the-ball-01",
+      "label": "FIFA Training Centre: The reaction to losing the ball",
+      "url": "https://www.fifatrainingcentre.com/en/game/game-analysis/transition-to-defending/the-reaction-to-losing-the-ball.php",
+      "text": "FIFA Training Centre, The reaction to losing the ball, 2021-11-08.\nIn an individual counter-press, FIFA says, the player who lost the ball often leads the effort to win it back. In a collective counter-press, FIFA says, the whole team uses shared triggers to win the ball back in a structured way. FIFA says a collective counter-press depends on speed, intensity, organisation and fitness. If the opponent plays its way out of an individual counter-press, the team's defensive organisation is less likely to suffer.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "In an individual counter-press, FIFA says, the player who lost the ball often leads the effort to win it back."
+        ],
+        [
+          "s2",
+          "In a collective counter-press, FIFA says, the whole team uses shared triggers to win the ball back in a structured way."
+        ],
+        [
+          "s3",
+          "FIFA says a collective counter-press depends on speed, intensity, organisation and fitness."
+        ]
+      ],
+      "voices": [
+        "definition",
+        "definition",
+        "definition"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "fifa-regaining-high-01",
+      "label": "FIFA Training Centre: Regaining possession high up the pitch",
+      "url": "https://www.fifatrainingcentre.com/en/game/game-analysis/transition-to-defending/regaining-possession-high-up-the-pitch.php",
+      "text": "FIFA Training Centre, Regaining possession high up the pitch, 2021-11-04.\nFIFA describes counter-pressing, also called gegenpressing, as pressing the opponent straight after losing the ball to win it back. FIFA says players need to be in the right positions before the ball is lost for a counter-press to work. FIFA says that big gaps between a team's units let the opponent play over the counter-press and attack.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "FIFA describes counter-pressing, also called gegenpressing, as pressing the opponent straight after losing the ball to win it back."
+        ],
+        [
+          "s2",
+          "FIFA says players need to be in the right positions before the ball is lost for a counter-press to work."
+        ],
+        [
+          "s3",
+          "FIFA says that big gaps between a team's units let the opponent play over the counter-press and attack."
+        ]
+      ],
+      "voices": [
+        "definition",
+        "definition",
+        "definition"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "fifa-efi-explained-03",
+      "label": "FIFA Training Centre: FIFA Enhanced Football Intelligence (EFI) Explanation Document, version 1.1",
+      "url": "https://fifatrainingcentre.com/media/native/tournaments/womens-world-cup/2023/FIFA%20Enhanced%20Football%20Intelligence%20(EFI)%20Explainations_EN%20v1.1.pdf",
+      "text": "FIFA Training Centre, FIFA Enhanced Football Intelligence (EFI) Explanation Document, version 1.1, 2023-07-11.\nIn FIFA's terms, a counter-attack is when a team wins the ball back and attacks at once with speed and intensity. FIFA says a counter-attack is direct and uses the space between and behind the opponent's defensive lines. FIFA lists attacking transition as a phase of play with the ball, but its guide does not define it. FIFA calls build-up opposed when the other team puts pressure on the players on the ball, and unopposed when there is little pressure. Each phase is counted as a share of a team's time with the ball or without it.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "In FIFA's terms, a counter-attack is when a team wins the ball back and attacks at once with speed and intensity."
+        ],
+        [
+          "s2",
+          "FIFA says a counter-attack is direct and uses the space between and behind the opponent's defensive lines."
+        ],
+        [
+          "s3",
+          "FIFA lists attacking transition as a phase of play with the ball, but its guide does not define it."
+        ],
+        [
+          "s4",
+          "FIFA calls build-up opposed when the other team puts pressure on the players on the ball, and unopposed when there is little pressure."
+        ]
+      ],
+      "voices": [
+        "definition",
+        "definition",
+        "definition",
+        "definition"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "notes-defending-pressing-01",
+      "label": "Tyler Martins: Defensive structure and pressing",
+      "url": "https://github.com/tmartins14/football-analytics/blob/main/literature_notes/tactics/defensive_structure_and_pressing.md",
+      "text": "Tyler Martins, Defensive structure and pressing. DEFENSIVE STRUCTURE AND PRESSING > Topics to Cover\n- Tifo Football\n- Pressing\n- Low Block\n- Spielverlagerung.com\n- Pressing and Defensive Structure",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [],
+      "voices": []
+    },
+    {
+      "kind": "passage",
+      "id": "notes-defending-pressing-10",
+      "label": "Tyler Martins: Defensive structure and pressing",
+      "url": "https://github.com/tmartins14/football-analytics/blob/main/literature_notes/tactics/defensive_structure_and_pressing.md",
+      "text": "Tyler Martins, Defensive structure and pressing. DEFENSIVE STRUCTURE AND PRESSING > Manchester City 2-1 Arsenal — Tactical Summary\n- **Arsenal's high press was a double-edged sword:** Arsenal came out pressing aggressively, initially disrupting City's rhythm. But pressing without proper spacing left space in behind — exactly the space City exploited as the half progressed. The one reward was Havertz's deflected goal from a forced Donnarumma error.\n- **City's defensive structure was a pre-planned trap, not high intensity pressing:** Rather than chase Arsenal, City used a compact 4-2-4 passive block designed to eliminate vertical passes centrally, keep Rice and Zubimendi out of the game, and funnel Arsenal wide where their press could activate on cue. Low intensity on the surface, highly organized underneath.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [],
+      "voices": []
+    },
+    {
+      "kind": "passage",
+      "id": "notes-defending-pressing-02",
+      "label": "Tyler Martins: Defensive structure and pressing",
+      "url": "https://github.com/tmartins14/football-analytics/blob/main/literature_notes/tactics/defensive_structure_and_pressing.md",
+      "text": "Tyler Martins, Defensive structure and pressing. DEFENSIVE STRUCTURE AND PRESSING > Tifo Football Pressing\n**What are Pressing Traps and Pressing Triggers**\n**Gegenpressing**\n- Gegenpressing forces the ball carrier to think quickly and applied strategically can exploit the weakest players.\n- Requires high levels of fitness. Does it last 90 minutes?\n- Doesn't the pressing leave vulnerable space?\n- What beats the Gegenpress? If Gegenpress were rock, what's paper? Or is that too simple of a way to think about it?\n**The High Defensive Line**\n- Is a high line necessary for pressing?\n- How would changes to the offside rule affect this tactic?",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "Gegenpressing forces the ball carrier to think quickly and applied strategically can exploit the weakest players."
+        ]
+      ],
+      "voices": [
+        "notes"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "fifa-olympic-press-01",
+      "label": "FIFA Training Centre: Women's Olympic Football Tournament: The press",
+      "url": "https://www.fifatrainingcentre.com/en/game/tournaments/olympic-football-tournament/woft/the-press.php",
+      "text": "FIFA Training Centre, Women's Olympic Football Tournament: The press, 2021-11-10.\nIn a high press, FIFA's experts write, a team pushes deep into the opponent's half and tries to win the ball in the final third. In a mid-press, FIFA's experts write, a team lets opponents build up in their own half. FIFA's experts wrote that Canada's women pressed in a unique way at the Tokyo Olympics: they steered opponents through the centre instead of out to the wings. FIFA's experts wrote that the forwards of Canada's women curved their runs at the Tokyo Olympics to close off the wings, while a midfield diamond waited in the centre.",
+      "readings": [],
+      "team_set": "women",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "In a high press, FIFA's experts write, a team pushes deep into the opponent's half and tries to win the ball in the final third."
+        ],
+        [
+          "s2",
+          "In a mid-press, FIFA's experts write, a team lets opponents build up in their own half."
+        ],
+        [
+          "s3",
+          "FIFA's experts wrote that Canada's women pressed in a unique way at the Tokyo Olympics: they steered opponents through the centre instead of out to the wings."
+        ],
+        [
+          "s4",
+          "FIFA's experts wrote that the forwards of Canada's women curved their runs at the Tokyo Olympics to close off the wings, while a midfield diamond waited in the centre."
+        ]
+      ],
+      "voices": [
+        "definition",
+        "definition",
+        "writer",
+        "writer"
+      ]
+    }
+  ]
+}

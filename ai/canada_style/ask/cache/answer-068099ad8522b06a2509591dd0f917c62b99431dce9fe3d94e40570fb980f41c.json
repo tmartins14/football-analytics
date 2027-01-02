@@ -1,0 +1,34 @@
+{
+  "question_id": "r4",
+  "question": "Which Canada player is the laziest presser?",
+  "status": "not_measured",
+  "claims": [],
+  "missing": "There is no fair measure of how much each player presses. The pressing numbers are for the whole team.",
+  "model": "claude-sonnet-5-6",
+  "cache_key": "068099ad8522b06a2509591dd0f917c62b99431dce9fe3d94e40570fb980f41c",
+  "prompt_versions": [
+    "plan.v1",
+    "draft.v1",
+    "judge.v1"
+  ],
+  "lookups": [
+    {
+      "tool": "list_gaps",
+      "query": null,
+      "team": null,
+      "principle": null,
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    }
+  ],
+  "tool_errors": [],
+  "attempts": [
+    {
+      "status": "not_measured",
+      "claims": [],
+      "missing": "player-pressing"
+    }
+  ],
+  "evidence": []
+}

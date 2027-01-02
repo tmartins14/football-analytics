@@ -1,0 +1,315 @@
+{
+  "question_id": "e6",
+  "question": "How often did the women press high at Paris 2024?",
+  "status": "answered",
+  "claims": [
+    {
+      "text": "At Paris 2024, before Casey Stoney, Canada's women spent 5% of their time without the ball in a high press on average, 2nd of 12 teams over four matches.",
+      "evidence_ids": [
+        "women:phase.out_of_possession.high_press:rank"
+      ]
+    },
+    {
+      "text": "At Paris 2024, before Casey Stoney, Canada's women spent 7% of their time without the ball in a high press against Colombia, their highest in the four matches that count.",
+      "evidence_ids": [
+        "women:phase.out_of_possession.high_press:134623"
+      ]
+    },
+    {
+      "text": "At Paris 2024, before Casey Stoney, Canada's women spent 3% of their time without the ball in a high press against Germany, their lowest in the four matches that count.",
+      "evidence_ids": [
+        "women:phase.out_of_possession.high_press:134639"
+      ]
+    }
+  ],
+  "missing": null,
+  "model": "claude-sonnet-5-6",
+  "cache_key": "f0a23f00864ab9c0eff4486e7ec133ddb44346009114c106c804d981aa2eae07",
+  "prompt_versions": [
+    "plan.v1",
+    "draft.v1",
+    "judge.v1"
+  ],
+  "lookups": [
+    {
+      "tool": "rank_metric",
+      "query": null,
+      "team": "women",
+      "principle": null,
+      "metric_id": "phase.out_of_possession.high_press",
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "get_metric",
+      "query": null,
+      "team": "women",
+      "principle": null,
+      "metric_id": "phase.out_of_possession.high_press",
+      "match_id": "each",
+      "goal_id": null
+    }
+  ],
+  "tool_errors": [],
+  "attempts": [
+    {
+      "status": "answered",
+      "claims": [
+        {
+          "main": true,
+          "evidence_id": "women:phase.out_of_possession.high_press:rank",
+          "sentence": "rank",
+          "text": "At Paris 2024, before Casey Stoney, Canada's women spent 5% of their time without the ball in a high press on average, 2nd of 12 teams over four matches.",
+          "problems": []
+        },
+        {
+          "main": false,
+          "evidence_id": "women:phase.out_of_possession.high_press:134623",
+          "sentence": "highest",
+          "text": "At Paris 2024, before Casey Stoney, Canada's women spent 7% of their time without the ball in a high press against Colombia, their highest in the four matches that count.",
+          "problems": []
+        },
+        {
+          "main": false,
+          "evidence_id": "women:phase.out_of_possession.high_press:134639",
+          "sentence": "lowest",
+          "text": "At Paris 2024, before Casey Stoney, Canada's women spent 3% of their time without the ball in a high press against Germany, their lowest in the four matches that count.",
+          "problems": []
+        }
+      ],
+      "missing": null
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "fact",
+      "id": "women:phase.out_of_possession.high_press:rank",
+      "label": "High Press, 2nd of 12, 4 matches, Paris 2024",
+      "url": "https://www.fifatrainingcentre.com/en/game/tournaments/olympic-football-tournament/2024/post-match-summary-reports-women.php",
+      "text": "Canada's women, Paris 2024: High Press averaged 5% over 4 matches, 2nd of 12 teams, where 1st is the highest number. This is a share of the time without the ball. These numbers are from Paris 2024, before Casey Stoney, who started in 2025.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 5.0,
+          "unit": "%"
+        },
+        {
+          "kind": "rank",
+          "value": 2,
+          "unit": ""
+        },
+        {
+          "kind": "teams",
+          "value": 12,
+          "unit": ""
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "women",
+      "metric_id": "phase.out_of_possession.high_press",
+      "standing": [
+        "above"
+      ],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At Paris 2024, before Casey Stoney, Canada's women spent 5% of their time without the ball in a high press on average over four matches."
+        ],
+        [
+          "rank",
+          "At Paris 2024, before Casey Stoney, Canada's women spent 5% of their time without the ball in a high press on average, 2nd of 12 teams over four matches."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "women:phase.out_of_possession.high_press:134619",
+      "label": "High Press, Canada v New Zealand, Paris 2024",
+      "url": "https://www.fifatrainingcentre.com/media/native/tournaments/olympic-football-tournament/report_134619.pdf#page=4",
+      "text": "Canada's women, Paris 2024, Canada v New Zealand: High Press: 6% for Canada and 0% for the opponent. This is a share of the time without the ball. These numbers are from Paris 2024, before Casey Stoney, who started in 2025.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 6.0,
+          "unit": "%"
+        },
+        {
+          "kind": "value",
+          "value": 0.0,
+          "unit": "%"
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "women",
+      "metric_id": "phase.out_of_possession.high_press",
+      "standing": [
+        "above"
+      ],
+      "opponent": "New Zealand",
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At Paris 2024, before Casey Stoney, Canada's women spent 6% of their time without the ball in a high press against New Zealand."
+        ],
+        [
+          "against_opponents",
+          "At Paris 2024, before Casey Stoney, Canada's women spent 6% of their time without the ball in a high press against New Zealand, above their opponents' 0%."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "women:phase.out_of_possession.high_press:134621",
+      "label": "High Press, France v Canada, Paris 2024",
+      "url": "https://www.fifatrainingcentre.com/media/native/tournaments/olympic-football-tournament/report_134621.pdf#page=4",
+      "text": "Canada's women, Paris 2024, France v Canada: High Press: 4% for Canada and 3% for the opponent. This is a share of the time without the ball. These numbers are from Paris 2024, before Casey Stoney, who started in 2025.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 4.0,
+          "unit": "%"
+        },
+        {
+          "kind": "value",
+          "value": 3.0,
+          "unit": "%"
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "women",
+      "metric_id": "phase.out_of_possession.high_press",
+      "standing": [
+        "above"
+      ],
+      "opponent": "France",
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At Paris 2024, before Casey Stoney, Canada's women spent 4% of their time without the ball in a high press against France."
+        ],
+        [
+          "against_opponents",
+          "At Paris 2024, before Casey Stoney, Canada's women spent 4% of their time without the ball in a high press against France, above their opponents' 3%."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "women:phase.out_of_possession.high_press:134623",
+      "label": "High Press, Colombia v Canada, Paris 2024",
+      "url": "https://www.fifatrainingcentre.com/media/native/tournaments/olympic-football-tournament/report_134623.pdf#page=4",
+      "text": "Canada's women, Paris 2024, Colombia v Canada: High Press: 7% for Canada and 2% for the opponent. That was Canada's highest in the 4 matches that count. This is a share of the time without the ball. These numbers are from Paris 2024, before Casey Stoney, who started in 2025.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 7.0,
+          "unit": "%"
+        },
+        {
+          "kind": "value",
+          "value": 2.0,
+          "unit": "%"
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "women",
+      "metric_id": "phase.out_of_possession.high_press",
+      "standing": [
+        "above",
+        "highest"
+      ],
+      "opponent": "Colombia",
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At Paris 2024, before Casey Stoney, Canada's women spent 7% of their time without the ball in a high press against Colombia."
+        ],
+        [
+          "against_opponents",
+          "At Paris 2024, before Casey Stoney, Canada's women spent 7% of their time without the ball in a high press against Colombia, above their opponents' 2%."
+        ],
+        [
+          "highest",
+          "At Paris 2024, before Casey Stoney, Canada's women spent 7% of their time without the ball in a high press against Colombia, their highest in the four matches that count."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "women:phase.out_of_possession.high_press:134639",
+      "label": "High Press, Canada v Germany, Paris 2024",
+      "url": "https://www.fifatrainingcentre.com/media/native/tournaments/olympic-football-tournament/report_134639.pdf#page=4",
+      "text": "Canada's women, Paris 2024, Canada v Germany: High Press: 3% for Canada and 2% for the opponent. That was Canada's lowest in the 4 matches that count. This is a share of the time without the ball. These numbers are from Paris 2024, before Casey Stoney, who started in 2025.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 3.0,
+          "unit": "%"
+        },
+        {
+          "kind": "value",
+          "value": 2.0,
+          "unit": "%"
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "women",
+      "metric_id": "phase.out_of_possession.high_press",
+      "standing": [
+        "above",
+        "lowest"
+      ],
+      "opponent": "Germany",
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At Paris 2024, before Casey Stoney, Canada's women spent 3% of their time without the ball in a high press against Germany."
+        ],
+        [
+          "against_opponents",
+          "At Paris 2024, before Casey Stoney, Canada's women spent 3% of their time without the ball in a high press against Germany, above their opponents' 2%."
+        ],
+        [
+          "lowest",
+          "At Paris 2024, before Casey Stoney, Canada's women spent 3% of their time without the ball in a high press against Germany, their lowest in the four matches that count."
+        ]
+      ],
+      "voices": []
+    }
+  ]
+}

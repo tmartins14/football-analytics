@@ -9,11 +9,11 @@ Contract version: 1.0.0
 | 1b | `claude/canada-01b-paris-2024` | c6b5c37 | done | PASS | https://github.com/tmartins14/football-analytics/pull/43 | none |
 | 2 | `claude/canada-02-key-moments` | 2936c29 | done | PASS | https://github.com/tmartins14/football-analytics/pull/44 | none |
 | 3 | `claude/canada-03-visuals` | 2151c2b | done | PASS | https://github.com/tmartins14/football-analytics/pull/45 | none; B approved and C cleared 2027-01-01 |
-| 4 | `claude/canada-04-ask-the-match` | cccc446 | done up to the real run | PASS | https://github.com/tmartins14/football-analytics/pull/48 | none; A approved 2027-01-01 |
+| 4 | `claude/canada-04-ask-the-match` | cccc446 | first real run done, 20 open questions | PASS before the run | https://github.com/tmartins14/football-analytics/pull/48 | none; A approved 2027-01-01 |
 
 Left out for lack of data: none
 
-Next action: Tyler starts the real run (`make canada-answers`) with his own key. The gate A approval and expected passages are in `questions.yaml` and `config.yaml`. Then the coordinator reads the results, and a builder handles any prompt change before the prompts are frozen and the holdouts run.
+Next action: Tyler decides whether a builder improves the prompts after the first real run (2027-01-02 UTC, 78 calls, US$0.80). Weak answers: b1 (wrongly refused), e3, b5 and b6 (the needed lookups or ranks are missing). i4 was refused because no library sentence explains the term. The prompts are not frozen and the holdouts have not run. Tyler marks no claims yet.
 
 Gate C cleared on 2027-01-01: Tyler published `footballd3` 0.1.5 to npm. The published files match `main` at 8fc9704.
 

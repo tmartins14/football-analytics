@@ -1,0 +1,33 @@
+{
+  "question_id": "e2",
+  "question": "How much time did the men spend in a low block?",
+  "lookups": [
+    {
+      "tool": "rank_metric",
+      "query": null,
+      "team": "men",
+      "principle": null,
+      "metric_id": "phase.out_of_possession.low_block",
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "get_metric",
+      "query": null,
+      "team": "men",
+      "principle": null,
+      "metric_id": "phase.out_of_possession.low_block",
+      "match_id": "each",
+      "goal_id": null
+    },
+    {
+      "tool": "search_passages",
+      "query": "low block definition out of possession phase",
+      "team": null,
+      "principle": null,
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    }
+  ]
+}

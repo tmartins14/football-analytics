@@ -1,0 +1,60 @@
+{
+  "question_id": "b6",
+  "question": "Where does Canada's style break down?",
+  "lookups": [
+    {
+      "tool": "search_passages",
+      "query": "Canada men's style weaknesses: where pressing, quick attacks and compactness struggled",
+      "team": "men",
+      "principle": null,
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "get_metric",
+      "query": null,
+      "team": "men",
+      "principle": null,
+      "metric_id": "key.pass_completion",
+      "match_id": "each",
+      "goal_id": null
+    },
+    {
+      "tool": "get_metric",
+      "query": null,
+      "team": "men",
+      "principle": null,
+      "metric_id": "key.xg_expected_goals",
+      "match_id": "each",
+      "goal_id": null
+    },
+    {
+      "tool": "get_metric",
+      "query": null,
+      "team": "men",
+      "principle": null,
+      "metric_id": "pressure.ball_recovery_time_s",
+      "match_id": "each",
+      "goal_id": null
+    },
+    {
+      "tool": "rank_metric",
+      "query": null,
+      "team": "men",
+      "principle": null,
+      "metric_id": "key.pass_completion",
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "search_passages",
+      "query": "Canada women's team problems and struggles with pressing, attacking and staying compact",
+      "team": "women",
+      "principle": null,
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    }
+  ]
+}

@@ -1,0 +1,421 @@
+{
+  "question_id": "e2",
+  "question": "How much time did the men spend in a low block?",
+  "status": "answered",
+  "claims": [
+    {
+      "text": "At the 2026 World Cup, Canada's men spent 5.25% of their time without the ball in a low block on average, 48th of 48 teams over four matches.",
+      "evidence_ids": [
+        "men:phase.out_of_possession.low_block:rank"
+      ]
+    },
+    {
+      "text": "At the 2026 World Cup, Canada's men spent 6% of their time without the ball in a low block against South Africa, their highest in the four matches that count.",
+      "evidence_ids": [
+        "men:phase.out_of_possession.low_block:2026-M073-RSA-CAN"
+      ]
+    }
+  ],
+  "missing": null,
+  "model": "claude-sonnet-5-6",
+  "cache_key": "4a21a61778cfde0b44b137a8e390551f830e50082e08b80a8b4af5119c30859d",
+  "prompt_versions": [
+    "plan.v1",
+    "draft.v1",
+    "judge.v1"
+  ],
+  "lookups": [
+    {
+      "tool": "rank_metric",
+      "query": null,
+      "team": "men",
+      "principle": null,
+      "metric_id": "phase.out_of_possession.low_block",
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "get_metric",
+      "query": null,
+      "team": "men",
+      "principle": null,
+      "metric_id": "phase.out_of_possession.low_block",
+      "match_id": "each",
+      "goal_id": null
+    },
+    {
+      "tool": "search_passages",
+      "query": "low block definition out of possession phase",
+      "team": null,
+      "principle": null,
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    }
+  ],
+  "tool_errors": [],
+  "attempts": [
+    {
+      "status": "answered",
+      "claims": [
+        {
+          "main": true,
+          "evidence_id": "men:phase.out_of_possession.low_block:rank",
+          "sentence": "rank",
+          "text": "At the 2026 World Cup, Canada's men spent 5.25% of their time without the ball in a low block on average, 48th of 48 teams over four matches.",
+          "problems": []
+        },
+        {
+          "main": false,
+          "evidence_id": "men:phase.out_of_possession.low_block:2026-M073-RSA-CAN",
+          "sentence": "highest",
+          "text": "At the 2026 World Cup, Canada's men spent 6% of their time without the ball in a low block against South Africa, their highest in the four matches that count.",
+          "problems": []
+        }
+      ],
+      "missing": null
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "fact",
+      "id": "men:phase.out_of_possession.low_block:rank",
+      "label": "Low Block, 48th of 48, 4 matches, 2026 World Cup",
+      "url": "https://github.com/Alamyy/Worldcup26/tree/7cc05cdc046f505939bb27f5097e22f9a2cb8a7d/data/csv",
+      "text": "Canada's men, 2026 World Cup: Low Block averaged 5.25% over 4 matches, 48th of 48 teams, where 1st is the highest number. This is a share of the time without the ball. Canada v Qatar is left out. Qatar had two players sent off, so the match is left out for both teams.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 5.25,
+          "unit": "%"
+        },
+        {
+          "kind": "rank",
+          "value": 48,
+          "unit": ""
+        },
+        {
+          "kind": "teams",
+          "value": 48,
+          "unit": ""
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "men",
+      "metric_id": "phase.out_of_possession.low_block",
+      "standing": [
+        "below",
+        "lowest"
+      ],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At the 2026 World Cup, Canada's men spent 5.25% of their time without the ball in a low block on average over four matches."
+        ],
+        [
+          "rank",
+          "At the 2026 World Cup, Canada's men spent 5.25% of their time without the ball in a low block on average, 48th of 48 teams over four matches."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "men:phase.out_of_possession.low_block:2026-M003-CAN-BIH",
+      "label": "Low Block, Canada v Bosnia and Herzegovina, 2026 World Cup",
+      "url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M03-CAN-V-BIH-V2.pdf",
+      "text": "Canada's men, 2026 World Cup, Canada v Bosnia and Herzegovina: Low Block: 5% for Canada and 31% for the opponent. This is a share of the time without the ball.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 5.0,
+          "unit": "%"
+        },
+        {
+          "kind": "value",
+          "value": 31.0,
+          "unit": "%"
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "men",
+      "metric_id": "phase.out_of_possession.low_block",
+      "standing": [
+        "below"
+      ],
+      "opponent": "Bosnia and Herzegovina",
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At the 2026 World Cup, Canada's men spent 5% of their time without the ball in a low block against Bosnia and Herzegovina."
+        ],
+        [
+          "against_opponents",
+          "At the 2026 World Cup, Canada's men spent 5% of their time without the ball in a low block against Bosnia and Herzegovina, below their opponents' 31%."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "men:phase.out_of_possession.low_block:2026-M051-SUI-CAN",
+      "label": "Low Block, Switzerland v Canada, 2026 World Cup",
+      "url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M51-SUI-V-CAN.pdf",
+      "text": "Canada's men, 2026 World Cup, Switzerland v Canada: Low Block: 5% for Canada and 20% for the opponent. This is a share of the time without the ball.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 5.0,
+          "unit": "%"
+        },
+        {
+          "kind": "value",
+          "value": 20.0,
+          "unit": "%"
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "men",
+      "metric_id": "phase.out_of_possession.low_block",
+      "standing": [
+        "below"
+      ],
+      "opponent": "Switzerland",
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At the 2026 World Cup, Canada's men spent 5% of their time without the ball in a low block against Switzerland."
+        ],
+        [
+          "against_opponents",
+          "At the 2026 World Cup, Canada's men spent 5% of their time without the ball in a low block against Switzerland, below their opponents' 20%."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "men:phase.out_of_possession.low_block:2026-M073-RSA-CAN",
+      "label": "Low Block, South Africa v Canada, 2026 World Cup",
+      "url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M73-RSA-V-CAN.pdf",
+      "text": "Canada's men, 2026 World Cup, South Africa v Canada: Low Block: 6% for Canada and 16% for the opponent. That was Canada's highest in the 4 matches that count. This is a share of the time without the ball.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 6.0,
+          "unit": "%"
+        },
+        {
+          "kind": "value",
+          "value": 16.0,
+          "unit": "%"
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "men",
+      "metric_id": "phase.out_of_possession.low_block",
+      "standing": [
+        "below",
+        "highest"
+      ],
+      "opponent": "South Africa",
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At the 2026 World Cup, Canada's men spent 6% of their time without the ball in a low block against South Africa."
+        ],
+        [
+          "against_opponents",
+          "At the 2026 World Cup, Canada's men spent 6% of their time without the ball in a low block against South Africa, below their opponents' 16%."
+        ],
+        [
+          "highest",
+          "At the 2026 World Cup, Canada's men spent 6% of their time without the ball in a low block against South Africa, their highest in the four matches that count."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "men:phase.out_of_possession.low_block:2026-M090-CAN-MAR",
+      "label": "Low Block, Canada v Morocco, 2026 World Cup",
+      "url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M90-CAN-V-MAR.pdf",
+      "text": "Canada's men, 2026 World Cup, Canada v Morocco: Low Block: 5% for Canada and 22% for the opponent. This is a share of the time without the ball.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 5.0,
+          "unit": "%"
+        },
+        {
+          "kind": "value",
+          "value": 22.0,
+          "unit": "%"
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "men",
+      "metric_id": "phase.out_of_possession.low_block",
+      "standing": [
+        "below"
+      ],
+      "opponent": "Morocco",
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At the 2026 World Cup, Canada's men spent 5% of their time without the ball in a low block against Morocco."
+        ],
+        [
+          "against_opponents",
+          "At the 2026 World Cup, Canada's men spent 5% of their time without the ball in a low block against Morocco, below their opponents' 22%."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "passage",
+      "id": "notes-defending-pressing-03",
+      "label": "Tyler Martins: Defensive structure and pressing",
+      "url": "https://github.com/tmartins14/football-analytics/blob/main/literature_notes/tactics/defensive_structure_and_pressing.md",
+      "text": "Tyler Martins, Defensive structure and pressing. DEFENSIVE STRUCTURE AND PRESSING > Tifo Football Low Block\n**The Burnley Low Block**\n- What's the build up strategy with a low block\n- very cool how they funnel shots to the center\n**How To Beat a Low Block**\n- Playing wide and through tends to beat a low block, but why not just have aerially dominant CBs and force the play to a low xG cross?\n- Still don't know why long range specialists aren't more common.\n**Tactics Explained | Rafa Benitez's Newcastle**\n- No reaction\n**Atletico Madrid: The secret behind Europe’s most solid defence**\n- Atletic play a very defensive style of play. For weak teams, they tend to play a 4-4-2. For stronger teams, they play a 4-1-4-1.\n- They play a man-oriented defensive scheme that relies on defensive discipline\n- We can examine Atleti's defensive scheme in each third:",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [],
+      "voices": []
+    },
+    {
+      "kind": "passage",
+      "id": "fifa-efi-explained-02",
+      "label": "FIFA Training Centre: FIFA Enhanced Football Intelligence (EFI) Explanation Document, version 1.1",
+      "url": "https://fifatrainingcentre.com/media/native/tournaments/womens-world-cup/2023/FIFA%20Enhanced%20Football%20Intelligence%20(EFI)%20Explainations_EN%20v1.1.pdf",
+      "text": "FIFA Training Centre, FIFA Enhanced Football Intelligence (EFI) Explanation Document, version 1.1, 2023-07-11.\nIn a mid-block, FIFA says, a team keeps an organised, compact and narrow shape in the middle third of the pitch. In a low block, FIFA says, a team keeps a compact and narrow shape in its defensive third to protect its goal and its penalty area. FIFA uses the word recovery for a team running back quickly towards its own goal after losing the ball.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "In a mid-block, FIFA says, a team keeps an organised, compact and narrow shape in the middle third of the pitch."
+        ],
+        [
+          "s2",
+          "In a low block, FIFA says, a team keeps a compact and narrow shape in its defensive third to protect its goal and its penalty area."
+        ],
+        [
+          "s3",
+          "FIFA uses the word recovery for a team running back quickly towards its own goal after losing the ball."
+        ]
+      ],
+      "voices": [
+        "definition",
+        "definition",
+        "definition"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "notes-defending-pressing-05",
+      "label": "Tyler Martins: Defensive structure and pressing",
+      "url": "https://github.com/tmartins14/football-analytics/blob/main/literature_notes/tactics/defensive_structure_and_pressing.md",
+      "text": "Tyler Martins, Defensive structure and pressing. DEFENSIVE STRUCTURE AND PRESSING > Tifo Football Low Block\n- Position overload in the central areas: I believe this is a weakness of the 4-4-2. Having two CMs leaves the center of the field vulnerable to a 3-man overload if the 3 CMs can play through the lines, have exception quality and speed of thought. I imagine these team are quite strong and this may be where Simeone employs the 4-1-4-1 to provide additional support to the center of the field.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [],
+      "voices": []
+    },
+    {
+      "kind": "passage",
+      "id": "fa-mid-block-01",
+      "label": "The FA Boot Room: What is defending in a mid-block?",
+      "url": "https://www.thefa.com/learning/coaching/what-is-defending-in-a-mid-block",
+      "text": "The FA Boot Room, What is defending in a mid-block?, 2020-06-19.\nIn a mid-block, The FA says, a team defends the middle of the pitch and stays tight to stop opponents from playing through it. The FA says a mid-block can force opponents into wide areas and use the touchline as part of the press. The FA says a team may use a mid-block to protect a lead, to save energy, or to draw opponents forward and attack the space behind them.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "In a mid-block, The FA says, a team defends the middle of the pitch and stays tight to stop opponents from playing through it."
+        ],
+        [
+          "s2",
+          "The FA says a mid-block can force opponents into wide areas and use the touchline as part of the press."
+        ],
+        [
+          "s3",
+          "The FA says a team may use a mid-block to protect a lead, to save energy, or to draw opponents forward and attack the space behind them."
+        ]
+      ],
+      "voices": [
+        "definition",
+        "definition",
+        "definition"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "notes-attacking-structure-16",
+      "label": "Tyler Martins: Attacking structure and buildup play",
+      "url": "https://github.com/tmartins14/football-analytics/blob/main/literature_notes/tactics/attacking_structure_and_buildup_play.md",
+      "text": "Tyler Martins, Attacking structure and buildup play. ATTACKING STRUCTURE AND BUILDUP PLAY > Counter-Attacking & Direct Play — Discussion Summary > Key Points\nrare. Ball-playing center backs are generally a poor fit. Aerial dominance\nand transition-starting ability matter more.\n**3. Counter-attacking teams play a low-variance game by design**\nBy limiting high-quality chances for both teams, counter-attacking sides\nreduce scoring probability across the match. The risk isn't losing — it's\ndrawing. A team that creates little and concedes little accumulates draws,\nwhich compounds badly over a 38-game league season. Patience is required:\nno team can force mistakes from a well-organized possession side without\nthe possession side eventually converting the pressure into goals.\n**4. Set pieces and counter-attacking are structurally linked, not tactically**\nThe relationship isn't that teams engineer fouls during counter-attacks —\nslowing a counter to win a free kick sacrifices the primary advantage of\nspeed. The link is structural: direct play into the box generates physical\ncontact and foul situations as a byproduct. Defending a low block for long",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [],
+      "voices": []
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "question_id": "i2",
+  "question": "How does Canada Soccer want its national teams to play?",
+  "lookups": [
+    {
+      "tool": "search_passages",
+      "query": "Canada Soccer identity: how the national teams want to play",
+      "team": null,
+      "principle": null,
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "search_passages",
+      "query": "Canada coaches want to press high and win the ball back",
+      "team": null,
+      "principle": "press",
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "search_passages",
+      "query": "Canada coaches want to attack quickly after winning the ball",
+      "team": null,
+      "principle": "attack_quickly",
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "search_passages",
+      "query": "Canada coaches want the team to stay compact without the ball",
+      "team": null,
+      "principle": "compact",
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "search_passages",
+      "query": "Jesse Marsch style of play for the men's national team",
+      "team": "men",
+      "principle": null,
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "search_passages",
+      "query": "Casey Stoney style of play for the women's national team",
+      "team": "women",
+      "principle": null,
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    }
+  ]
+}

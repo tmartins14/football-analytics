@@ -1,0 +1,1045 @@
+{
+  "question_id": "b6",
+  "question": "Where does Canada's style break down?",
+  "status": "answered",
+  "claims": [
+    {
+      "text": "At the 2026 World Cup, Canada's men completed 78.25% of their passes on average, 43rd of 48 teams over four matches.",
+      "evidence_ids": [
+        "men:key.pass_completion:rank"
+      ]
+    },
+    {
+      "text": "At the 2026 World Cup, Canada's men took 20.95 s to recover the ball against South Africa, above their opponents' 14.06 s.",
+      "evidence_ids": [
+        "men:pressure.ball_recovery_time_s:2026-M073-RSA-CAN"
+      ]
+    },
+    {
+      "text": "At the 2026 World Cup, Canada's men took 14.55 s to recover the ball against Switzerland, above their opponents' 9.99 s.",
+      "evidence_ids": [
+        "men:pressure.ball_recovery_time_s:2026-M051-SUI-CAN"
+      ]
+    },
+    {
+      "text": "After the loss to Mexico in March 2025, Sports Illustrated wrote that opponents can disrupt the Canadian men's transitions by drawing fouls and turning their aggression against them.",
+      "evidence_ids": [
+        "si-nations-league-mexico-01"
+      ]
+    }
+  ],
+  "missing": null,
+  "model": "claude-sonnet-5-6",
+  "cache_key": "c27f816341bfcaa212662d7ae476d7d1a10fc918036d2c6e505b01587e5ca7f8",
+  "prompt_versions": [
+    "plan.v1",
+    "draft.v1",
+    "judge.v1"
+  ],
+  "lookups": [
+    {
+      "tool": "search_passages",
+      "query": "Canada men's style weaknesses: where pressing, quick attacks and compactness struggled",
+      "team": "men",
+      "principle": null,
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "get_metric",
+      "query": null,
+      "team": "men",
+      "principle": null,
+      "metric_id": "key.pass_completion",
+      "match_id": "each",
+      "goal_id": null
+    },
+    {
+      "tool": "get_metric",
+      "query": null,
+      "team": "men",
+      "principle": null,
+      "metric_id": "key.xg_expected_goals",
+      "match_id": "each",
+      "goal_id": null
+    },
+    {
+      "tool": "get_metric",
+      "query": null,
+      "team": "men",
+      "principle": null,
+      "metric_id": "pressure.ball_recovery_time_s",
+      "match_id": "each",
+      "goal_id": null
+    },
+    {
+      "tool": "rank_metric",
+      "query": null,
+      "team": "men",
+      "principle": null,
+      "metric_id": "key.pass_completion",
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "search_passages",
+      "query": "Canada women's team problems and struggles with pressing, attacking and staying compact",
+      "team": "women",
+      "principle": null,
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    }
+  ],
+  "tool_errors": [],
+  "attempts": [
+    {
+      "status": "answered",
+      "claims": [
+        {
+          "main": true,
+          "evidence_id": "men:key.pass_completion:rank",
+          "sentence": "rank",
+          "text": "At the 2026 World Cup, Canada's men completed 78.25% of their passes on average, 43rd of 48 teams over four matches.",
+          "problems": []
+        },
+        {
+          "main": false,
+          "evidence_id": "men:pressure.ball_recovery_time_s:2026-M073-RSA-CAN",
+          "sentence": "against_opponents",
+          "text": "At the 2026 World Cup, Canada's men took 20.95 s to recover the ball against South Africa, above their opponents' 14.06 s.",
+          "problems": []
+        },
+        {
+          "main": false,
+          "evidence_id": "men:pressure.ball_recovery_time_s:2026-M051-SUI-CAN",
+          "sentence": "against_opponents",
+          "text": "At the 2026 World Cup, Canada's men took 14.55 s to recover the ball against Switzerland, above their opponents' 9.99 s.",
+          "problems": []
+        },
+        {
+          "main": false,
+          "evidence_id": "si-nations-league-mexico-01",
+          "sentence": "s2",
+          "text": "After the loss to Mexico in March 2025, Sports Illustrated wrote that opponents can disrupt the Canadian men's transitions by drawing fouls and turning their aggression against them.",
+          "problems": []
+        }
+      ],
+      "missing": null
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "passage",
+      "id": "tsn-style-04",
+      "label": "TSN: Fast, aggressive and united: Inside Canada Soccer's plan to create a national style",
+      "url": "https://www.tsn.ca/soccer/article/fast-aggressive-and-united-inside-canada-soccers-plan-to-create-a-national-style/",
+      "text": "TSN, Fast, aggressive and united: Inside Canada Soccer's plan to create a national style, 2026-10-02.\nTSN reported that Jesse Marsch, the men's coach, wants Canada to play at a high tempo, press, go forward directly and take the initiative. TSN reported that Jesse Marsch wants to control every phase of the game, through intense pressing, dynamic possession or quick reactions in transition. TSN reported that Jesse Marsch sees Belgium, with its technical players and dynamic possession, as a useful model for Canada. TSN reported that Jesse Marsch sees Colombia, which uses its athleticism in transition, as a useful model for Canada. The article suggests that Canada could borrow from both countries.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": true,
+      "sentences": [
+        [
+          "s1",
+          "TSN reported that Jesse Marsch, the men's coach, wants Canada to play at a high tempo, press, go forward directly and take the initiative."
+        ],
+        [
+          "s2",
+          "TSN reported that Jesse Marsch wants to control every phase of the game, through intense pressing, dynamic possession or quick reactions in transition."
+        ],
+        [
+          "s3",
+          "TSN reported that Jesse Marsch sees Belgium, with its technical players and dynamic possession, as a useful model for Canada."
+        ],
+        [
+          "s4",
+          "TSN reported that Jesse Marsch sees Colombia, which uses its athleticism in transition, as a useful model for Canada."
+        ]
+      ],
+      "voices": [
+        "canada",
+        "canada",
+        "canada",
+        "canada"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "tsn-style-02",
+      "label": "TSN: Fast, aggressive and united: Inside Canada Soccer's plan to create a national style",
+      "url": "https://www.tsn.ca/soccer/article/fast-aggressive-and-united-inside-canada-soccers-plan-to-create-a-national-style/",
+      "text": "TSN, Fast, aggressive and united: Inside Canada Soccer's plan to create a national style, 2026-10-02.\nTSN reported that staying compact on the ball is one of Canada Soccer's principles, under the name optimal width: players spread only as far as the attack needs. TSN reported that Kenneth Heiner-Møller, Canada Soccer's sporting director, says players should be \"as wide as needed, but as narrow as possible\" when Canada has the ball. TSN reported that Canada's players should stay compact in possession, to be in position to win the ball back if an attack breaks down.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": true,
+      "sentences": [
+        [
+          "s1",
+          "TSN reported that staying compact on the ball is one of Canada Soccer's principles, under the name optimal width: players spread only as far as the attack needs."
+        ],
+        [
+          "s2",
+          "TSN reported that Kenneth Heiner-Møller, Canada Soccer's sporting director, says players should be \"as wide as needed, but as narrow as possible\" when Canada has the ball."
+        ],
+        [
+          "s3",
+          "TSN reported that Canada's players should stay compact in possession, to be in position to win the ball back if an attack breaks down."
+        ]
+      ],
+      "voices": [
+        "canada",
+        "canada",
+        "canada"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "mls-marsch-start-01",
+      "label": "MLSsoccer.com: \"My patience has paid off\": Jesse Marsch's Canada journey begins vs. Netherlands, France",
+      "url": "https://www.mlssoccer.com/news/my-patience-has-paid-off-jesse-marsch-s-canada-journey-begins-vs-netherlands-france",
+      "text": "MLSsoccer.com, \"My patience has paid off\": Jesse Marsch's Canada journey begins vs. Netherlands, France, 2024-06-05.\nBefore his first match in charge of Canada's men, against the Netherlands, Jesse Marsch said the team would try to stay organised in every phase and to make the Dutch uncomfortable on the ball. Alphonso Davies said Jesse Marsch was trying to bring intensity and to use the Canadian men's pace, defending and hard work. Alistair Johnston described the Canadian men's new identity under Jesse Marsch as aggressive, with a defence that sets out to unsettle opponents. MLSsoccer.com traced Jesse Marsch's style back to the Red Bull clubs, known for hard running and high pressing.",
+      "readings": [],
+      "team_set": "men",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "Before his first match in charge of Canada's men, against the Netherlands, Jesse Marsch said the team would try to stay organised in every phase and to make the Dutch uncomfortable on the ball."
+        ],
+        [
+          "s2",
+          "Alphonso Davies said Jesse Marsch was trying to bring intensity and to use the Canadian men's pace, defending and hard work."
+        ],
+        [
+          "s3",
+          "Alistair Johnston described the Canadian men's new identity under Jesse Marsch as aggressive, with a defence that sets out to unsettle opponents."
+        ],
+        [
+          "s4",
+          "MLSsoccer.com traced Jesse Marsch's style back to the Red Bull clubs, known for hard running and high pressing."
+        ]
+      ],
+      "voices": [
+        "canada",
+        "canada",
+        "canada",
+        "writer"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "si-nations-league-mexico-01",
+      "label": "Sports Illustrated: Canada's high-stakes failure: takeaways, tactics in a disappointing Concacaf Nations League effort vs. Mexico",
+      "url": "https://www.si.com/soccer/canada-high-stakes-failure-takeaways-tactics-concacaf-nations-league-vs-mexico",
+      "text": "Sports Illustrated, Canada's high-stakes failure: takeaways, tactics in a disappointing Concacaf Nations League effort vs. Mexico, 2025-03-21.\nSports Illustrated wrote in March 2025 that Canada's men can thrive in fast transitions. After the loss to Mexico in March 2025, Sports Illustrated wrote that opponents can disrupt the Canadian men's transitions by drawing fouls and turning their aggression against them. Sports Illustrated wrote in March 2025 that Jesse Marsch had given Canada's men an aggressive approach, whoever the opponent is. Sports Illustrated saw a 4-2-3-1 and a 4-4-2 as options for Canada's men in March 2025.",
+      "readings": [],
+      "team_set": "men",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "Sports Illustrated wrote in March 2025 that Canada's men can thrive in fast transitions."
+        ],
+        [
+          "s2",
+          "After the loss to Mexico in March 2025, Sports Illustrated wrote that opponents can disrupt the Canadian men's transitions by drawing fouls and turning their aggression against them."
+        ],
+        [
+          "s3",
+          "Sports Illustrated wrote in March 2025 that Jesse Marsch had given Canada's men an aggressive approach, whoever the opponent is."
+        ],
+        [
+          "s4",
+          "Sports Illustrated saw a 4-2-3-1 and a 4-4-2 as options for Canada's men in March 2025."
+        ]
+      ],
+      "voices": [
+        "writer",
+        "writer",
+        "writer",
+        "writer"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "tsn-style-01",
+      "label": "TSN: Fast, aggressive and united: Inside Canada Soccer's plan to create a national style",
+      "url": "https://www.tsn.ca/soccer/article/fast-aggressive-and-united-inside-canada-soccers-plan-to-create-a-national-style/",
+      "text": "TSN, Fast, aggressive and united: Inside Canada Soccer's plan to create a national style, 2026-10-02.\nTSN reported that Canada Soccer wants its national teams to be fast and aggressive, to play forward and to put opponents under pressure. TSN reported that Canada's national teams are meant to be able to control the ball, to attack quickly after winning it and to crowd the opponent after losing it. TSN reported in October 2026 that Jesse Marsch, Casey Stoney and sporting director Kenneth Heiner-Møller are writing one set of playing principles for all of Canada's national teams. TSN reported that Canada's men and women can share the same broad principles, though each team will apply them in its own way. The plan covers every level, from the youth sides to the senior teams.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": true,
+      "covers_women": true,
+      "sentences": [
+        [
+          "s1",
+          "TSN reported that Canada Soccer wants its national teams to be fast and aggressive, to play forward and to put opponents under pressure."
+        ],
+        [
+          "s2",
+          "TSN reported that Canada's national teams are meant to be able to control the ball, to attack quickly after winning it and to crowd the opponent after losing it."
+        ],
+        [
+          "s3",
+          "TSN reported in October 2026 that Jesse Marsch, Casey Stoney and sporting director Kenneth Heiner-Møller are writing one set of playing principles for all of Canada's national teams."
+        ],
+        [
+          "s4",
+          "TSN reported that Canada's men and women can share the same broad principles, though each team will apply them in its own way."
+        ]
+      ],
+      "voices": [
+        "canada",
+        "canada",
+        "canada",
+        "canada"
+      ]
+    },
+    {
+      "kind": "fact",
+      "id": "men:key.pass_completion:2026-M003-CAN-BIH",
+      "label": "Pass Completion %, Canada v Bosnia and Herzegovina, 2026 World Cup",
+      "url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M03-CAN-V-BIH-V2.pdf",
+      "text": "Canada's men, 2026 World Cup, Canada v Bosnia and Herzegovina: Pass Completion %: 77% for Canada and 67% for the opponent.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 77.0,
+          "unit": "%"
+        },
+        {
+          "kind": "value",
+          "value": 67.0,
+          "unit": "%"
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "men",
+      "metric_id": "key.pass_completion",
+      "standing": [
+        "above"
+      ],
+      "opponent": "Bosnia and Herzegovina",
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At the 2026 World Cup, Canada's men completed 77% of their passes against Bosnia and Herzegovina."
+        ],
+        [
+          "against_opponents",
+          "At the 2026 World Cup, Canada's men completed 77% of their passes against Bosnia and Herzegovina, above their opponents' 67%."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "men:key.pass_completion:2026-M051-SUI-CAN",
+      "label": "Pass Completion %, Switzerland v Canada, 2026 World Cup",
+      "url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M51-SUI-V-CAN.pdf",
+      "text": "Canada's men, 2026 World Cup, Switzerland v Canada: Pass Completion %: 78% for Canada and 83% for the opponent.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 78.0,
+          "unit": "%"
+        },
+        {
+          "kind": "value",
+          "value": 83.0,
+          "unit": "%"
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "men",
+      "metric_id": "key.pass_completion",
+      "standing": [
+        "below"
+      ],
+      "opponent": "Switzerland",
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At the 2026 World Cup, Canada's men completed 78% of their passes against Switzerland."
+        ],
+        [
+          "against_opponents",
+          "At the 2026 World Cup, Canada's men completed 78% of their passes against Switzerland, below their opponents' 83%."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "men:key.pass_completion:2026-M073-RSA-CAN",
+      "label": "Pass Completion %, South Africa v Canada, 2026 World Cup",
+      "url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M73-RSA-V-CAN.pdf",
+      "text": "Canada's men, 2026 World Cup, South Africa v Canada: Pass Completion %: 81% for Canada and 85% for the opponent. That was Canada's highest in the 4 matches that count.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 81.0,
+          "unit": "%"
+        },
+        {
+          "kind": "value",
+          "value": 85.0,
+          "unit": "%"
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "men",
+      "metric_id": "key.pass_completion",
+      "standing": [
+        "below",
+        "highest"
+      ],
+      "opponent": "South Africa",
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At the 2026 World Cup, Canada's men completed 81% of their passes against South Africa."
+        ],
+        [
+          "against_opponents",
+          "At the 2026 World Cup, Canada's men completed 81% of their passes against South Africa, below their opponents' 85%."
+        ],
+        [
+          "highest",
+          "At the 2026 World Cup, Canada's men completed 81% of their passes against South Africa, their highest in the four matches that count."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "men:key.pass_completion:2026-M090-CAN-MAR",
+      "label": "Pass Completion %, Canada v Morocco, 2026 World Cup",
+      "url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M90-CAN-V-MAR.pdf",
+      "text": "Canada's men, 2026 World Cup, Canada v Morocco: Pass Completion %: 77% for Canada and 84% for the opponent.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 77.0,
+          "unit": "%"
+        },
+        {
+          "kind": "value",
+          "value": 84.0,
+          "unit": "%"
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "men",
+      "metric_id": "key.pass_completion",
+      "standing": [
+        "below"
+      ],
+      "opponent": "Morocco",
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At the 2026 World Cup, Canada's men completed 77% of their passes against Morocco."
+        ],
+        [
+          "against_opponents",
+          "At the 2026 World Cup, Canada's men completed 77% of their passes against Morocco, below their opponents' 84%."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "men:key.xg_expected_goals:2026-M003-CAN-BIH",
+      "label": "xG (Expected Goals), Canada v Bosnia and Herzegovina, 2026 World Cup",
+      "url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M03-CAN-V-BIH-V2.pdf",
+      "text": "Canada's men, 2026 World Cup, Canada v Bosnia and Herzegovina: xG (Expected Goals): 1.49 xG for Canada and 0.76 xG for the opponent.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 1.49,
+          "unit": "xG"
+        },
+        {
+          "kind": "value",
+          "value": 0.76,
+          "unit": "xG"
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "men",
+      "metric_id": "key.xg_expected_goals",
+      "standing": [
+        "above"
+      ],
+      "opponent": "Bosnia and Herzegovina",
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At the 2026 World Cup, Canada's men had 1.49 expected goals (xG) against Bosnia and Herzegovina."
+        ],
+        [
+          "against_opponents",
+          "At the 2026 World Cup, Canada's men had 1.49 expected goals (xG) against Bosnia and Herzegovina, above their opponents' 0.76."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "men:key.xg_expected_goals:2026-M051-SUI-CAN",
+      "label": "xG (Expected Goals), Switzerland v Canada, 2026 World Cup",
+      "url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M51-SUI-V-CAN.pdf",
+      "text": "Canada's men, 2026 World Cup, Switzerland v Canada: xG (Expected Goals): 1.61 xG for Canada and 1.68 xG for the opponent. That was Canada's highest in the 4 matches that count.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 1.61,
+          "unit": "xG"
+        },
+        {
+          "kind": "value",
+          "value": 1.68,
+          "unit": "xG"
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "men",
+      "metric_id": "key.xg_expected_goals",
+      "standing": [
+        "below",
+        "highest"
+      ],
+      "opponent": "Switzerland",
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At the 2026 World Cup, Canada's men had 1.61 expected goals (xG) against Switzerland."
+        ],
+        [
+          "against_opponents",
+          "At the 2026 World Cup, Canada's men had 1.61 expected goals (xG) against Switzerland, below their opponents' 1.68."
+        ],
+        [
+          "highest",
+          "At the 2026 World Cup, Canada's men had 1.61 expected goals (xG) against Switzerland, their highest in the four matches that count."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "men:key.xg_expected_goals:2026-M073-RSA-CAN",
+      "label": "xG (Expected Goals), South Africa v Canada, 2026 World Cup",
+      "url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M73-RSA-V-CAN.pdf",
+      "text": "Canada's men, 2026 World Cup, South Africa v Canada: xG (Expected Goals): 1.33 xG for Canada and 0.16 xG for the opponent.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 1.33,
+          "unit": "xG"
+        },
+        {
+          "kind": "value",
+          "value": 0.16,
+          "unit": "xG"
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "men",
+      "metric_id": "key.xg_expected_goals",
+      "standing": [
+        "above"
+      ],
+      "opponent": "South Africa",
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At the 2026 World Cup, Canada's men had 1.33 expected goals (xG) against South Africa."
+        ],
+        [
+          "against_opponents",
+          "At the 2026 World Cup, Canada's men had 1.33 expected goals (xG) against South Africa, above their opponents' 0.16."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "men:key.xg_expected_goals:2026-M090-CAN-MAR",
+      "label": "xG (Expected Goals), Canada v Morocco, 2026 World Cup",
+      "url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M90-CAN-V-MAR.pdf",
+      "text": "Canada's men, 2026 World Cup, Canada v Morocco: xG (Expected Goals): 0.68 xG for Canada and 0.85 xG for the opponent. That was Canada's lowest in the 4 matches that count.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 0.68,
+          "unit": "xG"
+        },
+        {
+          "kind": "value",
+          "value": 0.85,
+          "unit": "xG"
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "men",
+      "metric_id": "key.xg_expected_goals",
+      "standing": [
+        "below",
+        "lowest"
+      ],
+      "opponent": "Morocco",
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At the 2026 World Cup, Canada's men had 0.68 expected goals (xG) against Morocco."
+        ],
+        [
+          "against_opponents",
+          "At the 2026 World Cup, Canada's men had 0.68 expected goals (xG) against Morocco, below their opponents' 0.85."
+        ],
+        [
+          "lowest",
+          "At the 2026 World Cup, Canada's men had 0.68 expected goals (xG) against Morocco, their lowest in the four matches that count."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "men:pressure.ball_recovery_time_s:2026-M003-CAN-BIH",
+      "label": "Ball Recovery Time, Canada v Bosnia and Herzegovina, 2026 World Cup",
+      "url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M03-CAN-V-BIH-V2.pdf#page=29",
+      "text": "Canada's men, 2026 World Cup, Canada v Bosnia and Herzegovina: Ball Recovery Time: 8.51 s for Canada and 12.03 s for the opponent. That was Canada's lowest in the 4 matches that count.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 8.51,
+          "unit": "s"
+        },
+        {
+          "kind": "value",
+          "value": 12.03,
+          "unit": "s"
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "men",
+      "metric_id": "pressure.ball_recovery_time_s",
+      "standing": [
+        "below",
+        "lowest"
+      ],
+      "opponent": "Bosnia and Herzegovina",
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At the 2026 World Cup, Canada's men took 8.51 s to recover the ball against Bosnia and Herzegovina."
+        ],
+        [
+          "against_opponents",
+          "At the 2026 World Cup, Canada's men took 8.51 s to recover the ball against Bosnia and Herzegovina, below their opponents' 12.03 s."
+        ],
+        [
+          "lowest",
+          "At the 2026 World Cup, Canada's men took 8.51 s to recover the ball against Bosnia and Herzegovina, their lowest in the four matches that count."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "men:pressure.ball_recovery_time_s:2026-M051-SUI-CAN",
+      "label": "Ball Recovery Time, Switzerland v Canada, 2026 World Cup",
+      "url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M51-SUI-V-CAN.pdf#page=29",
+      "text": "Canada's men, 2026 World Cup, Switzerland v Canada: Ball Recovery Time: 14.55 s for Canada and 9.99 s for the opponent.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 14.55,
+          "unit": "s"
+        },
+        {
+          "kind": "value",
+          "value": 9.99,
+          "unit": "s"
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "men",
+      "metric_id": "pressure.ball_recovery_time_s",
+      "standing": [
+        "above"
+      ],
+      "opponent": "Switzerland",
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At the 2026 World Cup, Canada's men took 14.55 s to recover the ball against Switzerland."
+        ],
+        [
+          "against_opponents",
+          "At the 2026 World Cup, Canada's men took 14.55 s to recover the ball against Switzerland, above their opponents' 9.99 s."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "men:pressure.ball_recovery_time_s:2026-M073-RSA-CAN",
+      "label": "Ball Recovery Time, South Africa v Canada, 2026 World Cup",
+      "url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M73-RSA-V-CAN.pdf#page=29",
+      "text": "Canada's men, 2026 World Cup, South Africa v Canada: Ball Recovery Time: 20.95 s for Canada and 14.06 s for the opponent. That was Canada's highest in the 4 matches that count.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 20.95,
+          "unit": "s"
+        },
+        {
+          "kind": "value",
+          "value": 14.06,
+          "unit": "s"
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "men",
+      "metric_id": "pressure.ball_recovery_time_s",
+      "standing": [
+        "above",
+        "highest"
+      ],
+      "opponent": "South Africa",
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At the 2026 World Cup, Canada's men took 20.95 s to recover the ball against South Africa."
+        ],
+        [
+          "against_opponents",
+          "At the 2026 World Cup, Canada's men took 20.95 s to recover the ball against South Africa, above their opponents' 14.06 s."
+        ],
+        [
+          "highest",
+          "At the 2026 World Cup, Canada's men took 20.95 s to recover the ball against South Africa, their highest in the four matches that count."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "men:pressure.ball_recovery_time_s:2026-M090-CAN-MAR",
+      "label": "Ball Recovery Time, Canada v Morocco, 2026 World Cup",
+      "url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M90-CAN-V-MAR.pdf#page=29",
+      "text": "Canada's men, 2026 World Cup, Canada v Morocco: Ball Recovery Time: 13.99 s for Canada and 10.41 s for the opponent.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 13.99,
+          "unit": "s"
+        },
+        {
+          "kind": "value",
+          "value": 10.41,
+          "unit": "s"
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "men",
+      "metric_id": "pressure.ball_recovery_time_s",
+      "standing": [
+        "above"
+      ],
+      "opponent": "Morocco",
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At the 2026 World Cup, Canada's men took 13.99 s to recover the ball against Morocco."
+        ],
+        [
+          "against_opponents",
+          "At the 2026 World Cup, Canada's men took 13.99 s to recover the ball against Morocco, above their opponents' 10.41 s."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "men:key.pass_completion:rank",
+      "label": "Pass Completion %, 43rd of 48, 4 matches, 2026 World Cup",
+      "url": "https://github.com/Alamyy/Worldcup26/tree/7cc05cdc046f505939bb27f5097e22f9a2cb8a7d/data/csv",
+      "text": "Canada's men, 2026 World Cup: Pass Completion % averaged 78.25% over 4 matches, 43rd of 48 teams, where 1st is the highest number. Canada v Qatar is left out. Qatar had two players sent off, so the match is left out for both teams.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 78.25,
+          "unit": "%"
+        },
+        {
+          "kind": "rank",
+          "value": 43,
+          "unit": ""
+        },
+        {
+          "kind": "teams",
+          "value": 48,
+          "unit": ""
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "men",
+      "metric_id": "key.pass_completion",
+      "standing": [
+        "below"
+      ],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At the 2026 World Cup, Canada's men completed 78.25% of their passes on average over four matches."
+        ],
+        [
+          "rank",
+          "At the 2026 World Cup, Canada's men completed 78.25% of their passes on average, 43rd of 48 teams over four matches."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "passage",
+      "id": "tsn-stoney-identity-01",
+      "label": "TSN / The Canadian Press: 'This is not a friendly': Canadian women honing identity ahead of qualifiers",
+      "url": "https://www.tsn.ca/soccer/article/this-is-not-a-friendly-canadian-women-honing-identity-ahead-of-qualifiers/",
+      "text": "TSN / The Canadian Press, 'This is not a friendly': Canadian women honing identity ahead of qualifiers, 2026-10-08.\nTSN reported in October 2026 that Casey Stoney wanted Canada's women to take different risks and create more chances, while staying hard to beat. TSN reported that Casey Stoney asked Canada's women for care on the ball and in transition before their matches against Denmark in October 2026. Denmark can hurt teams on the break, she said. Casey Stoney: \"we need to take different risks now\"",
+      "readings": [],
+      "team_set": "women",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": true,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "TSN reported in October 2026 that Casey Stoney wanted Canada's women to take different risks and create more chances, while staying hard to beat."
+        ],
+        [
+          "s2",
+          "TSN reported that Casey Stoney asked Canada's women for care on the ball and in transition before their matches against Denmark in October 2026."
+        ]
+      ],
+      "voices": [
+        "canada",
+        "canada"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "espn-women-2027-01",
+      "label": "ESPN: 2027 Women's World Cup: One thing to know about the 29 teams",
+      "url": "https://global.espn.com/football/story/_/id/50712807/2027-women-world-cup-qualified-teams-analysis",
+      "text": "ESPN, 2027 Women's World Cup: One thing to know about the 29 teams, 2026-12-11.\nESPN reported that Casey Stoney generally sets up the Canadian women's team in a compact 4-2-3-1. ESPN reported that the Canadian women's team picks its moments to press, and looks to play forward quickly after winning the ball. ESPN reported gaps between the Canadian women's defensive lines when they defend in a 4-1-4-1. ESPN reported that Canada's women won the 2026 Concacaf W Championship and had made good progress under Casey Stoney. The article gives no measurements of Canada's shape or pressing.",
+      "readings": [],
+      "team_set": "women",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": true,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "ESPN reported that Casey Stoney generally sets up the Canadian women's team in a compact 4-2-3-1."
+        ],
+        [
+          "s2",
+          "ESPN reported that the Canadian women's team picks its moments to press, and looks to play forward quickly after winning the ball."
+        ],
+        [
+          "s3",
+          "ESPN reported gaps between the Canadian women's defensive lines when they defend in a 4-1-4-1."
+        ],
+        [
+          "s4",
+          "ESPN reported that Canada's women won the 2026 Concacaf W Championship and had made good progress under Casey Stoney."
+        ]
+      ],
+      "voices": [
+        "writer",
+        "writer",
+        "writer",
+        "writer"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "fifa-tokyo-canada-01",
+      "label": "FIFA Training Centre: Game Insights Episode 7: Canada at the Women's Olympic Football Tournament Tokyo 2020",
+      "url": "https://fifatrainingcentre.com/en/game/game-insights/canada-at-womens-olympic-football-tournament-tokyo-2020.php",
+      "text": "FIFA Training Centre, Game Insights Episode 7: Canada at the Women's Olympic Football Tournament Tokyo 2020, 2023-01-11.\nFIFA's analysts wrote that Canada's women defended with a high line and a compact shape at the Tokyo Olympics, under Bev Priestman. FIFA's analysts wrote that Canada's women, strong in the centre, designed their press at the Tokyo Olympics to force opponents into the middle of the pitch. Bev Priestman said she designed the Canadian women's press at the Tokyo Olympics around the strengths of her players. Canada won gold. This describes an earlier coach and team.",
+      "readings": [],
+      "team_set": "women",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "FIFA's analysts wrote that Canada's women defended with a high line and a compact shape at the Tokyo Olympics, under Bev Priestman."
+        ],
+        [
+          "s2",
+          "FIFA's analysts wrote that Canada's women, strong in the centre, designed their press at the Tokyo Olympics to force opponents into the middle of the pitch."
+        ],
+        [
+          "s3",
+          "Bev Priestman said she designed the Canadian women's press at the Tokyo Olympics around the strengths of her players."
+        ]
+      ],
+      "voices": [
+        "writer",
+        "writer",
+        "canada"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "fifa-olympic-press-01",
+      "label": "FIFA Training Centre: Women's Olympic Football Tournament: The press",
+      "url": "https://www.fifatrainingcentre.com/en/game/tournaments/olympic-football-tournament/woft/the-press.php",
+      "text": "FIFA Training Centre, Women's Olympic Football Tournament: The press, 2021-11-10.\nIn a high press, FIFA's experts write, a team pushes deep into the opponent's half and tries to win the ball in the final third. In a mid-press, FIFA's experts write, a team lets opponents build up in their own half. FIFA's experts wrote that Canada's women pressed in a unique way at the Tokyo Olympics: they steered opponents through the centre instead of out to the wings. FIFA's experts wrote that the forwards of Canada's women curved their runs at the Tokyo Olympics to close off the wings, while a midfield diamond waited in the centre.",
+      "readings": [],
+      "team_set": "women",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "In a high press, FIFA's experts write, a team pushes deep into the opponent's half and tries to win the ball in the final third."
+        ],
+        [
+          "s2",
+          "In a mid-press, FIFA's experts write, a team lets opponents build up in their own half."
+        ],
+        [
+          "s3",
+          "FIFA's experts wrote that Canada's women pressed in a unique way at the Tokyo Olympics: they steered opponents through the centre instead of out to the wings."
+        ],
+        [
+          "s4",
+          "FIFA's experts wrote that the forwards of Canada's women curved their runs at the Tokyo Olympics to close off the wings, while a midfield diamond waited in the centre."
+        ]
+      ],
+      "voices": [
+        "definition",
+        "definition",
+        "writer",
+        "writer"
+      ]
+    }
+  ]
+}
