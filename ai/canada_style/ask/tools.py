@@ -19,6 +19,7 @@ from ai.canada_style.ask.index import Library, Passage
 from ai.canada_style.build import Paths
 from ai.canada_style.export_visuals import (
     BLOCK_SHAPES_NAME,
+    EXCLUDED_LABEL,
     EXCLUDED_MATCH,
     EXCLUDED_REASON,
     MEN,
@@ -42,6 +43,9 @@ PRINCIPLE_METRICS = {
     for principle in ("press", "attack_quickly")
 } | {"compact": list(SHAPE_METRICS)}
 SET_PIECES = ("throw_in", "corner", "free_kick")
+# "Canada v Qatar", and the opponent in it.
+EXCLUDED_NAME = EXCLUDED_LABEL.split(",")[0]
+EXCLUDED_OPPONENT = next(name for name in EXCLUDED_NAME.split(" v ") if name != "Canada")
 LEFT_OUT = f"Already left out of every average, every rank and \"each\". {EXCLUDED_REASON}"
 PARIS_NOTE = "These numbers are from Paris 2024, before Casey Stoney, who started in 2025."
 # Articles from this date on describe the women's 2026 team when they write about the women.
@@ -283,6 +287,14 @@ def _above_or_below(value: float, other: float, unit: str) -> str:
     return f"{relation} their opponents' {_number(other)}{_sentence_unit(unit)}"
 
 
+def _without(team_set: TeamSet) -> str:
+    """Name the match that is missing from the men's averages, ranks, highest and lowest. The women's leave none out.
+
+    The match is left out for both teams that played it, so this does not say that only Canada's numbers leave it out.
+    """
+    return f", without the {EXCLUDED_OPPONENT} match" if team_set is MEN else ""
+
+
 def average_sentences(
     team_set: TeamSet, metric_id: str, unit: str, value: float, matches: int, opponent: float | None, place: int | None
 ) -> tuple[tuple[str, str], ...]:
@@ -303,7 +315,7 @@ def average_sentences(
     if metric_id not in METRIC_WORDS:
         return ()
     did = f"{_opening(team_set)} {_did(metric_id, value, unit, ' a match')} on average"
-    over = f"over {spelled(matches)} matches"
+    over = f"over {spelled(matches)} matches{_without(team_set)}"
     found = [("number", f"{did} {over}.")]
     if opponent is not None:
         found.append(("against_opponents", f"{did} {over}, {_above_or_below(value, opponent, unit)}."))
@@ -508,7 +520,7 @@ class Tools:
         return Evidence(
             kind="fact",
             id=f"{team_set.key}:{metric_id}:average",
-            label=f"{label}, average over {len(rows)} matches, {team_set.tournament}",
+            label=f"{label}, average over {len(rows)} matches{_without(team_set)}, {team_set.tournament}",
             url=_source_url(team_set),
             text=(
                 f"Canada's {team_set.key}, {team_set.tournament}: {label} averaged {_number(value)}{_unit(unit)} over "
@@ -539,7 +551,7 @@ class Tools:
         if row in counted and len(counted) > 1:
             among = _standing(row["value"], [other["value"] for other in counted if other is not row])
             for extreme in sorted(among & {"highest", "lowest"}):
-                text += f" That was Canada's {extreme} in the {len(counted)} matches that count."
+                text += f" That was Canada's {extreme} in the {len(counted)} matches that count{_without(team_set)}."
                 standing |= {extreme}
             readings.append(Reading("matches", len(counted)))
         text += _meaning(metric_id)
@@ -554,7 +566,7 @@ class Tools:
             end = ". This match is left out of every average." if row["match_id"] == EXCLUDED_MATCH else "."
             sentences = [("number", did + end), ("against_opponents", f"{did}, {_above_or_below(row['value'], row['opponent'], unit)}{end}")]
             sentences += [
-                (extreme, f"{did}, their {extreme} in the {spelled(len(counted))} matches that count{end}")
+                (extreme, f"{did}, their {extreme} in the {spelled(len(counted))} matches that count{_without(team_set)}{end}")
                 for extreme in ("highest", "lowest")
                 if extreme in standing
             ]
@@ -611,7 +623,7 @@ class Tools:
             Evidence(
                 kind="fact",
                 id=f"{team_set.key}:{metric_id}:rank",
-                label=f"{label}, {ordinal(rank)} of {team_set.size}, {matches} matches, {team_set.tournament}",
+                label=f"{label}, {ordinal(rank)} of {team_set.size}, {matches} matches{_without(team_set)}, {team_set.tournament}",
                 url=_source_url(team_set),
                 text=(
                     f"Canada's {team_set.key}, {team_set.tournament}: {label} averaged {_number(value)}{_unit(unit)} over "
@@ -717,7 +729,7 @@ def _meaning(metric_id: str) -> str:
 
 def _notes(team_set: TeamSet) -> str:
     """Return the limits that travel with an average."""
-    return f" Canada v Qatar is left out. {EXCLUDED_REASON}" if team_set is MEN else f" {PARIS_NOTE}"
+    return f" {EXCLUDED_NAME} is left out. {EXCLUDED_REASON}" if team_set is MEN else f" {PARIS_NOTE}"
 
 
 def _goal_evidence(goal: dict) -> Evidence:

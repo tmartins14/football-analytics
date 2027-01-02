@@ -143,14 +143,15 @@ def test_gaps_are_matched_by_the_question(question, gap):
 
 AT_WORLD_CUP = "At the 2026 World Cup, Canada's men"
 AT_PARIS = "At Paris 2024, before Casey Stoney, Canada's women"
+NO_QATAR = "without the Qatar match"
 DAVIES_GOAL = "Alphonso Davies's goal against Croatia at the 2022 World Cup"
 
 
 @pytest.mark.parametrize(
     ("cited", "phrasing", "text"),
     [
-        (MEN, "number", f"{AT_WORLD_CUP} spent 7.25% of their time without the ball in a high press on average over four matches."),
-        (MEN, "rank", f"{AT_WORLD_CUP} spent 7.25% of their time without the ball in a high press on average, 5th of 48 teams over four matches."),
+        (MEN, "number", f"{AT_WORLD_CUP} spent 7.25% of their time without the ball in a high press on average over four matches, {NO_QATAR}."),
+        (MEN, "rank", f"{AT_WORLD_CUP} spent 7.25% of their time without the ball in a high press on average, 5th of 48 teams over four matches, {NO_QATAR}."),
         (WOMEN, "rank", f"{AT_PARIS} spent 5% of their time without the ball in a high press on average, 2nd of 12 teams over four matches."),
         (
             SHAPE,
@@ -297,8 +298,8 @@ PRESSED = f"{AT_WORLD_CUP} spent {{}} of their time without the ball in a high p
     ("cited", "phrasing", "text"),
     [
         (BOSNIA, "against_opponents", f"{PRESSED.format('6%')} against Bosnia and Herzegovina, above their opponents' 2%."),
-        (SWITZERLAND, "highest", f"{PRESSED.format('10%')} against Switzerland, their highest in the four matches that count."),
-        (AVERAGE, "against_opponents", f"{PRESSED.format('7.25%')} on average over four matches, above their opponents' 2.75%."),
+        (SWITZERLAND, "highest", f"{PRESSED.format('10%')} against Switzerland, their highest in the four matches that count, {NO_QATAR}."),
+        (AVERAGE, "against_opponents", f"{PRESSED.format('7.25%')} on average over four matches, {NO_QATAR}, above their opponents' 2.75%."),
         (CORNERS, "against_opponents", f"{AT_WORLD_CUP} had 11 corners against Morocco, above their opponents' 1."),
     ],
 )
@@ -487,6 +488,52 @@ def test_every_sentence_passes_and_agrees_with_its_fact(tools):
                 assert phrasing in item.standing
     assert count > 500
     assert relations == {"above", "below", "the same as"}
+
+
+def _needs_the_note(sentence):
+    """Say whether a sentence rests on several matches: an average, a rank, a highest or a lowest."""
+    return re.search(r"\bon average\b|\bof \d+ teams\b|\bmatches\b", sentence) is not None
+
+
+def test_every_mens_average_names_the_match_it_leaves_out(tools):
+    """In the sentence, in the label beside it and in the text the judge reads. The women's leave no match out."""
+    noted = set()
+    for item in _all_facts(tools):
+        if item.kind != "fact":
+            continue
+        for name, text in item.sentences:
+            assert (NO_QATAR in text) == (item.team_set == "men" and _needs_the_note(text)), text
+            if NO_QATAR in text:
+                noted.add(name)
+                assert NO_QATAR in item.text or "Canada v Qatar is left out" in item.text, item.text
+        assert (NO_QATAR in item.label) == (item.team_set == "men" and item.id.endswith((":average", ":rank"))), item.label
+    assert noted == {"number", "against_opponents", "highest", "lowest"}
+    # The fixtures can't rank the men, so every metric's sentences are written here.
+    for metric_id, (_, unit) in tools.metrics.items():
+        for team, team_set in TEAM_SETS.items():
+            written = average_sentences(team_set, metric_id, unit, 2.5, 4, 1.5, 3)
+            assert [name for name, _ in written] == ["number", "against_opponents", "rank"]
+            assert {NO_QATAR in text for _, text in written} == {team == "men"}
+
+
+@pytest.mark.parametrize(
+    ("cited", "name", "right", "wrong"),
+    [
+        (MEN, "rank", f", {NO_QATAR}", ""),
+        (MEN, "rank", "Qatar", "Morocco"),
+        (MEN, "number", "without", "with"),
+        (AVERAGE, "number", f", {NO_QATAR}", ""),
+        (SWITZERLAND, "highest", f", {NO_QATAR}", ""),
+        (WOMEN, "rank", "four matches", f"four matches, {NO_QATAR}"),
+    ],
+)
+def test_a_wrong_note_is_blocked(compared, cited, name, right, wrong):
+    """A note that is missing, names another match or stands in a women's sentence does not pass."""
+    claim = write_claim(name, cited, compared)
+    changed = replace(claim, text=claim.text.replace(right, wrong))
+    assert changed != claim
+    assert check_claim(claim, compared, "A question") == []
+    assert any(FIXED_ONLY in problem for problem in check_claim(changed, compared, "A question"))
 
 
 # --- Every sentence the library offers ---
