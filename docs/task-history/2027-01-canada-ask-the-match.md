@@ -5,7 +5,7 @@ started: 2027-01-01
 completed: ongoing
 repo: football-analytics
 area: ai/canada_style/ask
-related_prs: []
+related_prs: [48]
 related_docs: [docs/specs/canada-04-ask-the-match.md, docs/canada/handoff-4.md]
 tags: [canada, rag, claude, evaluation, duckdb]
 ---
@@ -14,7 +14,7 @@ tags: [canada, rag, claude, evaluation, duckdb]
 
 ## Summary
 
-A question answerer now finds text in a library and numbers in the facts table, picks finished sentences as cited claims and checks each one. No model writes a claim. The 20 open questions have run twice. The men's averages then got a note about the match they leave out, and the plan and draft prompts a third version, which has not run yet.
+A question answerer now finds text in a library and numbers in the facts table, picks finished sentences as cited claims and checks each one. No model writes a claim. All 25 questions have run, the five holdouts once with frozen prompts. Three of the four scores are in, and the search target was missed.
 
 ## Context
 
@@ -64,10 +64,16 @@ Stages 1 to 3 produced the numbers and the charts. The page also needs short ans
 - v1 and v2 files are kept, because the saved answers and the log name them.
 - After the second run, Tyler asked that every men's average or rank says that the Qatar match is left out. The judge had rejected one average for this and let others pass. Code writes the note, so it can't be forgotten. It says "without the Qatar match" and not that only Canada leaves it out, because the match is dropped for Qatar too.
 - Answers about how both teams play now need what the teams are meant to do as well as numbers, and open with what they share. In the second run one listed numbers only, which reads as a comparison across two tournaments. This stands in the prompts, not in a code check.
+- After the third run, Tyler froze the v3 prompts and accepted the known weak points, so that the five holdouts could run once.
+- Tyler marked the claims from articles and FIFA pages. The number claims wait for stage 4c, which shows the data behind each one.
 
 ## Outcome
 
-In the first run, 14 of the 20 open questions got an answer and six were refused. In the second, 12 were answered and eight refused. Four refusals are right in both. Both runs missed the search target. Next: a third run with the v3 prompts, the holdouts once, Tyler's marks, and `answers.json`.
+Of the 20 open questions, 14 got an answer in the first run, 12 in the second and 15 in the third. Four of the refusals are right in every run. Of the five holdouts, four were answered and the prediction was refused.
+
+Over all 25, every number matched and all five refusals are right. The search found the expected passage for 10 of 12 questions (83.3%), so the 90% target was missed. The holdout on how compact Canada is when pressing high got a weak answer, and it was left as it is.
+
+Next: after stage 4c, Tyler marks the number claims, a last run scores them, and Tyler reads the nine answers in `answers.json`.
 
 ## Where to look for more
 

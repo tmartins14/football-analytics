@@ -13,7 +13,7 @@ Contract version: 1.0.0
 
 Left out for lack of data: none
 
-Next action: the stage 4 handoff, task history and pull request text are brought up to date, then the checker checks stage 4, with the 25 number marks, the "Claims supported" score and the nine approvals waiting for Tyler until after stage 4c. Then stages 4b, 4c and 5.
+Next action: the checker checks stage 4, with the 25 number marks, the "Claims supported" score and the nine approvals waiting for Tyler until after stage 4c. Then stages 4b, 4c and 5.
 
 Holdout run on 2027-01-02, with the frozen v3 prompts: i6, e7, b4 and b7 were answered and r5 was refused, for US$0.25. Over all 25 questions, the search found the expected passage in 10 of 12 (83.3%, target 90%, missed), every number matched, and all five refusals are right. Known weak point: b4 opens with what the coaches want, and gives only the length of the high block. The women's high block was also wider than their opponents', 39.75 m against 35.75 m, which the answer leaves out.
 

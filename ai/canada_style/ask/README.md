@@ -3,7 +3,7 @@
 Answers questions about what Canada intends and what happened, and cites every claim. Answers are saved, so
 the public page never calls a model. The spec is `docs/specs/canada-04-ask-the-match.md`.
 
-**Status: gate A is approved, and the 20 open questions have run twice, with the v1 and then the v2 prompts.** `plan.v3` and `draft.v3` have not been run. `output/answers.json` does not exist yet.
+**Status: all 25 questions have run, the holdouts once, and the prompts are frozen at v3.** `EVAL.md` has the scores. The search target was missed. In `claim_marks.yaml`, 25 number entries wait for stage 4c, and none of the nine answers in `output/answers.json` is approved yet.
 
 ## Commands
 
