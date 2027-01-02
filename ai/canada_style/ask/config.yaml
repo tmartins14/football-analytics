@@ -32,4 +32,4 @@ prices:
 
 # Holdout questions stay locked while this is null. When the prompts are final, paste the hash that
 # `make canada-answers DRY_RUN=1` prints. The holdouts then run once.
-frozen_prompts: null
+frozen_prompts: 2715af36b55688cff57e87c1321467dc1d263dc5920b3e1b58886bdc26fadbfd

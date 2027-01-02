@@ -13,7 +13,7 @@ Contract version: 1.0.0
 
 Left out for lack of data: none
 
-Next action: Tyler decides whether to freeze the v3 prompts and run the five holdouts once. The third real run (2027-01-02 UTC, 76 calls, US$0.81) answered e3, b1, b5 and b6, and no claim was rejected. Known weak points: i4 is refused, b1 uses counter-attacks instead of attacking transition, b5 gives each team's number without its rank, and the search target is missed. Tyler marks no claims until the holdouts have run.
+Next action: Tyler runs `make canada-answers` once more; it adds the five holdouts with the frozen v3 prompts. Then the coordinator reports the results, and Tyler marks the claims.
 
 Gate C cleared on 2027-01-01: Tyler published `footballd3` 0.1.5 to npm. The published files match `main` at 8fc9704.
 
@@ -22,6 +22,7 @@ Merge state on 2027-01-01: stages 1, 1b and 2 (pull request 46), the dark-mode f
 Decisions by Tyler:
 
 - 2027-01-01, gate A: Tyler approved the 25 questions, the proposed expected passages, the library as it is, the models, the prices and the US$5 daily cap, and that the coordinator writes this into the two files. That happens after the weighting change below is checked.
+- 2027-01-01, stage 4, after the third real run: the v3 prompts are frozen and the five holdouts run once. The known weak points in b1, b5 and i4 and the missed search target are accepted and reported.
 - 2027-01-01, stage 4, after the second real run: every sentence with a men's average or rank says that the Qatar match is left out, written by code. Questions about both teams cover what the coaches want as well as each team's own numbers, and open with what the teams share, never with one team's number. The open questions then run a third time.
 - 2027-01-01, stage 4, after the first real run: a builder improves the prompts for the weak answers (b1, e3, b5, b6) with general rules, not rules written for single questions. i4's refusal stays, and the search is not tuned to the questions; a missed search target is reported as missed. The prompts stay unfrozen and the holdouts locked until Tyler has run the open questions again.
 - 2027-01-01, stage 4, with gate A: the library stays complete, but the coaches' own words and Canada Soccer's plans get more weight than journalists' views, in the search and in which sentences are picked.
