@@ -9,11 +9,11 @@ Contract version: 1.0.0
 | 1b | `claude/canada-01b-paris-2024` | c6b5c37 | done | PASS | https://github.com/tmartins14/football-analytics/pull/43 | none |
 | 2 | `claude/canada-02-key-moments` | 2936c29 | done | PASS | https://github.com/tmartins14/football-analytics/pull/44 | none |
 | 3 | `claude/canada-03-visuals` | 2151c2b | done | PASS | https://github.com/tmartins14/football-analytics/pull/45 | none; B approved and C cleared 2027-01-01 |
-| 4 | `claude/canada-04-ask-the-match` | e977695 | second real run done; Qatar note and both-teams rule added | PASS at 573ee11, recheck running | https://github.com/tmartins14/football-analytics/pull/48 | none; A approved 2027-01-01 |
+| 4 | `claude/canada-04-ask-the-match` | 89ac647 | second real run done; Qatar note and both-teams rule added | only finding at f51350c, a cost figure in the handoff, is corrected | https://github.com/tmartins14/football-analytics/pull/48 | none; A approved 2027-01-01 |
 
 Left out for lack of data: none
 
-Next action: wait for the check of the Qatar note and the rule for both teams. After PASS, Tyler runs `make canada-answers` a third time.
+Next action: Tyler runs `make canada-answers` a third time with the v3 prompts. Then the coordinator compares all 20 answers with the second run, e3, b1, b5 and b6 first. The check at f51350c found no fault in the code, prompts or saved answers; the coordinator confirmed the corrected cost figure against the log.
 
 Gate C cleared on 2027-01-01: Tyler published `footballd3` 0.1.5 to npm. The published files match `main` at 8fc9704.
 
