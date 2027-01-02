@@ -10,13 +10,13 @@ Contract version: 1.0.0
 | 2 | `claude/canada-02-key-moments` | 2936c29 | done | PASS | https://github.com/tmartins14/football-analytics/pull/44 | none |
 | 3 | `claude/canada-03-visuals` | 2151c2b | done | PASS | https://github.com/tmartins14/football-analytics/pull/45 | none; B approved and C cleared 2027-01-01 |
 | 4 | `claude/canada-04-ask-the-match` | 6e623e7 | done, all 25 questions run, holdouts once | PASS | https://github.com/tmartins14/football-analytics/pull/48 | none; A approved 2027-01-01. 25 number marks and nine answer approvals wait for Tyler until after 4c |
-| 4b | `claude/canada-04b-width-and-press` | 8db3f65 | done, two tries | FAIL twice, on test coverage only; the data, output and wording are right | none | Tyler decides on a third try |
+| 4b | `claude/canada-04b-width-and-press` | 6723ae3 | done, three tries | PASS | https://github.com/tmartins14/football-analytics/pull/49 | none |
 
 Left out for lack of data: none
 
-Next action: a third builder adds one test to stage 4b that rebuilds the content of `style_detail.json` and compares it with the committed file, and the checker checks again. Then 4c, Tyler's marks and approvals, and stage 5. Pull request 48 is not merged before the marks and approvals are in.
+Next action: waiting for Tyler on two things: whether to add a machine learning stage before 4c, and the two stage 4c spec fixes below. Then 4c, Tyler's marks and approvals. The run stops before stage 5. Pull request 48 is merged before the stage 4b one, and not before the marks and approvals are in.
 
-Stage 4b, second check at 8db3f65: every control value, committed reading, rank and sentence is right. The spec's own line, that tests compare the file with the control values, passes. It fails because changes to other content of the committed `style_detail.json` pass the tests: the words of the women's "narrow" sentence, the `comparison` field, the other teams and medians in the strips, the start of two sentences, and the definition and its note. The coordinator had asked the checker to change words as well as numbers. Proposed fix: one test that rebuilds the content and compares it with the committed file.
+Stage 4b check at 6723ae3: the checker read all 31 reports with its own code and matched all 498 rows. It changed each of the 689 values in `style_detail.json`, and a test caught every change except to `run_id`. The first two checks failed on test coverage only.
 
 Stage 4 check at 6e623e7: the checker replayed the full run from the saved answers, with a sender that stops on any call, and it made zero new calls. Two gaps in the stage 4c spec need Tyler's approval before 4c starts: its file list leaves out `ask/model_calls.py`, which must log the claim's text, and it lists an "opponent" field that the schema calls `label`. A third gap is in the stage 5 spec: it says that passing lanes are not measured, but the stage 4b spec also wants the page to name play forced to one side and set triggers.
 
