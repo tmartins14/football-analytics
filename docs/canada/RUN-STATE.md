@@ -9,11 +9,13 @@ Contract version: 1.0.0
 | 1b | `claude/canada-01b-paris-2024` | c6b5c37 | done | PASS | https://github.com/tmartins14/football-analytics/pull/43 | none |
 | 2 | `claude/canada-02-key-moments` | 2936c29 | done | PASS | https://github.com/tmartins14/football-analytics/pull/44 | none |
 | 3 | `claude/canada-03-visuals` | 2151c2b | done | PASS | https://github.com/tmartins14/football-analytics/pull/45 | none; B approved and C cleared 2027-01-01 |
-| 4 | `claude/canada-04-ask-the-match` | 89ac647 | third real run done, 20 open questions | only finding at f51350c, a cost figure in the handoff, is corrected | https://github.com/tmartins14/football-analytics/pull/48 | none; A approved 2027-01-01 |
+| 4 | `claude/canada-04-ask-the-match` | 43015c4 | all 25 questions run, holdouts once | only finding at f51350c, a cost figure in the handoff, is corrected; the finished stage is not checked yet | https://github.com/tmartins14/football-analytics/pull/48 | none; A approved 2027-01-01 |
 
 Left out for lack of data: none
 
-Next action: Tyler runs `make canada-answers` once more; it adds the five holdouts with the frozen v3 prompts. Then the coordinator reports the results, and Tyler marks the claims.
+Next action: Tyler marks the 49 claims in `ai/canada_style/ask/claim_marks.yaml`, then reads the nine answers in `ai/canada_style/output/answers.json`. Then the evaluation is scored again, the handoff and the task history are brought up to date, and the checker checks the finished stage.
+
+Holdout run on 2027-01-02, with the frozen v3 prompts: i6, e7, b4 and b7 were answered and r5 was refused, for US$0.25. Over all 25 questions, the search found the expected passage in 10 of 12 (83.3%, target 90%, missed), every number matched, and all five refusals are right. Known weak point: b4 opens with what the coaches want, and gives only the length of the high block. The women's high block was also wider than their opponents', 39.75 m against 35.75 m, which the answer leaves out.
 
 Gate C cleared on 2027-01-01: Tyler published `footballd3` 0.1.5 to npm. The published files match `main` at 8fc9704.
 
