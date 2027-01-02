@@ -12,7 +12,7 @@ import pytest
 import yaml
 
 from ai.canada_style.ask import evaluate, model_calls
-from ai.canada_style.ask.answer import Answerer, Question
+from ai.canada_style.ask.answer import MAX_CLAIMS, MAX_LOOKUPS, Answerer, Question
 from ai.canada_style.ask.check import lead_problems, write_claim
 from ai.canada_style.ask.evaluate import EvaluationError
 from ai.canada_style.ask.index import VOICES, Library, Passage, read_passages
@@ -452,6 +452,22 @@ def test_facts_side_by_side_pass_as_separate_claims(facts, tmp_path, lookups):
     model.left["plan"] = [{"lookups": [empty | {"tool": tool, "team": team, "metric_id": metric} for tool, team, metric in lookups]}]
     record = _answerer(facts, tmp_path, model).answer(_question("How do both teams play?"))
     assert [claim["evidence_ids"] for claim in record["claims"]] == [[pick["evidence_id"]] for pick in picks]
+
+
+def test_an_answer_about_both_teams_has_room_for_words_and_numbers(facts, tmp_path):
+    """What the teams share leads, and each team's numbers stand beside it, within six lookups and four claims."""
+    empty = dict.fromkeys(("query", "team", "principle", "metric_id", "match_id", "goal_id"))
+    metrics = ("phase.out_of_possession.high_press", "phase.in_possession.counter_attack")
+    lookups = [empty | {"tool": "search_passages", "query": query} for query in ("shared principles", "what the coaches want")]
+    lookups += [empty | {"tool": "get_metric", "team": team, "metric_id": metric} for metric in metrics for team in ("men", "women")]
+    assert len(lookups) == MAX_LOOKUPS
+    shared = _pick("both-01", "s1")
+    model = Drafts("high_press", _draft(shared, *(_pick(f"{team}:{metrics[0]}:average", "number") for team in ("men", "women"))))
+    model.left["plan"] = [{"lookups": lookups}]
+    record = _answerer(facts, tmp_path, model, [_voiced("both-01", ["canada"], team="both")]).answer(_question("How do both teams play?"))
+    assert record["tool_errors"] == [] and len(record["evidence"]) == 5
+    assert _texts(record) == ["both-01", f"men:{metrics[0]}:average", f"women:{metrics[0]}:average"]
+    assert len(record["claims"]) < MAX_CLAIMS
 
 
 # --- What is not measured ---
