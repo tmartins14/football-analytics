@@ -14,7 +14,7 @@ tags: [canada, rag, claude, evaluation, duckdb]
 
 ## Summary
 
-A question answerer now finds text in a library and numbers in the facts table, picks finished sentences as cited claims and checks each one. No model writes a claim. The 20 open questions have run once. The plan and draft prompts were then improved, and the new versions have not run yet.
+A question answerer now finds text in a library and numbers in the facts table, picks finished sentences as cited claims and checks each one. No model writes a claim. The 20 open questions have run twice. The men's averages then got a note about the match they leave out, and the plan and draft prompts a third version, which has not run yet.
 
 ## Context
 
@@ -29,6 +29,7 @@ Stages 1 to 3 produced the numbers and the charts. The page also needs short ans
 - `tools.py`: the five lookups, and a list of known gaps.
 - `answer.py`, `check.py`, `model_calls.py`: plan, gather, pick sentences, check, judge, one retry, saved answers, daily cap and call log.
 - `prompts/plan.v2.md`, `prompts/draft.v2.md`: general rules added after the first real run, which used v1.
+- `prompts/plan.v3.md`, `prompts/draft.v3.md`: after the second run, a clearer rule for questions about both teams.
 - `evaluate.py`: the four scores, `EVAL.md`, Tyler's claim marks, `answers.json` and the release check.
 
 ## Key decisions
@@ -60,11 +61,13 @@ Stages 1 to 3 produced the numbers and the charts. The page also needs short ans
 - The plan was never told that the averages leave a match out, so it fetched single matches instead. The menu now says it, because it is a fact about the data and not a rule.
 - The menu lists the metrics of each principle from stage 3's own list. A plan had to guess them from names, and the saved ones missed the metric that fits best.
 - The draft may no longer refuse because no sentence links two facts. No sentence ever will, since the data never shows a cause. Refusals for predictions, what-ifs, unfair questions and undefined terms stay.
-- v1 files are kept, because the saved answers and the log name them.
+- v1 and v2 files are kept, because the saved answers and the log name them.
+- After the second run, Tyler asked that every men's average or rank says that the Qatar match is left out. The judge had rejected one average for this and let others pass. Code writes the note, so it can't be forgotten. It says "without the Qatar match" and not that only Canada leaves it out, because the match is dropped for Qatar too.
+- Answers about how both teams play now need what the teams are meant to do as well as numbers, and open with what they share. In the second run one listed numbers only, which reads as a comparison across two tournaments. This stands in the prompts, not in a code check.
 
 ## Outcome
 
-In the first run, 14 of the 20 open questions got an answer and six were refused. Four of those six should be. It missed the search target. Next: a second run with the v2 prompts, the holdouts once, Tyler's marks, and `answers.json`.
+In the first run, 14 of the 20 open questions got an answer and six were refused. In the second, 12 were answered and eight refused. Four refusals are right in both. Both runs missed the search target. Next: a third run with the v3 prompts, the holdouts once, Tyler's marks, and `answers.json`.
 
 ## Where to look for more
 

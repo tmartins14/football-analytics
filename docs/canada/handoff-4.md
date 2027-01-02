@@ -1,12 +1,12 @@
 # Handoff: stage 4, Ask the Match
-Gate A is approved. The 20 open questions ran once, with `plan.v1` and `draft.v1`: see `ask/EVAL.md`.
-## Prompts v2 (not run with a model, so their effect on real answers is unproven)
-- `plan.v2` and `draft.v2` replace v1 in `config.yaml`. The v1 files, the saved answers, the log and `EVAL.md` are unchanged. `judge.v1` stays.
-- **Plan:** averages come from `rank_metric`, single matches only when asked for. Look past a metric's name. Measure both sides of a relation, and the
-  principles and their result for a verdict. Use the same metrics for both teams. Cover every part before adding a second metric.
-- **Draft:** show two facts side by side without a link. Give each team a fact. Don't refuse when a fact answers part of the question.
-- **Menu** (`Tools.menu`): it now marks the match that averages leave out, which v1 never told the planner, and metrics only the men have. It
-  lists the metrics of each principle, from `STRIP_ROWS` and `SHAPE_METRICS` in stage 3. That puts goals under attack quickly.
+Gate A is approved. The 20 open questions ran twice: with the v1 prompts, then with v2 (see `ask/EVAL.md`).
+## After the second run: the Qatar note and prompts v3 (not run with a model, so their effect on real answers is unproven)
+- **Note:** every men's sentence with an average, a rank, or a highest or lowest match says "without the Qatar match". `_without` in `tools.py`
+  builds it from `EXCLUDED_LABEL`. The receipt labels and the highest and lowest text the judge reads say it too. The women's do not.
+- `plan.v3` and `draft.v3` replace v2 in `config.yaml`. v1, v2, `judge.v1`, the saved answers, the log and `EVAL.md` are unchanged.
+- **Plan v3:** how both teams play needs a search for what they share, without a team filter, then the same metrics for each team.
+- **Draft v3:** such an answer opens with what the teams share, never with one team's number. Only the prompt asks for this. Code does not check it.
+- **Menu** (`Tools.menu`): marks the match that averages leave out and the metrics only the men have, and lists the metrics of each principle.
 ## Files added
 - `ai/canada_style/ask/`: `index.py`, `tools.py`, `answer.py`, `check.py`, `evaluate.py`, `model_calls.py` (not in the
   spec's list: gate, prices, cap and log), `config.yaml`, `prompts/`, `library/`, `cache/README.md`, `README.md`
@@ -15,7 +15,7 @@ Gate A is approved. The 20 open questions ran once, with `plan.v1` and `draft.v1
 `make canada`, `make canada-test`, `make canada-answers DRY_RUN=1`, `bash scripts/check_docs.sh`, `bash scripts/check_tests.sh`
 ## Outputs
 - `ask/library/sources.yaml`: 49 (38 outside documents, 11 notes). `ask/library/passages.jsonl`: 229 (47 outside, 182 from notes)
-- `ask/EVAL.md`: 20 answers, from the v1 prompts. `ask/claim_marks.yaml`: nothing marked. `output/answers.json` does not exist yet
+- `ask/EVAL.md`: 20 answers, from the v2 prompts. `ask/claim_marks.yaml`: nothing marked. `output/answers.json` does not exist yet
 ## How claims are checked (fourth build, with fixes)
 - **The model never writes a claim.** It gives an evidence ID and a sentence name, and code copies the sentence. `tools.py`
   writes the ones about facts and goals (1,412). `library/sentences.yaml` (new, like `voices.yaml` not in the spec's list) holds the 134 about
@@ -34,8 +34,8 @@ Gate A is approved. The 20 open questions ran once, with `plan.v1` and `draft.v1
   same team. If that is the main claim's only problem, the retry may swap it with a claim offered beside it. Left to the
   prompt: articles on the women's 2026 team, and a Canada sentence in the writer's own passage.
 ## Pending for Tyler
-- Run `make canada-answers` with the new prompts. The dry run says about US$2.15. The first run cost US$0.80, plus US$1.17 logged for 20 calls
-  with a bad key. It writes `EVAL.md` and `claim_marks.yaml` again, so the first run's versions then exist only in git.
+- Run `make canada-answers` a third time. The dry run says about US$2.15, and the second run cost US$1.66. It writes `EVAL.md` and
+  `claim_marks.yaml` again, so the second run's versions then exist only in git.
 - Read `METRIC_WORDS` in `tools.py` (how FIFA's metrics are worded). Their 64 definitions are still pending.
 - `expected_passages`, approved at gate A after seeing the search results for the open questions. Holdouts were not searched:
   i1 `tsn-style-02`; i2 `tsn-style-01`; i3 `tsn-style-03`; i4 `tsn-style-04`; i5 `fifa-efi-explained-01`; i6 `tsn-style-05`;

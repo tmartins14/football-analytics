@@ -3,7 +3,7 @@
 Answers questions about what Canada intends and what happened, and cites every claim. Answers are saved, so
 the public page never calls a model. The spec is `docs/specs/canada-04-ask-the-match.md`.
 
-**Status: gate A is approved, and the 20 open questions have run once, with `plan.v1` and `draft.v1`.** `plan.v2` and `draft.v2` have not been run. `output/answers.json` does not exist yet.
+**Status: gate A is approved, and the 20 open questions have run twice, with the v1 and then the v2 prompts.** `plan.v3` and `draft.v3` have not been run. `output/answers.json` does not exist yet.
 
 ## Commands
 
@@ -25,6 +25,7 @@ Run `make canada` first. The first search downloads the embedding model (67 MB) 
 3. **Draft**: a model picks one to four finished sentences by evidence ID and name, or names a reason for not
    answering. It never writes a claim. There are two kinds of sentence:
    - About a fact or a goal, such as `rank`. `tools.py` writes it, with the number, team, metric and rank in it.
+     If it rests on several men's matches, it also says that the Qatar match is left out (`_without`).
    - About a passage, such as `s1`. It stands in the library and is listed in `library/sentences.yaml`.
 4. **Check** (`check.py`): a claim has to be, word for word, a sentence that the one thing it cites offers. Its
    numbers and the wording rules are then checked again.
@@ -50,7 +51,7 @@ sentence a voice: `canada`, `definition`, `writer`, `opponent`, `report` or `not
 - **Search:** a passage that only offers `writer` or `opponent` sentences has its score multiplied by `WRITER_WEIGHT`
   (0.95, in `index.py`). One that both searches put first then scores as if both had put it fourth. All other passages
   count in full, so definitions and notes are not held back.
-- **Draft:** the model sees each voice. `draft.v2.md` tells it to prefer Canada's voices on what Canada wants and facts on
+- **Draft:** the model sees each voice. `draft.v3.md` tells it to prefer Canada's voices on what Canada wants and facts on
   what happened, and to use a writer's view as support or when nothing else answers.
 - **Code** (`lead_problems` in `check.py`): a `writer` or `opponent` sentence can't be the main claim when the evidence
   has a fact, a goal or a `canada` sentence about the same team. It can stand beside one. If this is the main claim's only
