@@ -13,7 +13,7 @@ Contract version: 1.0.0
 
 Left out for lack of data: none
 
-Next action: Tyler decides on a fix after the second real run (2027-01-02 UTC, 80 calls, US$0.86). The judge rejected the men's goals average in e3, b1 and b6 because the sentence does not say that the Qatar match is left out. The men's other averages have the same gap. b5 now has numbers but lost what the coaches want. The prompts are not frozen and the holdouts have not run. Tyler marks no claims yet.
+Next action: wait for the Qatar note and the rule for both teams, then run the checker. After PASS, Tyler runs `make canada-answers` a third time.
 
 Gate C cleared on 2027-01-01: Tyler published `footballd3` 0.1.5 to npm. The published files match `main` at 8fc9704.
 
@@ -22,6 +22,7 @@ Merge state on 2027-01-01: stages 1, 1b and 2 (pull request 46), the dark-mode f
 Decisions by Tyler:
 
 - 2027-01-01, gate A: Tyler approved the 25 questions, the proposed expected passages, the library as it is, the models, the prices and the US$5 daily cap, and that the coordinator writes this into the two files. That happens after the weighting change below is checked.
+- 2027-01-01, stage 4, after the second real run: every sentence with a men's average or rank says that the Qatar match is left out, written by code. Questions about both teams cover what the coaches want as well as each team's own numbers, and open with what the teams share, never with one team's number. The open questions then run a third time.
 - 2027-01-01, stage 4, after the first real run: a builder improves the prompts for the weak answers (b1, e3, b5, b6) with general rules, not rules written for single questions. i4's refusal stays, and the search is not tuned to the questions; a missed search target is reported as missed. The prompts stay unfrozen and the holdouts locked until Tyler has run the open questions again.
 - 2027-01-01, stage 4, with gate A: the library stays complete, but the coaches' own words and Canada Soccer's plans get more weight than journalists' views, in the search and in which sentences are picked.
 - 2027-01-01, stage 4, after the fifth check: the coordinator may have wording-only problems in library sentences fixed and rechecked without stopping, and lists every such change at gate A. It still stops for anything in the code, for anything that changes what an answer can say, or if the wording is not clean after two more rounds.
