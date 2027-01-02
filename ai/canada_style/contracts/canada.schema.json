@@ -939,6 +939,163 @@
           }
         }
       }
+    },
+    "style_detail": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "definition",
+        "width",
+        "tests",
+        "rank_strips",
+        "metadata"
+      ],
+      "properties": {
+        "definition": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "text",
+            "source_url",
+            "note"
+          ],
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_url": {
+              "type": "string",
+              "minLength": 1
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "width": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "team_set",
+              "tournament",
+              "matches",
+              "phases"
+            ],
+            "properties": {
+              "team_set": {
+                "$ref": "#/$defs/teamKey"
+              },
+              "tournament": {
+                "type": "string",
+                "minLength": 1
+              },
+              "matches": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "phases": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "phase",
+                    "label",
+                    "canada_m",
+                    "opponents_m",
+                    "comparison"
+                  ],
+                  "properties": {
+                    "phase": {
+                      "type": "string",
+                      "enum": [
+                        "build_up_low",
+                        "build_up_mid",
+                        "final_third"
+                      ]
+                    },
+                    "label": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "canada_m": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 68
+                    },
+                    "opponents_m": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 68
+                    },
+                    "comparison": {
+                      "type": "string",
+                      "enum": [
+                        "narrower",
+                        "about the same",
+                        "wider"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tests": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "team_set",
+              "test",
+              "sentence",
+              "metric_ids"
+            ],
+            "properties": {
+              "team_set": {
+                "$ref": "#/$defs/teamKey"
+              },
+              "test": {
+                "type": "string",
+                "enum": [
+                  "narrow",
+                  "enough",
+                  "payoff"
+                ]
+              },
+              "sentence": {
+                "type": "string",
+                "minLength": 1
+              },
+              "metric_ids": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "rank_strips": {
+          "$ref": "#/$defs/rank_strips/properties/rows"
+        },
+        "metadata": {
+          "$ref": "#/$defs/metadata"
+        }
+      }
     }
   }
 }

@@ -13,7 +13,7 @@ Contract version: 1.0.0
 
 Left out for lack of data: none
 
-Next action: Tyler marks the 49 claims in `ai/canada_style/ask/claim_marks.yaml`, then reads the nine answers in `ai/canada_style/output/answers.json`. Then the evaluation is scored again, the handoff and the task history are brought up to date, and the checker checks the finished stage.
+Next action: Tyler marks the 25 number entries left in `ai/canada_style/ask/claim_marks.yaml`, or accepts them on the code match, then reads the nine answers in `ai/canada_style/output/answers.json`. Then the evaluation is scored again, the handoff and the task history are brought up to date, and the checker checks the finished stage. Stage 4b comes next, then stage 5.
 
 Holdout run on 2027-01-02, with the frozen v3 prompts: i6, e7, b4 and b7 were answered and r5 was refused, for US$0.25. Over all 25 questions, the search found the expected passage in 10 of 12 (83.3%, target 90%, missed), every number matched, and all five refusals are right. Known weak point: b4 opens with what the coaches want, and gives only the length of the high block. The women's high block was also wider than their opponents', 39.75 m against 35.75 m, which the answer leaves out.
 
@@ -23,6 +23,8 @@ Merge state on 2027-01-01: stages 1, 1b and 2 (pull request 46), the dark-mode f
 
 Decisions by Tyler:
 
+- 2027-01-02, stage 4b: Tyler approved a new stage for optimal width and how Canada presses, with the changes to the locked files listed in `CHANGES.md`. It runs after stage 4 and does not touch Ask the Match.
+- 2027-01-02, stage 4: Tyler read the 19 different claims that come from articles and FIFA pages, and marked them all as supported (24 entries). The other 25 entries are numbers and are not marked yet.
 - 2027-01-01, gate A: Tyler approved the 25 questions, the proposed expected passages, the library as it is, the models, the prices and the US$5 daily cap, and that the coordinator writes this into the two files. That happens after the weighting change below is checked.
 - 2027-01-01, stage 4, after the third real run: the v3 prompts are frozen and the five holdouts run once. The known weak points in b1, b5 and i4 and the missed search target are accepted and reported.
 - 2027-01-01, stage 4, after the second real run: every sentence with a men's average or rank says that the Qatar match is left out, written by code. Questions about both teams cover what the coaches want as well as each team's own numbers, and open with what the teams share, never with one team's number. The open questions then run a third time.

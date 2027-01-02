@@ -613,5 +613,94 @@
         }
       }
     }
+  },
+  "style_detail": {
+    "note": "First pass on 2027-01-02, rounded to two decimals, not yet checked independently. Widths are averages in metres with the ball. Rank 1 is the highest number, except ball_recovery_time_s, where 1 is the shortest.",
+    "width_m": {
+      "men": {
+        "build_up_low": {
+          "canada": 50.0,
+          "opponents": 54.75
+        },
+        "build_up_mid": {
+          "canada": 51.25,
+          "opponents": 51.75
+        },
+        "final_third": {
+          "canada": 39.75,
+          "opponents": 41.25
+        }
+      },
+      "women": {
+        "build_up_low": {
+          "canada": 50.0,
+          "opponents": 51.75
+        },
+        "build_up_mid": {
+          "canada": 50.0,
+          "opponents": 50.25
+        },
+        "final_third": {
+          "canada": 41.25,
+          "opponents": 39.5
+        }
+      }
+    },
+    "measures": {
+      "men": {
+        "of": 48,
+        "line_breaks_per_50": {
+          "value": 101.43,
+          "rank": 26
+        },
+        "final_third_receptions_per_50": {
+          "value": 145.29,
+          "rank": 11
+        },
+        "ball_recovery_time_s": {
+          "value": 14.5,
+          "rank": 11
+        },
+        "pressed_outside_pct": {
+          "value": 81.33,
+          "rank": 9
+        },
+        "direct_share_pct": {
+          "value": 18.68,
+          "rank": 8
+        },
+        "pressure_duration_s": {
+          "value": 1.42,
+          "rank": 48
+        }
+      },
+      "women": {
+        "of": 12,
+        "line_breaks_per_50": {
+          "value": 121.87,
+          "rank": 4
+        },
+        "final_third_receptions_per_50": {
+          "value": 144.52,
+          "rank": 3
+        },
+        "ball_recovery_time_s": {
+          "value": 10.62,
+          "rank": 5
+        },
+        "pressed_outside_pct": {
+          "value": 77.73,
+          "rank": 7
+        },
+        "direct_share_pct": {
+          "value": 25.42,
+          "rank": 8
+        },
+        "pressure_duration_s": {
+          "value": 1.75,
+          "rank": 5
+        }
+      }
+    }
   }
 }
