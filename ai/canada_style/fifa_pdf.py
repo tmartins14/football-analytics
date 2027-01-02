@@ -21,6 +21,10 @@ SHAPE_HEADER = "Defensive Line Height & Team Length"
 SHAPE_COLUMNS = "High Block / Press Mid Block Low Block"
 SHAPE_BLOCKS = ("high", "mid", "low")
 SHAPE_PARTS = ("width_m", "length_m", "line_height_m")
+# The same page for a team with the ball, one pitch per phase.
+PHASE_SHAPE_HEADER = "In Possession Line Height & Team Length"
+PHASE_SHAPE_COLUMNS = "Build Up Low Build Up Mid Final Third Phase"
+SHAPE_PHASES = ("build_up_low", "build_up_mid", "final_third")
 
 
 @dataclass(frozen=True)
@@ -81,18 +85,19 @@ def extract_pages(pdf_path: Path) -> list[str]:
     return pages
 
 
-def extract_shape_labels(pdf_path: Path, pages: list[str]) -> ShapeLabels:
-    """Read the distances on the two out-of-possession shape pages, with their positions.
+def extract_shape_labels(pdf_path: Path, pages: list[str], header: str = SHAPE_HEADER) -> ShapeLabels:
+    """Read the distances on a report's two shape pages, one per team, with their positions.
 
     Args:
         pdf_path: Report to read.
         pages: Text of every page, from extract_pages.
+        header: SHAPE_HEADER for the pages without the ball, PHASE_SHAPE_HEADER for those with it.
 
     Returns:
         Labels by page number, for each page whose text has the shape heading.
     """
     logging.getLogger("pdfminer").setLevel(logging.ERROR)
-    numbers = [number for number, text in enumerate(pages, start=1) if f"\n{SHAPE_HEADER} " in text]
+    numbers = [number for number, text in enumerate(pages, start=1) if f"\n{header} " in text]
     labels: ShapeLabels = {}
     with pdfplumber.open(pdf_path) as pdf:
         for number in numbers:
@@ -214,6 +219,24 @@ def read_total_pressures(pages: list[str], teams: tuple[str, str]) -> Readings:
     return _read_pair(pages, teams, "Defensive Pressure", r"^(\d+) Total Pressures (\d+)$")
 
 
+def read_pressure_stat(pages: list[str], teams: tuple[str, str], label: str, unit: str = "") -> Readings:
+    """Read another line of the Defensive Pressure page, such as Pressing Direction Inside.
+
+    Letters of the sideways word DIRECTION can land at either end of these lines.
+
+    Args:
+        pages: Text of every page.
+        teams: Team names in printed order.
+        label: Statistic as printed.
+        unit: Unit printed after each number, such as "s".
+
+    Returns:
+        The number for each team.
+    """
+    line = rf"^(?:[A-Z] )?{NUMBER}{unit} {re.escape(label)} {NUMBER}{unit}(?: [A-Z])?$"
+    return _read_pair(pages, teams, "Defensive Pressure", line)
+
+
 def read_key_stat(pages: list[str], teams: tuple[str, str], label: str) -> Readings:
     """Read a whole-number line of the Key Statistics page, such as Crosses.
 
@@ -247,12 +270,37 @@ def read_key_stat_pressures(pages: list[str], teams: tuple[str, str]) -> tuple[R
     )
 
 
-def read_shape(pages: list[str], labels: ShapeLabels, team: str) -> dict[tuple[str, str], Reading | None]:
-    """Read a team's width, length and line height for each block.
+def _read_pitches(
+    pages: list[str], labels: ShapeLabels, header: str, columns: str, names: tuple[str, ...]
+) -> dict[tuple[str, str], Reading | None]:
+    """Read width, length and line height from a page with one pitch per name, side by side.
 
-    The page has one pitch per block, side by side. On each pitch the width is
-    printed above the team, the length to its left and the line height to its
-    right. A pitch that doesn't have exactly those three labels is not read.
+    On each pitch the width is printed above the team, the length to its left
+    and the line height to its right. A pitch that doesn't have exactly those
+    three labels is not read.
+    """
+    readings: dict[tuple[str, str], Reading | None] = {(name, part): None for name in names for part in SHAPE_PARTS}
+    found = _find_once(pages, header, rf"^{re.escape(columns)}$")
+    if found is None:
+        return readings
+    page = found[1]
+    for column, name in enumerate(names):
+        on_pitch = sorted(
+            (label for label in labels.get(page, []) if int(label.x * len(names)) == column),
+            key=lambda label: label.x,
+        )
+        if len(on_pitch) != len(SHAPE_PARTS):
+            continue
+        length, width, line_height = on_pitch
+        if width.y >= min(length.y, line_height.y):
+            continue
+        for part, label in zip(SHAPE_PARTS, (width, length, line_height), strict=True):
+            readings[name, part] = Reading(float(label.metres), page)
+    return readings
+
+
+def read_shape(pages: list[str], labels: ShapeLabels, team: str) -> dict[tuple[str, str], Reading | None]:
+    """Read a team's width, length and line height without the ball, for each block.
 
     Args:
         pages: Text of every page.
@@ -262,26 +310,21 @@ def read_shape(pages: list[str], labels: ShapeLabels, team: str) -> dict[tuple[s
     Returns:
         A Reading or None for each (block, part), such as ("high", "width_m").
     """
-    readings: dict[tuple[str, str], Reading | None] = {
-        (block, part): None for block in SHAPE_BLOCKS for part in SHAPE_PARTS
-    }
-    found = _find_once(pages, f"{SHAPE_HEADER} {team}", rf"^{re.escape(SHAPE_COLUMNS)}$")
-    if found is None:
-        return readings
-    page = found[1]
-    for column, block in enumerate(SHAPE_BLOCKS):
-        on_pitch = sorted(
-            (label for label in labels.get(page, []) if int(label.x * len(SHAPE_BLOCKS)) == column),
-            key=lambda label: label.x,
-        )
-        if len(on_pitch) != len(SHAPE_PARTS):
-            continue
-        length, width, line_height = on_pitch
-        if width.y >= min(length.y, line_height.y):
-            continue
-        for part, label in zip(SHAPE_PARTS, (width, length, line_height), strict=True):
-            readings[block, part] = Reading(float(label.metres), page)
-    return readings
+    return _read_pitches(pages, labels, f"{SHAPE_HEADER} {team}", SHAPE_COLUMNS, SHAPE_BLOCKS)
+
+
+def read_phase_shape(pages: list[str], labels: ShapeLabels, team: str) -> dict[tuple[str, str], Reading | None]:
+    """Read a team's width, length and line height with the ball, for each phase.
+
+    Args:
+        pages: Text of every page.
+        labels: Labels from extract_shape_labels, read with PHASE_SHAPE_HEADER.
+        team: Team name as printed.
+
+    Returns:
+        A Reading or None for each (phase, part), such as ("build_up_low", "width_m").
+    """
+    return _read_pitches(pages, labels, f"{PHASE_SHAPE_HEADER} {team}", PHASE_SHAPE_COLUMNS, SHAPE_PHASES)
 
 
 def read_total_corners(pages: list[str], teams: tuple[str, str]) -> Readings:
