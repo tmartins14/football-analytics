@@ -1,0 +1,1143 @@
+{
+  "definition": {
+    "text": "With the ball, Canada spreads only as wide as it needs to move forward and hurt the opponent. Otherwise players stay close together, so they can win the ball back quickly if they lose it.",
+    "source_url": "https://www.tsn.ca/soccer/article/fast-aggressive-and-united-inside-canada-soccers-plan-to-create-a-national-style/",
+    "note": "The principle is Kenneth Heiner-Møller's, as reported by TSN. He gives no width in metres. The three tests are ours, not Canada Soccer's. They can't show that a width was right, or that it caused anything. The women's numbers are from Paris 2024, before Casey Stoney became head coach."
+  },
+  "width": [
+    {
+      "team_set": "men",
+      "tournament": "2026 World Cup",
+      "matches": 4,
+      "phases": [
+        {
+          "phase": "build_up_low",
+          "label": "Low build-up, with the ball",
+          "canada_m": 50.0,
+          "opponents_m": 54.75,
+          "comparison": "narrower"
+        },
+        {
+          "phase": "build_up_mid",
+          "label": "Mid build-up, with the ball",
+          "canada_m": 51.25,
+          "opponents_m": 51.75,
+          "comparison": "about the same"
+        },
+        {
+          "phase": "final_third",
+          "label": "Final third, with the ball",
+          "canada_m": 39.75,
+          "opponents_m": 41.25,
+          "comparison": "narrower"
+        }
+      ]
+    },
+    {
+      "team_set": "women",
+      "tournament": "Paris 2024",
+      "matches": 4,
+      "phases": [
+        {
+          "phase": "build_up_low",
+          "label": "Low build-up, with the ball",
+          "canada_m": 50.0,
+          "opponents_m": 51.75,
+          "comparison": "narrower"
+        },
+        {
+          "phase": "build_up_mid",
+          "label": "Mid build-up, with the ball",
+          "canada_m": 50.0,
+          "opponents_m": 50.25,
+          "comparison": "about the same"
+        },
+        {
+          "phase": "final_third",
+          "label": "Final third, with the ball",
+          "canada_m": 41.25,
+          "opponents_m": 39.5,
+          "comparison": "wider"
+        }
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "team_set": "men",
+      "test": "narrow",
+      "sentence": "At the 2026 World Cup, without the Qatar match, Canada's men with the ball were narrower than their opponents in low build-up (50 m against 54.75 m), about the same width in mid build-up (51.25 m against 51.75 m) and narrower in the final third (39.75 m against 41.25 m).",
+      "metric_ids": [
+        "shape_in_possession.build_up_low.width_m",
+        "shape_in_possession.build_up_mid.width_m",
+        "shape_in_possession.final_third.width_m"
+      ]
+    },
+    {
+      "team_set": "men",
+      "test": "enough",
+      "sentence": "At the 2026 World Cup, without the Qatar match, Canada's men, adjusted to 50% possession, averaged 101.43 completed line breaks a match (26th of 48, in the middle third) and 145.29 receptions in the final third (11th of 48, in the top third).",
+      "metric_ids": [
+        "derived.line_breaks_per_50_possession",
+        "derived.final_third_receptions_per_50_possession"
+      ]
+    },
+    {
+      "team_set": "men",
+      "test": "payoff",
+      "sentence": "At the 2026 World Cup, without the Qatar match, Canada's men took 14.5 seconds on average to win the ball back (11th of 48, in the top third, where 1st is the shortest), and spent 13% of their time without the ball in a counter-press (6th of 48, in the top third).",
+      "metric_ids": [
+        "pressure.ball_recovery_time_s",
+        "phase.out_of_possession.counter_press"
+      ]
+    },
+    {
+      "team_set": "women",
+      "test": "narrow",
+      "sentence": "At Paris 2024, Canada's women with the ball were narrower than their opponents in low build-up (50 m against 51.75 m), about the same width in mid build-up (50 m against 50.25 m) and wider in the final third (41.25 m against 39.5 m).",
+      "metric_ids": [
+        "shape_in_possession.build_up_low.width_m",
+        "shape_in_possession.build_up_mid.width_m",
+        "shape_in_possession.final_third.width_m"
+      ]
+    },
+    {
+      "team_set": "women",
+      "test": "enough",
+      "sentence": "At Paris 2024, Canada's women, adjusted to 50% possession, averaged 121.87 completed line breaks a match (4th of 12, in the top third) and 144.52 receptions in the final third (3rd of 12, in the top third).",
+      "metric_ids": [
+        "derived.line_breaks_per_50_possession",
+        "derived.final_third_receptions_per_50_possession"
+      ]
+    },
+    {
+      "team_set": "women",
+      "test": "payoff",
+      "sentence": "At Paris 2024, Canada's women took 10.62 seconds on average to win the ball back (5th of 12, in the middle third, where 1st is the shortest), and spent 13.75% of their time without the ball in a counter-press (6th of 12, in the middle third).",
+      "metric_ids": [
+        "pressure.ball_recovery_time_s",
+        "phase.out_of_possession.counter_press"
+      ]
+    }
+  ],
+  "rank_strips": [
+    {
+      "team_set": "men",
+      "tournament": "2026 World Cup",
+      "matches": 4,
+      "metric_id": "derived.pressed_outside_pct",
+      "label": "Pressed outside, away from the centre",
+      "unit": "% of presses shown inside or outside",
+      "principle": "press",
+      "median": 79.09,
+      "highlight": {
+        "team_id": "CAN",
+        "value": 81.33,
+        "rank": 9,
+        "of": 48
+      },
+      "teams": [
+        {
+          "team_id": "ALG",
+          "name": "Algeria",
+          "value": 74.8
+        },
+        {
+          "team_id": "ARG",
+          "name": "Argentina",
+          "value": 79.54
+        },
+        {
+          "team_id": "AUS",
+          "name": "Australia",
+          "value": 81.06
+        },
+        {
+          "team_id": "AUT",
+          "name": "Austria",
+          "value": 81.43
+        },
+        {
+          "team_id": "BEL",
+          "name": "Belgium",
+          "value": 80.83
+        },
+        {
+          "team_id": "BIH",
+          "name": "Bosnia and Herzegovina",
+          "value": 78.21
+        },
+        {
+          "team_id": "BRA",
+          "name": "Brazil",
+          "value": 76.9
+        },
+        {
+          "team_id": "CPV",
+          "name": "Cabo Verde",
+          "value": 80.7
+        },
+        {
+          "team_id": "CAN",
+          "name": "Canada",
+          "value": 81.33
+        },
+        {
+          "team_id": "COL",
+          "name": "Colombia",
+          "value": 76.79
+        },
+        {
+          "team_id": "COD",
+          "name": "Congo DR",
+          "value": 82.29
+        },
+        {
+          "team_id": "CRO",
+          "name": "Croatia",
+          "value": 77.28
+        },
+        {
+          "team_id": "CUW",
+          "name": "Curaçao",
+          "value": 78.63
+        },
+        {
+          "team_id": "CZE",
+          "name": "Czechia",
+          "value": 81.82
+        },
+        {
+          "team_id": "CIV",
+          "name": "Côte d'Ivoire",
+          "value": 77.55
+        },
+        {
+          "team_id": "ECU",
+          "name": "Ecuador",
+          "value": 79.72
+        },
+        {
+          "team_id": "EGY",
+          "name": "Egypt",
+          "value": 77.32
+        },
+        {
+          "team_id": "ENG",
+          "name": "England",
+          "value": 77.05
+        },
+        {
+          "team_id": "FRA",
+          "name": "France",
+          "value": 74.5
+        },
+        {
+          "team_id": "GER",
+          "name": "Germany",
+          "value": 75.15
+        },
+        {
+          "team_id": "GHA",
+          "name": "Ghana",
+          "value": 80.09
+        },
+        {
+          "team_id": "HAI",
+          "name": "Haiti",
+          "value": 80.84
+        },
+        {
+          "team_id": "IRN",
+          "name": "IR Iran",
+          "value": 80.03
+        },
+        {
+          "team_id": "IRQ",
+          "name": "Iraq",
+          "value": 80.48
+        },
+        {
+          "team_id": "JPN",
+          "name": "Japan",
+          "value": 80.7
+        },
+        {
+          "team_id": "JOR",
+          "name": "Jordan",
+          "value": 78.48
+        },
+        {
+          "team_id": "KOR",
+          "name": "Korea Republic",
+          "value": 76.55
+        },
+        {
+          "team_id": "MEX",
+          "name": "Mexico",
+          "value": 78.87
+        },
+        {
+          "team_id": "MAR",
+          "name": "Morocco",
+          "value": 79.3
+        },
+        {
+          "team_id": "NED",
+          "name": "Netherlands",
+          "value": 78.58
+        },
+        {
+          "team_id": "NZL",
+          "name": "New Zealand",
+          "value": 83.26
+        },
+        {
+          "team_id": "NOR",
+          "name": "Norway",
+          "value": 78.65
+        },
+        {
+          "team_id": "PAN",
+          "name": "Panama",
+          "value": 81.32
+        },
+        {
+          "team_id": "PAR",
+          "name": "Paraguay",
+          "value": 83.59
+        },
+        {
+          "team_id": "POR",
+          "name": "Portugal",
+          "value": 78.99
+        },
+        {
+          "team_id": "QAT",
+          "name": "Qatar",
+          "value": 82.23
+        },
+        {
+          "team_id": "KSA",
+          "name": "Saudi Arabia",
+          "value": 81.51
+        },
+        {
+          "team_id": "SCO",
+          "name": "Scotland",
+          "value": 80.47
+        },
+        {
+          "team_id": "SEN",
+          "name": "Senegal",
+          "value": 78.36
+        },
+        {
+          "team_id": "RSA",
+          "name": "South Africa",
+          "value": 77.09
+        },
+        {
+          "team_id": "ESP",
+          "name": "Spain",
+          "value": 78.69
+        },
+        {
+          "team_id": "SWE",
+          "name": "Sweden",
+          "value": 78.83
+        },
+        {
+          "team_id": "SUI",
+          "name": "Switzerland",
+          "value": 80.51
+        },
+        {
+          "team_id": "TUN",
+          "name": "Tunisia",
+          "value": 84.03
+        },
+        {
+          "team_id": "TUR",
+          "name": "Türkiye",
+          "value": 73.0
+        },
+        {
+          "team_id": "USA",
+          "name": "USA",
+          "value": 79.16
+        },
+        {
+          "team_id": "URU",
+          "name": "Uruguay",
+          "value": 76.16
+        },
+        {
+          "team_id": "UZB",
+          "name": "Uzbekistan",
+          "value": 79.03
+        }
+      ]
+    },
+    {
+      "team_set": "men",
+      "tournament": "2026 World Cup",
+      "matches": 4,
+      "metric_id": "derived.direct_share_pct",
+      "label": "Direct pressure",
+      "unit": "% of all pressures",
+      "principle": "press",
+      "median": 16.6,
+      "highlight": {
+        "team_id": "CAN",
+        "value": 18.68,
+        "rank": 8,
+        "of": 48
+      },
+      "teams": [
+        {
+          "team_id": "ALG",
+          "name": "Algeria",
+          "value": 14.98
+        },
+        {
+          "team_id": "ARG",
+          "name": "Argentina",
+          "value": 16.99
+        },
+        {
+          "team_id": "AUS",
+          "name": "Australia",
+          "value": 13.18
+        },
+        {
+          "team_id": "AUT",
+          "name": "Austria",
+          "value": 17.13
+        },
+        {
+          "team_id": "BEL",
+          "name": "Belgium",
+          "value": 14.35
+        },
+        {
+          "team_id": "BIH",
+          "name": "Bosnia and Herzegovina",
+          "value": 15.73
+        },
+        {
+          "team_id": "BRA",
+          "name": "Brazil",
+          "value": 15.99
+        },
+        {
+          "team_id": "CPV",
+          "name": "Cabo Verde",
+          "value": 13.26
+        },
+        {
+          "team_id": "CAN",
+          "name": "Canada",
+          "value": 18.68
+        },
+        {
+          "team_id": "COL",
+          "name": "Colombia",
+          "value": 17.56
+        },
+        {
+          "team_id": "COD",
+          "name": "Congo DR",
+          "value": 14.51
+        },
+        {
+          "team_id": "CRO",
+          "name": "Croatia",
+          "value": 17.21
+        },
+        {
+          "team_id": "CUW",
+          "name": "Curaçao",
+          "value": 16.28
+        },
+        {
+          "team_id": "CZE",
+          "name": "Czechia",
+          "value": 14.12
+        },
+        {
+          "team_id": "CIV",
+          "name": "Côte d'Ivoire",
+          "value": 16.74
+        },
+        {
+          "team_id": "ECU",
+          "name": "Ecuador",
+          "value": 22.16
+        },
+        {
+          "team_id": "EGY",
+          "name": "Egypt",
+          "value": 17.5
+        },
+        {
+          "team_id": "ENG",
+          "name": "England",
+          "value": 17.5
+        },
+        {
+          "team_id": "FRA",
+          "name": "France",
+          "value": 17.39
+        },
+        {
+          "team_id": "GER",
+          "name": "Germany",
+          "value": 20.44
+        },
+        {
+          "team_id": "GHA",
+          "name": "Ghana",
+          "value": 15.15
+        },
+        {
+          "team_id": "HAI",
+          "name": "Haiti",
+          "value": 17.65
+        },
+        {
+          "team_id": "IRN",
+          "name": "IR Iran",
+          "value": 16.93
+        },
+        {
+          "team_id": "IRQ",
+          "name": "Iraq",
+          "value": 18.21
+        },
+        {
+          "team_id": "JPN",
+          "name": "Japan",
+          "value": 17.08
+        },
+        {
+          "team_id": "JOR",
+          "name": "Jordan",
+          "value": 14.46
+        },
+        {
+          "team_id": "KOR",
+          "name": "Korea Republic",
+          "value": 15.28
+        },
+        {
+          "team_id": "MEX",
+          "name": "Mexico",
+          "value": 16.62
+        },
+        {
+          "team_id": "MAR",
+          "name": "Morocco",
+          "value": 20.96
+        },
+        {
+          "team_id": "NED",
+          "name": "Netherlands",
+          "value": 15.23
+        },
+        {
+          "team_id": "NZL",
+          "name": "New Zealand",
+          "value": 16.59
+        },
+        {
+          "team_id": "NOR",
+          "name": "Norway",
+          "value": 16.28
+        },
+        {
+          "team_id": "PAN",
+          "name": "Panama",
+          "value": 23.24
+        },
+        {
+          "team_id": "PAR",
+          "name": "Paraguay",
+          "value": 19.6
+        },
+        {
+          "team_id": "POR",
+          "name": "Portugal",
+          "value": 12.56
+        },
+        {
+          "team_id": "QAT",
+          "name": "Qatar",
+          "value": 14.16
+        },
+        {
+          "team_id": "KSA",
+          "name": "Saudi Arabia",
+          "value": 13.53
+        },
+        {
+          "team_id": "SCO",
+          "name": "Scotland",
+          "value": 14.06
+        },
+        {
+          "team_id": "SEN",
+          "name": "Senegal",
+          "value": 16.11
+        },
+        {
+          "team_id": "RSA",
+          "name": "South Africa",
+          "value": 15.36
+        },
+        {
+          "team_id": "ESP",
+          "name": "Spain",
+          "value": 15.04
+        },
+        {
+          "team_id": "SWE",
+          "name": "Sweden",
+          "value": 17.46
+        },
+        {
+          "team_id": "SUI",
+          "name": "Switzerland",
+          "value": 17.77
+        },
+        {
+          "team_id": "TUN",
+          "name": "Tunisia",
+          "value": 16.33
+        },
+        {
+          "team_id": "TUR",
+          "name": "Türkiye",
+          "value": 25.1
+        },
+        {
+          "team_id": "USA",
+          "name": "USA",
+          "value": 20.07
+        },
+        {
+          "team_id": "URU",
+          "name": "Uruguay",
+          "value": 17.45
+        },
+        {
+          "team_id": "UZB",
+          "name": "Uzbekistan",
+          "value": 16.17
+        }
+      ]
+    },
+    {
+      "team_set": "men",
+      "tournament": "2026 World Cup",
+      "matches": 4,
+      "metric_id": "pressure.avg_pressure_duration_s",
+      "label": "Pressure duration",
+      "unit": "seconds on average",
+      "principle": "press",
+      "median": 1.58,
+      "highlight": {
+        "team_id": "CAN",
+        "value": 1.42,
+        "rank": 48,
+        "of": 48
+      },
+      "teams": [
+        {
+          "team_id": "ALG",
+          "name": "Algeria",
+          "value": 1.62
+        },
+        {
+          "team_id": "ARG",
+          "name": "Argentina",
+          "value": 1.59
+        },
+        {
+          "team_id": "AUS",
+          "name": "Australia",
+          "value": 1.56
+        },
+        {
+          "team_id": "AUT",
+          "name": "Austria",
+          "value": 1.44
+        },
+        {
+          "team_id": "BEL",
+          "name": "Belgium",
+          "value": 1.53
+        },
+        {
+          "team_id": "BIH",
+          "name": "Bosnia and Herzegovina",
+          "value": 1.49
+        },
+        {
+          "team_id": "BRA",
+          "name": "Brazil",
+          "value": 1.63
+        },
+        {
+          "team_id": "CPV",
+          "name": "Cabo Verde",
+          "value": 1.47
+        },
+        {
+          "team_id": "CAN",
+          "name": "Canada",
+          "value": 1.42
+        },
+        {
+          "team_id": "COL",
+          "name": "Colombia",
+          "value": 1.46
+        },
+        {
+          "team_id": "COD",
+          "name": "Congo DR",
+          "value": 1.69
+        },
+        {
+          "team_id": "CRO",
+          "name": "Croatia",
+          "value": 1.53
+        },
+        {
+          "team_id": "CUW",
+          "name": "Curaçao",
+          "value": 1.56
+        },
+        {
+          "team_id": "CZE",
+          "name": "Czechia",
+          "value": 1.6
+        },
+        {
+          "team_id": "CIV",
+          "name": "Côte d'Ivoire",
+          "value": 1.67
+        },
+        {
+          "team_id": "ECU",
+          "name": "Ecuador",
+          "value": 1.54
+        },
+        {
+          "team_id": "EGY",
+          "name": "Egypt",
+          "value": 1.53
+        },
+        {
+          "team_id": "ENG",
+          "name": "England",
+          "value": 1.64
+        },
+        {
+          "team_id": "FRA",
+          "name": "France",
+          "value": 1.66
+        },
+        {
+          "team_id": "GER",
+          "name": "Germany",
+          "value": 1.68
+        },
+        {
+          "team_id": "GHA",
+          "name": "Ghana",
+          "value": 1.63
+        },
+        {
+          "team_id": "HAI",
+          "name": "Haiti",
+          "value": 1.52
+        },
+        {
+          "team_id": "IRN",
+          "name": "IR Iran",
+          "value": 1.58
+        },
+        {
+          "team_id": "IRQ",
+          "name": "Iraq",
+          "value": 1.7
+        },
+        {
+          "team_id": "JPN",
+          "name": "Japan",
+          "value": 1.66
+        },
+        {
+          "team_id": "JOR",
+          "name": "Jordan",
+          "value": 1.67
+        },
+        {
+          "team_id": "KOR",
+          "name": "Korea Republic",
+          "value": 1.58
+        },
+        {
+          "team_id": "MEX",
+          "name": "Mexico",
+          "value": 1.58
+        },
+        {
+          "team_id": "MAR",
+          "name": "Morocco",
+          "value": 1.65
+        },
+        {
+          "team_id": "NED",
+          "name": "Netherlands",
+          "value": 1.55
+        },
+        {
+          "team_id": "NZL",
+          "name": "New Zealand",
+          "value": 1.78
+        },
+        {
+          "team_id": "NOR",
+          "name": "Norway",
+          "value": 1.59
+        },
+        {
+          "team_id": "PAN",
+          "name": "Panama",
+          "value": 1.66
+        },
+        {
+          "team_id": "PAR",
+          "name": "Paraguay",
+          "value": 1.52
+        },
+        {
+          "team_id": "POR",
+          "name": "Portugal",
+          "value": 1.63
+        },
+        {
+          "team_id": "QAT",
+          "name": "Qatar",
+          "value": 1.55
+        },
+        {
+          "team_id": "KSA",
+          "name": "Saudi Arabia",
+          "value": 1.51
+        },
+        {
+          "team_id": "SCO",
+          "name": "Scotland",
+          "value": 1.69
+        },
+        {
+          "team_id": "SEN",
+          "name": "Senegal",
+          "value": 1.67
+        },
+        {
+          "team_id": "RSA",
+          "name": "South Africa",
+          "value": 1.5
+        },
+        {
+          "team_id": "ESP",
+          "name": "Spain",
+          "value": 1.58
+        },
+        {
+          "team_id": "SWE",
+          "name": "Sweden",
+          "value": 1.52
+        },
+        {
+          "team_id": "SUI",
+          "name": "Switzerland",
+          "value": 1.65
+        },
+        {
+          "team_id": "TUN",
+          "name": "Tunisia",
+          "value": 1.58
+        },
+        {
+          "team_id": "TUR",
+          "name": "Türkiye",
+          "value": 1.57
+        },
+        {
+          "team_id": "USA",
+          "name": "USA",
+          "value": 1.5
+        },
+        {
+          "team_id": "URU",
+          "name": "Uruguay",
+          "value": 1.49
+        },
+        {
+          "team_id": "UZB",
+          "name": "Uzbekistan",
+          "value": 1.59
+        }
+      ]
+    },
+    {
+      "team_set": "women",
+      "tournament": "Paris 2024",
+      "matches": 4,
+      "metric_id": "derived.pressed_outside_pct",
+      "label": "Pressed outside, away from the centre",
+      "unit": "% of presses shown inside or outside",
+      "principle": "press",
+      "median": 78.52,
+      "highlight": {
+        "team_id": "CAN-W",
+        "value": 77.73,
+        "rank": 7,
+        "of": 12
+      },
+      "teams": [
+        {
+          "team_id": "AUS-W",
+          "name": "Australia",
+          "value": 76.21
+        },
+        {
+          "team_id": "BRA-W",
+          "name": "Brazil",
+          "value": 75.47
+        },
+        {
+          "team_id": "CAN-W",
+          "name": "Canada",
+          "value": 77.73
+        },
+        {
+          "team_id": "COL-W",
+          "name": "Colombia",
+          "value": 81.39
+        },
+        {
+          "team_id": "FRA-W",
+          "name": "France",
+          "value": 72.33
+        },
+        {
+          "team_id": "GER-W",
+          "name": "Germany",
+          "value": 82.18
+        },
+        {
+          "team_id": "JPN-W",
+          "name": "Japan",
+          "value": 81.79
+        },
+        {
+          "team_id": "NZL-W",
+          "name": "New Zealand",
+          "value": 81.48
+        },
+        {
+          "team_id": "NGA-W",
+          "name": "Nigeria",
+          "value": 83.37
+        },
+        {
+          "team_id": "ESP-W",
+          "name": "Spain",
+          "value": 71.8
+        },
+        {
+          "team_id": "USA-W",
+          "name": "USA",
+          "value": 76.79
+        },
+        {
+          "team_id": "ZAM-W",
+          "name": "Zambia",
+          "value": 79.32
+        }
+      ]
+    },
+    {
+      "team_set": "women",
+      "tournament": "Paris 2024",
+      "matches": 4,
+      "metric_id": "derived.direct_share_pct",
+      "label": "Direct pressure",
+      "unit": "% of all pressures",
+      "principle": "press",
+      "median": 26.57,
+      "highlight": {
+        "team_id": "CAN-W",
+        "value": 25.42,
+        "rank": 8,
+        "of": 12
+      },
+      "teams": [
+        {
+          "team_id": "AUS-W",
+          "name": "Australia",
+          "value": 22.8
+        },
+        {
+          "team_id": "BRA-W",
+          "name": "Brazil",
+          "value": 30.37
+        },
+        {
+          "team_id": "CAN-W",
+          "name": "Canada",
+          "value": 25.42
+        },
+        {
+          "team_id": "COL-W",
+          "name": "Colombia",
+          "value": 25.97
+        },
+        {
+          "team_id": "FRA-W",
+          "name": "France",
+          "value": 28.5
+        },
+        {
+          "team_id": "GER-W",
+          "name": "Germany",
+          "value": 30.1
+        },
+        {
+          "team_id": "JPN-W",
+          "name": "Japan",
+          "value": 21.38
+        },
+        {
+          "team_id": "NZL-W",
+          "name": "New Zealand",
+          "value": 27.18
+        },
+        {
+          "team_id": "NGA-W",
+          "name": "Nigeria",
+          "value": 23.46
+        },
+        {
+          "team_id": "ESP-W",
+          "name": "Spain",
+          "value": 34.72
+        },
+        {
+          "team_id": "USA-W",
+          "name": "USA",
+          "value": 31.06
+        },
+        {
+          "team_id": "ZAM-W",
+          "name": "Zambia",
+          "value": 22.96
+        }
+      ]
+    },
+    {
+      "team_set": "women",
+      "tournament": "Paris 2024",
+      "matches": 4,
+      "metric_id": "pressure.avg_pressure_duration_s",
+      "label": "Pressure duration",
+      "unit": "seconds on average",
+      "principle": "press",
+      "median": 1.71,
+      "highlight": {
+        "team_id": "CAN-W",
+        "value": 1.75,
+        "rank": 5,
+        "of": 12
+      },
+      "teams": [
+        {
+          "team_id": "AUS-W",
+          "name": "Australia",
+          "value": 1.73
+        },
+        {
+          "team_id": "BRA-W",
+          "name": "Brazil",
+          "value": 1.66
+        },
+        {
+          "team_id": "CAN-W",
+          "name": "Canada",
+          "value": 1.75
+        },
+        {
+          "team_id": "COL-W",
+          "name": "Colombia",
+          "value": 1.67
+        },
+        {
+          "team_id": "FRA-W",
+          "name": "France",
+          "value": 1.68
+        },
+        {
+          "team_id": "GER-W",
+          "name": "Germany",
+          "value": 1.78
+        },
+        {
+          "team_id": "JPN-W",
+          "name": "Japan",
+          "value": 1.7
+        },
+        {
+          "team_id": "NZL-W",
+          "name": "New Zealand",
+          "value": 1.78
+        },
+        {
+          "team_id": "NGA-W",
+          "name": "Nigeria",
+          "value": 1.59
+        },
+        {
+          "team_id": "ESP-W",
+          "name": "Spain",
+          "value": 1.86
+        },
+        {
+          "team_id": "USA-W",
+          "name": "USA",
+          "value": 1.75
+        },
+        {
+          "team_id": "ZAM-W",
+          "name": "Zambia",
+          "value": 1.48
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "contract_version": "1.0.0",
+    "run_id": "20270102T161826Z-56d5375",
+    "matches": 8,
+    "excluded": [
+      "Canada v Qatar, 2026 World Cup"
+    ],
+    "reason": "Qatar had two players sent off, so the match is left out for both teams.",
+    "source": "FIFA Training Centre's match reports, partly via Worldcup26 (CC BY 4.0)"
+  }
+}

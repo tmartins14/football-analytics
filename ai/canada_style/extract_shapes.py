@@ -144,6 +144,29 @@ def load_readings(path: Path) -> list[ShapeReading]:
         ]
 
 
+def canada_matches(database: Path) -> list[tuple[str, str, dict[str, str]]]:
+    """List Canada's men's matches.
+
+    Args:
+        database: DuckDB file built by dbt.
+
+    Returns:
+        Match ID, link to FIFA's report, and team name to team_id, for each match.
+    """
+    rows = query(
+        database,
+        """
+        select match_id, source_url, home.team_name, home.team_id, away.team_name, away.team_id
+        from dim_match
+        inner join dim_team as home on home_team_id = home.team_id
+        inner join dim_team as away on away_team_id = away.team_id
+        where 'CAN' in (home_team_id, away_team_id)
+        order by match_id
+        """,
+    )
+    return [(match_id, url, {home: home_id, away: away_id}) for match_id, url, home, home_id, away, away_id in rows]
+
+
 def main() -> int:
     """Read the reports for Canada's men's matches and write the CSV.
 
@@ -155,26 +178,16 @@ def main() -> int:
         print("FAILED: no facts table yet. Run `make canada` first.", file=sys.stderr)
         return 1
     log = start_run(paths)
-    matches = query(
-        paths.database,
-        """
-        select match_id, source_url, home.team_name, home.team_id, away.team_name, away.team_id
-        from dim_match
-        inner join dim_team as home on home_team_id = home.team_id
-        inner join dim_team as away on away_team_id = away.team_id
-        where 'CAN' in (home_team_id, away_team_id)
-        order by match_id
-        """,
-    )
+    matches = canada_matches(paths.database)
     readings = []
-    for match_id, source_url, home_name, home_id, away_name, away_id in matches:
+    for match_id, source_url, teams in matches:
         started = time.monotonic()
         pdf_path = paths.raw_dir / "fifa_reports" / f"{match_id}.pdf"
         try:
             sha256, _ = fetch_file(source_url, pdf_path)
             pages = fifa_pdf.extract_pages(pdf_path)
             labels = fifa_pdf.extract_shape_labels(pdf_path, pages)
-            found = read_report(match_id, source_url, {home_name: home_id, away_name: away_id}, pages, labels)
+            found = read_report(match_id, source_url, teams, pages, labels)
         except (FetchError, ShapeError) as error:
             log.log(f"shapes.{match_id}", "failed", duration_ms=elapsed_ms(started), reason=str(error))
             print(f"FAILED: {error}", file=sys.stderr)

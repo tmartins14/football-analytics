@@ -427,7 +427,7 @@ def women_verdicts(rankings: Rankings, shapes: dict | None) -> dict[str, dict]:
     }
 
 
-def _metadata(run_id: str, reason: str, source: str) -> dict:
+def build_metadata(run_id: str, reason: str, source: str) -> dict:
     """Build the metadata block. matches counts Canada's matches in both sets."""
     return {
         "contract_version": "1.0.0",
@@ -458,7 +458,7 @@ def build_scorecard(rankings: Rankings, shapes: dict[str, dict] | None, run_id: 
             {"principle": principle, "label": label, "men": men[principle], "women": women[principle]}
             for principle, label in labels.items()
         ],
-        "metadata": _metadata(
+        "metadata": build_metadata(
             run_id,
             EXCLUDED_REASON,
             "FIFA Training Centre via Worldcup26 (CC BY 4.0), and FIFA's match reports",
@@ -504,7 +504,7 @@ def build_rank_strips(rankings: Rankings, run_id: str) -> dict:
             )
     return {
         "rows": rows,
-        "metadata": _metadata(
+        "metadata": build_metadata(
             run_id,
             EXCLUDED_REASON,
             "FIFA Training Centre via Worldcup26 (CC BY 4.0), and FIFA's match reports",
@@ -524,7 +524,7 @@ def build_block_shapes(shapes: dict[str, dict], run_id: str) -> dict:
     """
     return {
         "sets": [shapes[team_set.key] for team_set in TEAM_SETS],
-        "metadata": _metadata(run_id, EXCLUDED_REASON, "FIFA Training Centre post-match summary reports"),
+        "metadata": build_metadata(run_id, EXCLUDED_REASON, "FIFA Training Centre post-match summary reports"),
     }
 
 

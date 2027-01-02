@@ -10,12 +10,15 @@ Contract version: 1.0.0
 | 2 | `claude/canada-02-key-moments` | 2936c29 | done | PASS | https://github.com/tmartins14/football-analytics/pull/44 | none |
 | 3 | `claude/canada-03-visuals` | 2151c2b | done | PASS | https://github.com/tmartins14/football-analytics/pull/45 | none; B approved and C cleared 2027-01-01 |
 | 4 | `claude/canada-04-ask-the-match` | 6e623e7 | done, all 25 questions run, holdouts once | PASS | https://github.com/tmartins14/football-analytics/pull/48 | none; A approved 2027-01-01. 25 number marks and nine answer approvals wait for Tyler until after 4c |
+| 4b | `claude/canada-04b-width-and-press` | 6723ae3 | done, three tries | PASS | https://github.com/tmartins14/football-analytics/pull/49 | none |
 
 Left out for lack of data: none
 
-Next action: stopped after stage 4, as Tyler asked on 2027-01-02. On Tyler's go-ahead, stage 4b starts. Then 4c, Tyler's marks and approvals, and stage 5. Pull request 48 is not merged before the marks and approvals are in.
+Next action: waiting for Tyler on two things: whether to add a machine learning stage before 4c, and the two stage 4c spec fixes below. Then 4c, Tyler's marks and approvals. The run stops before stage 5. Pull request 48 is merged before the stage 4b one, and not before the marks and approvals are in.
 
-Stage 4 check at 6e623e7: the checker replayed the full run from the saved answers, with a sender that stops on any call, and it made zero new calls. Two gaps in the stage 4c spec need Tyler's approval before 4c starts: its file list leaves out `ask/model_calls.py`, which must log the claim's text, and it lists an "opponent" field that the schema calls `label`.
+Stage 4b check at 6723ae3: the checker read all 31 reports with its own code and matched all 498 rows. It changed each of the 689 values in `style_detail.json`, and a test caught every change except to `run_id`. The first two checks failed on test coverage only.
+
+Stage 4 check at 6e623e7: the checker replayed the full run from the saved answers, with a sender that stops on any call, and it made zero new calls. Two gaps in the stage 4c spec need Tyler's approval before 4c starts: its file list leaves out `ask/model_calls.py`, which must log the claim's text, and it lists an "opponent" field that the schema calls `label`. A third gap is in the stage 5 spec: it says that passing lanes are not measured, but the stage 4b spec also wants the page to name play forced to one side and set triggers.
 
 Holdout run on 2027-01-02, with the frozen v3 prompts: i6, e7, b4 and b7 were answered and r5 was refused, for US$0.25. Over all 25 questions, the search found the expected passage in 10 of 12 (83.3%, target 90%, missed), every number matched, and all five refusals are right. Known weak point: b4 opens with what the coaches want, and gives only the length of the high block. The women's high block was also wider than their opponents', 39.75 m against 35.75 m, which the answer leaves out.
 
@@ -25,6 +28,7 @@ Merge state on 2027-01-01: stages 1, 1b and 2 (pull request 46), the dark-mode f
 
 Decisions by Tyler:
 
+- 2027-01-02, stage 4b: a third try is allowed after two failures, to add the missing test. The run then goes on, and stops before any front-end work (stage 5).
 - 2027-01-02, stage 4c: Tyler approved a new stage for the proof behind every claim, with one change to the draft: the proofs are listed in the last section of the page, not under each claim. The 25 number entries are marked after this stage, with their proofs open, and the nine answers are approved then too.
 - 2027-01-02, stage 4b: Tyler approved a new stage for optimal width and how Canada presses, with the changes to the locked files listed in `CHANGES.md`. It runs after stage 4 and does not touch Ask the Match.
 - 2027-01-02, stage 4: Tyler read the 19 different claims that come from articles and FIFA pages, and marked them all as supported (24 entries). The other 25 entries are numbers and wait for stage 4c.
