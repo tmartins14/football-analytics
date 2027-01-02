@@ -14,7 +14,7 @@ Contract version: 1.0.0
 
 Left out for lack of data: none
 
-Next action: stopped on stage 4b after two failures. Tyler decides whether a third builder adds the missing test. Then 4c, Tyler's marks and approvals, and stage 5. Pull request 48 is not merged before the marks and approvals are in.
+Next action: a third builder adds one test to stage 4b that rebuilds the content of `style_detail.json` and compares it with the committed file, and the checker checks again. Then 4c, Tyler's marks and approvals, and stage 5. Pull request 48 is not merged before the marks and approvals are in.
 
 Stage 4b, second check at 8db3f65: every control value, committed reading, rank and sentence is right. The spec's own line, that tests compare the file with the control values, passes. It fails because changes to other content of the committed `style_detail.json` pass the tests: the words of the women's "narrow" sentence, the `comparison` field, the other teams and medians in the strips, the start of two sentences, and the definition and its note. The coordinator had asked the checker to change words as well as numbers. Proposed fix: one test that rebuilds the content and compares it with the committed file.
 
@@ -28,6 +28,7 @@ Merge state on 2027-01-01: stages 1, 1b and 2 (pull request 46), the dark-mode f
 
 Decisions by Tyler:
 
+- 2027-01-02, stage 4b: a third try is allowed after two failures, to add the missing test. The run then goes on, and stops before any front-end work (stage 5).
 - 2027-01-02, stage 4c: Tyler approved a new stage for the proof behind every claim, with one change to the draft: the proofs are listed in the last section of the page, not under each claim. The 25 number entries are marked after this stage, with their proofs open, and the nine answers are approved then too.
 - 2027-01-02, stage 4b: Tyler approved a new stage for optimal width and how Canada presses, with the changes to the locked files listed in `CHANGES.md`. It runs after stage 4 and does not touch Ask the Match.
 - 2027-01-02, stage 4: Tyler read the 19 different claims that come from articles and FIFA pages, and marked them all as supported (24 entries). The other 25 entries are numbers and wait for stage 4c.
