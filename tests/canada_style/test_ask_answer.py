@@ -26,8 +26,17 @@ from ai.canada_style.ask.model_calls import (
     Reply,
     Request,
 )
-from ai.canada_style.ask.tools import GAPS, MAIN_CLAIM_FAILED, NO_ANSWER, REASONS, Tools, match_gaps, passage_evidence
-from ai.canada_style.export_visuals import validate
+from ai.canada_style.ask.tools import (
+    GAPS,
+    MAIN_CLAIM_FAILED,
+    NO_ANSWER,
+    REASONS,
+    ToolError,
+    Tools,
+    match_gaps,
+    passage_evidence,
+)
+from ai.canada_style.export_visuals import EXCLUDED_MATCH, validate
 
 REPLIES = json.loads((Path(__file__).parent / "fixtures/ask/replies.json").read_text(encoding="utf-8"))
 CONFIG = model_calls.load_config()
@@ -388,6 +397,61 @@ def test_a_known_gap_comes_before_the_picked_reason(facts, tmp_path):
     model = FakeModel("w_championship_refused")
     model.left["draft"][0]["missing"] = "prediction"
     assert _answerer(facts, tmp_path, model).answer(_question(W_QUESTION))["missing"] == GAPS[0].missing
+
+
+# --- What the plan and the draft are told ---
+
+
+def test_the_menu_says_what_the_plan_must_not_guess(facts):
+    """Which match the averages leave out, which metrics only the men have, and which belong to each principle."""
+    tools = Tools(facts, FakeLibrary([]))
+    menu = tools.menu()
+    assert [match for match, text in menu["matches"].items() if "left out of every average" in text] == [EXCLUDED_MATCH]
+    for metric_id, text in menu["metrics"].items():
+        if text.endswith(", men only"):
+            with pytest.raises(ToolError, match="not measured for the women"):
+                tools.get_metric("women", metric_id)
+    assert menu["metrics"]["key.pass_completion"].endswith(", men only")
+    assert not menu["metrics"]["key.goals"].endswith(", men only")
+    assert set(menu["principles"]) == {"press", "attack_quickly", "compact"}
+    listed = [metric_id for metrics in menu["principles"].values() for metric_id in metrics]
+    assert listed and set(listed) <= set(menu["metrics"])
+
+
+def test_each_match_and_the_average_leave_out_the_same_match(facts):
+    """The menu says so, so a plan has no reason to rebuild an average from single matches."""
+    tools = Tools(facts, FakeLibrary([]))
+    each = tools.get_metric("men", "key.goals", "each")
+    [average] = tools.get_metric("men", "key.goals")
+    assert EXCLUDED_MATCH not in " ".join(item.id for item in each)
+    assert average.readings[0].value == pytest.approx(sum(item.readings[0].value for item in each) / len(each))
+
+
+def test_prompts_do_not_repeat_an_open_question():
+    """Rules have to hold for any question of a kind. Holdouts are not compared, so a match can't give one away."""
+    prompts = " ".join(" ".join(step.prompt.lower().split()) for step in CONFIG.steps.values())
+    for question in evaluate.load_questions()[0]:
+        if not question.holdout:
+            words = re.findall(r"[\w'-]+", question.text.lower())
+            assert not [run for run in zip(*(words[start:] for start in range(5)), strict=False) if " ".join(run) in prompts], question.id
+
+
+@pytest.mark.parametrize(
+    "lookups",
+    [
+        [("rank_metric", "women", "phase.in_possession.attacking_transition"), ("rank_metric", "women", "key.goals")],
+        [("get_metric", "men", "phase.out_of_possession.high_press"), ("get_metric", "women", "phase.out_of_possession.high_press")],
+    ],
+)
+def test_facts_side_by_side_pass_as_separate_claims(facts, tmp_path, lookups):
+    """Two things about one team, or one thing about each team: every fact is its own claim, and none compares them."""
+    empty = dict.fromkeys(("query", "team", "principle", "metric_id", "match_id", "goal_id"))
+    kinds = {"rank_metric": "rank", "get_metric": "average"}
+    picks = [_pick(f"{team}:{metric}:{kinds[tool]}", "number") for tool, team, metric in lookups]
+    model = Drafts("high_press", _draft(*picks))
+    model.left["plan"] = [{"lookups": [empty | {"tool": tool, "team": team, "metric_id": metric} for tool, team, metric in lookups]}]
+    record = _answerer(facts, tmp_path, model).answer(_question("How do both teams play?"))
+    assert [claim["evidence_ids"] for claim in record["claims"]] == [[pick["evidence_id"]] for pick in picks]
 
 
 # --- What is not measured ---

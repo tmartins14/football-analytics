@@ -24,6 +24,8 @@ from ai.canada_style.export_visuals import (
     MEN,
     MEN_CSV_URL,
     PRESSURES,
+    SHAPE_METRICS,
+    STRIP_ROWS,
     WOMEN,
     WOMEN_REPORTS_URL,
     TeamSet,
@@ -34,7 +36,13 @@ from ai.canada_style.export_visuals import (
 
 TEAM_SETS = {"men": MEN, "women": WOMEN}
 TOOL_NAMES = ("search_passages", "get_metric", "rank_metric", "get_goal", "list_gaps")
+# The metrics stage 3 reports for each principle, so a plan does not have to guess them from their names.
+PRINCIPLE_METRICS = {
+    principle: [metric_id for metric_id, _, _, belongs_to in STRIP_ROWS if belongs_to == principle]
+    for principle in ("press", "attack_quickly")
+} | {"compact": list(SHAPE_METRICS)}
 SET_PIECES = ("throw_in", "corner", "free_kick")
+LEFT_OUT = f"Already left out of every average, every rank and \"each\". {EXCLUDED_REASON}"
 PARIS_NOTE = "These numbers are from Paris 2024, before Casey Stoney, who started in 2025."
 # Articles from this date on describe the women's 2026 team when they write about the women.
 WOMEN_2026 = "2026-01-01"
@@ -339,7 +347,8 @@ class Tools:
         """List what the plan can choose from.
 
         Returns:
-            Tool arguments the model may use: metrics, matches, goals and gaps.
+            Tool arguments the model may use: metrics, principles, matches, goals and gaps. It says which metrics
+            only the men have, and which match the averages leave out.
         """
         matches = self._rows(
             """
@@ -352,10 +361,24 @@ class Tools:
             """,
             [MEN.canada, WOMEN.canada] * 2,
         )
+        men_only = {
+            row[0]
+            for row in self._rows(
+                "select metric_id from fct_team_match_metric where team_id in (?, ?) group by metric_id having bool_and(team_id = ?)",
+                [MEN.canada, WOMEN.canada, MEN.canada],
+            )
+        }
         goals = self._rows("select goal_id, scorer, opponent, competition from dim_goal order by goal_id")
         return {
-            "metrics": {metric_id: f"{label} ({unit})" for metric_id, (label, unit) in self.metrics.items()},
-            "matches": {row[0]: f"{row[2]}, {row[3]}, {row[1]}" for row in matches},
+            "metrics": {
+                metric_id: f"{label} ({unit})" + (", men only" if metric_id in men_only else "")
+                for metric_id, (label, unit) in self.metrics.items()
+            },
+            "principles": PRINCIPLE_METRICS,
+            "matches": {
+                row[0]: f"{row[2]}, {row[3]}, {row[1]}" + (f". {LEFT_OUT}" if row[0] == EXCLUDED_MATCH else "")
+                for row in matches
+            },
             "goals": {row[0]: f"{row[1]} v {row[2]}, {row[3]}" for row in goals},
             "gaps": {gap.id: gap.missing for gap in GAPS},
         }

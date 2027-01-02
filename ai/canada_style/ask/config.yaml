@@ -13,8 +13,8 @@ models:
 
 # The prompt file and the output limit for each step. The limit includes the model's thinking.
 steps:
-  plan: {model: draft, prompt: plan.v1, max_output_tokens: 4000}
-  draft: {model: draft, prompt: draft.v1, max_output_tokens: 6000}
+  plan: {model: draft, prompt: plan.v2, max_output_tokens: 4000}
+  draft: {model: draft, prompt: draft.v2, max_output_tokens: 6000}
   judge: {model: judge, prompt: judge.v1, max_output_tokens: 3000}
 
 # US dollars per million tokens. A model with no price here is never called.
