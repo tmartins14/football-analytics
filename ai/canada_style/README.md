@@ -16,6 +16,8 @@ Run these from the repo root.
 | `make canada-moments` | Downloads the eight goals from StatsBomb open data, picks each key moment, rebuilds the tables and writes `output/moments.json` |
 | `uv run python -m ai.canada_style.extract_shapes` | Reads the team shape page in FIFA's reports for Canada's five men's matches into `data/team_shapes/readings.csv`, with page numbers. Run `make canada` first |
 | `uv run python -m ai.canada_style.export_visuals` | Writes `output/scorecard.json`, `output/rank_strips.json` and `output/block_shapes.json`. Run `make canada` first |
+| `uv run python -m ai.canada_style.extract_style` | Reads width with the ball, and how the women's teams pressed, from 31 of FIFA's reports into `data/style_detail/`. Run `make canada` first |
+| `uv run python -m ai.canada_style.export_style` | Writes `output/style_detail.json`. Run `make canada` and `extract_style` first |
 | `make canada-answers` | Answers the evaluation questions with Claude, under a daily cap. Needs gate A. `DRY_RUN=1` only prints the estimate. See [`ask/README.md`](ask/README.md) |
 | `make canada-test` | Runs the unit tests on small fixtures, with no network |
 | `make canada-verify` | Compares four metrics with FIFA's PDFs, writes `output/fifa_check.json` and updates the manifest. Run `make canada` first |
@@ -35,6 +37,8 @@ fetch_paris.py      FIFA's Paris 2024 PDFs       -> data/raw/paris_2024/ (not in
                     read by fifa_pdf.py        -> data/paris_2024/*.csv (in git)
 moments/            StatsBomb open data          -> data/goal_moments/*.csv (in git), output/moments.json
 extract_shapes.py   FIFA's men's reports         -> data/team_shapes/readings.csv (in git)
+extract_style.py    FIFA's reports, both teams   -> data/style_detail/width.csv, pressing_paris.csv (in git)
+export_style.py     facts table and those CSVs   -> output/style_detail.json
 export_visuals.py   facts table and shapes       -> output/scorecard.json, rank_strips.json, block_shapes.json
 transform/staging   read as text, cast, long shape -> stg_team_metrics, with a reject_reason
 transform/marts     dim_match, dim_team, dim_metric, fct_team_match_metric, rejected_rows,
@@ -93,6 +97,51 @@ in metres. Two checks settle it, and `extract_shapes.py` records both:
 
 If either fails, the export removes `block_shapes.json` and marks the "Stay compact" verdicts as `pending`.
 If someone finds the reading is wrong, set `EYE_CHECK_PASSED` to `False` and export again.
+
+## Optimal width and how Canada presses
+
+`style_detail.json` covers Canada's shape **with** the ball. `block_shapes.json` is the shape **without** it.
+
+**The principle** is Kenneth Heiner-Møller's, as reported by TSN. He gives no width in metres, so nothing here
+calls a width optimal. Two links are our interpretation, and the page does not credit them to anyone: width
+helps when it pulls opponents out of position (from Casey Stoney's words), and a narrow shape sets up the
+press that follows (from Jesse Marsch's).
+
+**The three tests are ours, not Canada Soccer's.** Python writes one fixed sentence for each, and there is no
+overall verdict.
+
+| Test | Rule |
+|---|---|
+| Narrow | 1 m or more narrower than opponents in the same matches is "narrower", within 1 m is "about the same", the rest is "wider" |
+| Enough | Third of the teams for completed line breaks and final-third receptions, both adjusted to 50% possession |
+| Payoff | Third of the teams for ball recovery time (1st is the shortest) and time in a counter-press |
+
+- The 1 m limit is the one the mid block uses. First-pass numbers had been seen when these rules were written.
+- The reading of FIFA's three numbers per phase is settled as for the blocks. The line height rises from Build
+  Up Low to Build Up Mid to Final Third for both teams in all 31 reports, and the arrows on pages 6 and 7 of
+  `2026-M073-RSA-CAN` match. If either check fails, the export removes `style_detail.json`.
+- **Shares are pooled**, all presses together. Widths, durations and adjusted numbers are averages per match.
+
+**Pressing direction** is defined in
+[FIFA's Football Language](https://www.fifatrainingcentre.com/en/resources-tools/football-language/out-of-possession/defensive-pressure/pressing/pressing-direction/index.php).
+"Shown outside" is a deliberate attempt to force the player with the ball away from the centre of the pitch.
+FIFA also has "neutral" and "from behind". The reports give no totals for those two, so "Pressed outside" is a share
+of the presses shown inside or outside only.
+
+- **Ordinary:** every team in both tournaments pressed outside far more than inside. The lowest share is 73% for
+  the men and 72% for the women. Canada's 81% and 78% are close to the medians of 79% and 79%.
+- **Stands out:** the men's pressures were the shortest of all 48 teams, 1.42 seconds on average.
+
+**What the numbers can't show:**
+
+- That Canada's width was right, or that being narrow caused a recovery or a goal. FIFA gives an average per
+  phase, not the width when the ball was lost.
+- A style: four matches per team are too few to prove one.
+- Casey Stoney's team. The women's numbers are from Paris 2024, before she started.
+- Where the men's width ranks among 48 teams. Only Canada's reports were read.
+- Whether Canada cut passing lanes, forced play to one side of the pitch, or used set triggers.
+
+The new values stay out of the facts table, because a new metric there would change the saved answers of Ask the Match.
 
 ## Key moments
 
