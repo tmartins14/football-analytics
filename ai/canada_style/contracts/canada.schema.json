@@ -1096,6 +1096,440 @@
           "$ref": "#/$defs/metadata"
         }
       }
+    },
+    "proofs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metadata",
+        "proofs"
+      ],
+      "properties": {
+        "metadata": {
+          "$ref": "#/$defs/metadata"
+        },
+        "proofs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "claim",
+              "type",
+              "team_set",
+              "appears_in",
+              "values",
+              "excluded",
+              "calculation",
+              "ranking",
+              "sources",
+              "checks",
+              "accepted",
+              "data_version"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "claim": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "match_value",
+                  "average",
+                  "average_with_rank",
+                  "share",
+                  "possession_adjusted",
+                  "against_opponents",
+                  "goal_count",
+                  "key_moment",
+                  "source"
+                ]
+              },
+              "team_set": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/teamKey"
+                  },
+                  {
+                    "const": "both"
+                  }
+                ]
+              },
+              "appears_in": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "section",
+                    "place"
+                  ],
+                  "properties": {
+                    "section": {
+                      "type": "string",
+                      "enum": [
+                        "scorecard",
+                        "press",
+                        "attack_quickly",
+                        "compact",
+                        "moments",
+                        "ask"
+                      ]
+                    },
+                    "place": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "minItems": 1
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "label",
+                    "match_id",
+                    "value",
+                    "unit",
+                    "status",
+                    "source_url",
+                    "page"
+                  ],
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "match_id": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "value": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "matches_fifa_report",
+                        "from_fifa_report",
+                        "not_compared",
+                        "differs",
+                        "unreadable",
+                        "event_data"
+                      ]
+                    },
+                    "source_url": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "page": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 1
+                    }
+                  }
+                }
+              },
+              "excluded": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "label",
+                    "match_id",
+                    "value",
+                    "unit",
+                    "status",
+                    "source_url",
+                    "page",
+                    "reason"
+                  ],
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "match_id": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "value": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "matches_fifa_report",
+                        "from_fifa_report",
+                        "not_compared",
+                        "differs",
+                        "unreadable",
+                        "event_data"
+                      ]
+                    },
+                    "source_url": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "page": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 1
+                    },
+                    "reason": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              },
+              "calculation": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "text",
+                      "result",
+                      "unit"
+                    ],
+                    "properties": {
+                      "text": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "result": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "ranking": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "first",
+                      "teams"
+                    ],
+                    "properties": {
+                      "first": {
+                        "type": "string",
+                        "enum": [
+                          "highest",
+                          "lowest"
+                        ]
+                      },
+                      "teams": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "team_id",
+                            "name",
+                            "value",
+                            "rank",
+                            "status"
+                          ],
+                          "properties": {
+                            "team_id": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "name": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "value": {
+                              "type": "number"
+                            },
+                            "rank": {
+                              "type": "integer",
+                              "minimum": 1
+                            },
+                            "status": {
+                              "type": "string",
+                              "enum": [
+                                "matches_fifa_report",
+                                "from_fifa_report",
+                                "not_compared",
+                                "differs",
+                                "unreadable",
+                                "event_data"
+                              ]
+                            }
+                          }
+                        },
+                        "minItems": 12,
+                        "maxItems": 48
+                      }
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "publisher",
+                    "title",
+                    "date",
+                    "url"
+                  ],
+                  "properties": {
+                    "publisher": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "title": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "date": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "url": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "minItems": 1
+              },
+              "checks": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "what",
+                    "result",
+                    "date"
+                  ],
+                  "properties": {
+                    "what": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "result": {
+                      "type": "string",
+                      "enum": [
+                        "passed",
+                        "failed",
+                        "not_done"
+                      ]
+                    },
+                    "date": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                },
+                "minItems": 1
+              },
+              "accepted": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "method",
+                      "date"
+                    ],
+                    "properties": {
+                      "method": {
+                        "type": "string",
+                        "enum": [
+                          "read",
+                          "code_match"
+                        ]
+                      },
+                      "date": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "data_version": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "run_id",
+                  "commit",
+                  "source_hashes"
+                ],
+                "properties": {
+                  "run_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "commit": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "source_hashes": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
     }
   }
 }

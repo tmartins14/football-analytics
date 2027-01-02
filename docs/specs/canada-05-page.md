@@ -9,7 +9,7 @@ One page at `/football/canada` that matches the mockup and draws everything from
 ## Before starting
 
 - `footballd3` 0.1.5 is on npm (gate C). Check with `npm view footballd3 version`. If it isn't, return BLOCKED.
-- Stages 1 to 4 and 4b passed the checker.
+- Stages 1 to 4, 4b and 4c passed the checker.
 
 ## The mockup is the reference
 
@@ -26,6 +26,7 @@ One page at `/football/canada` that matches the mockup and draws everything from
 | 7 | Ask the Match | `answers.json` |
 | 8 | How it was built | `run_manifest.json` |
 | 9 | Questions worth asking next | Copy from the mockup |
+| 10 | The proof behind each claim | `proofs.json` |
 
 It is one page. Do not add routes for Ask the Match or the pipeline. The mockup's sample answers, and placeholders are not content: the real files replace them.
 
@@ -36,7 +37,7 @@ app/football/canada/page.tsx, content.mdx
 components/canada/                 one component per section
 content/canada.ts                  all page copy
 lib/canada.ts                      loads and validates the data
-data/canada/                       the seven JSON files, plus SOURCE.json
+data/canada/                       the eight JSON files, plus SOURCE.json
 scripts/sync-canada-data.sh        copies the files from football-analytics
 e2e/canada.spec.ts
 ```
@@ -45,7 +46,7 @@ Also: add `canada` to `lib/sections.ts`, add a card on the football index, and a
 
 ## Data
 
-- `sync-canada-data.sh` takes the path to football-analytics, copies the seven files and the schema, and writes `SOURCE.json` with the commit and each file's hash.
+- `sync-canada-data.sh` takes the path to football-analytics, copies the eight files and the schema, and writes `SOURCE.json` with the commit and each file's hash.
 - `lib/canada.ts` validates every file against the schema at build time. An invalid file fails the build.
 - Components never compute a rank, average or verdict. If a value isn't in the data, it isn't on the page.
 
@@ -55,8 +56,9 @@ Also: add `canada` to `lib/sections.ts`, add a card on the football index, and a
 - **Shape:** buttons for high, mid and low block. If `block_shapes.json` is absent, hide the chart and show the compact verdict as not measured.
 - **How Canada presses:** inside the Press section, `rankStrip` with the rows from `style_detail.json`. Say that passing lanes are not measured.
 - **Optimal width:** inside the Stay compact section, the definition with its source link, `comparisonBars` for the three phases, and the three test sentences. Label it "with the ball", and label the shape chart "without the ball".
-- These two additions are agreed differences from the mockup. The page keeps its nine sections.
-- **Ask the Match:** one question open at a time, starting with the first. Receipts are links. A `not_measured` answer is shown as clearly as any other. State that answers were generated ahead of time.
+- **The proof behind each claim:** the last section. It follows "On the page" in `canada-04c-proofs`. The analysis above it shows no proofs, and a claim without a proof fails the build.
+- These three additions are agreed differences from the mockup.
+- **Ask the Match:** one question open at a time, starting with the first. Receipts are not shown here; they are in the last section. A `not_measured` answer is shown as clearly as any other. State that answers were generated ahead of time.
 - **Men and women:** the table shows both. One switch above the Press section, "Men, 2026 World Cup" or "Women, Paris 2024", changes the text and charts in the next three sections. It starts on the men. The women's view always says the matches were before Casey Stoney and that no public data exists for the 2026 title win. If the women's data is `null`, remove the column and the switch, and say why in one sentence.
 
 ## Existing gaps to fix
@@ -89,7 +91,8 @@ npx playwright test
 
 `canada.spec.ts` checks:
 
-- The nine sections appear in order.
+- The ten sections appear in order.
+- Every claim shown on the page is listed in the last section, and the high press proof shows 6, 10, 7 and 6.
 - The high press rank is 5 and the goals rank is 34, read from the data and shown on the page.
 - Each Ask the Match question opens, and one shows "Not measured".
 - A deliberately invalid data file fails the build.
