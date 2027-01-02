@@ -9,11 +9,11 @@ Contract version: 1.0.0
 | 1b | `claude/canada-01b-paris-2024` | c6b5c37 | done | PASS | https://github.com/tmartins14/football-analytics/pull/43 | none |
 | 2 | `claude/canada-02-key-moments` | 2936c29 | done | PASS | https://github.com/tmartins14/football-analytics/pull/44 | none |
 | 3 | `claude/canada-03-visuals` | 2151c2b | done | PASS | https://github.com/tmartins14/football-analytics/pull/45 | none; B approved and C cleared 2027-01-01 |
-| 4 | `claude/canada-04-ask-the-match` | ecb44d5 | first real run done; prompts improved | PASS at 573ee11 | https://github.com/tmartins14/football-analytics/pull/48 | none; A approved 2027-01-01 |
+| 4 | `claude/canada-04-ask-the-match` | ecb44d5 | second real run done, 20 open questions | PASS at 573ee11, before the second run | https://github.com/tmartins14/football-analytics/pull/48 | none; A approved 2027-01-01 |
 
 Left out for lack of data: none
 
-Next action: Tyler runs `make canada-answers` again with the v2 prompts. Then the coordinator compares all 20 answers with the first run (commit 80b1d70), b5 first, because the draft prompt allows numbers for both teams side by side.
+Next action: Tyler decides on a fix after the second real run (2027-01-02 UTC, 80 calls, US$0.86). The judge rejected the men's goals average in e3, b1 and b6 because the sentence does not say that the Qatar match is left out. The men's other averages have the same gap. b5 now has numbers but lost what the coaches want. The prompts are not frozen and the holdouts have not run. Tyler marks no claims yet.
 
 Gate C cleared on 2027-01-01: Tyler published `footballd3` 0.1.5 to npm. The published files match `main` at 8fc9704.
 

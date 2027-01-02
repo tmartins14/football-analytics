@@ -1,0 +1,220 @@
+{
+  "question_id": "i4",
+  "question": "What does Jesse Marsch mean by dynamic possession?",
+  "status": "not_measured",
+  "claims": [],
+  "missing": "The evidence gathered does not answer this question.",
+  "model": "claude-sonnet-5-6",
+  "cache_key": "6630351a04581b4fff29e8fe74ea58a2580f92f46a235d2ee19e1d412c0d86e7",
+  "prompt_versions": [
+    "plan.v2",
+    "draft.v2",
+    "judge.v1"
+  ],
+  "lookups": [
+    {
+      "tool": "search_passages",
+      "query": "Jesse Marsch dynamic possession",
+      "team": "men",
+      "principle": null,
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    }
+  ],
+  "tool_errors": [],
+  "attempts": [
+    {
+      "status": "not_measured",
+      "claims": [],
+      "missing": "not-in-evidence"
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "passage",
+      "id": "tsn-style-04",
+      "label": "TSN: Fast, aggressive and united: Inside Canada Soccer's plan to create a national style",
+      "url": "https://www.tsn.ca/soccer/article/fast-aggressive-and-united-inside-canada-soccers-plan-to-create-a-national-style/",
+      "text": "TSN, Fast, aggressive and united: Inside Canada Soccer's plan to create a national style, 2026-10-02.\nTSN reported that Jesse Marsch, the men's coach, wants Canada to play at a high tempo, press, go forward directly and take the initiative. TSN reported that Jesse Marsch wants to control every phase of the game, through intense pressing, dynamic possession or quick reactions in transition. TSN reported that Jesse Marsch sees Belgium, with its technical players and dynamic possession, as a useful model for Canada. TSN reported that Jesse Marsch sees Colombia, which uses its athleticism in transition, as a useful model for Canada. The article suggests that Canada could borrow from both countries.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": true,
+      "sentences": [
+        [
+          "s1",
+          "TSN reported that Jesse Marsch, the men's coach, wants Canada to play at a high tempo, press, go forward directly and take the initiative."
+        ],
+        [
+          "s2",
+          "TSN reported that Jesse Marsch wants to control every phase of the game, through intense pressing, dynamic possession or quick reactions in transition."
+        ],
+        [
+          "s3",
+          "TSN reported that Jesse Marsch sees Belgium, with its technical players and dynamic possession, as a useful model for Canada."
+        ],
+        [
+          "s4",
+          "TSN reported that Jesse Marsch sees Colombia, which uses its athleticism in transition, as a useful model for Canada."
+        ]
+      ],
+      "voices": [
+        "canada",
+        "canada",
+        "canada",
+        "canada"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "tsn-marsch-vision-02",
+      "label": "TSN: Fast, fearless, and vocal: Jesse Marsch's vision for Canada's soccer future",
+      "url": "https://www.tsn.ca/soccer/article/fast-fearless-and-vocal-marschs-vision-for-canadas-soccer-future/",
+      "text": "TSN, Fast, fearless, and vocal: Jesse Marsch's vision for Canada's soccer future, 2025-09-18.\nJesse Marsch wants Canada's men to press, to go at opponents with the ball and to be ready for fast breaks. Jesse Marsch described what stands out in football at the highest level: \"It's the power and the speed and the dynamism of everything that happens.\" Jesse Marsch thinks his young men's squad is too quiet on the pitch, and uses exercises to get the players talking.",
+      "readings": [],
+      "team_set": "men",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "Jesse Marsch wants Canada's men to press, to go at opponents with the ball and to be ready for fast breaks."
+        ],
+        [
+          "s2",
+          "Jesse Marsch described what stands out in football at the highest level: \"It's the power and the speed and the dynamism of everything that happens.\""
+        ],
+        [
+          "s3",
+          "Jesse Marsch thinks his young men's squad is too quiet on the pitch, and uses exercises to get the players talking."
+        ]
+      ],
+      "voices": [
+        "canada",
+        "canada",
+        "canada"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "tsn-marsch-vision-01",
+      "label": "TSN: Fast, fearless, and vocal: Jesse Marsch's vision for Canada's soccer future",
+      "url": "https://www.tsn.ca/soccer/article/fast-fearless-and-vocal-marschs-vision-for-canadas-soccer-future/",
+      "text": "TSN, Fast, fearless, and vocal: Jesse Marsch's vision for Canada's soccer future, 2025-09-18.\nJesse Marsch wants to build Canada's men's team on speed and pressing, not on long spells of elegant passing. Jesse Marsch asked Canada's men to commit to pressing: to keep running and to hound opponents for the whole match. Kevin Blue, Canada Soccer's chief executive, said Jesse Marsch's coaching style suits the speed and athleticism of the men's squad. Early in the job Marsch presented figures which showed that the team's own errors in possession were behind most of the goals it let in.",
+      "readings": [],
+      "team_set": "men",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "Jesse Marsch wants to build Canada's men's team on speed and pressing, not on long spells of elegant passing."
+        ],
+        [
+          "s2",
+          "Jesse Marsch asked Canada's men to commit to pressing: to keep running and to hound opponents for the whole match."
+        ],
+        [
+          "s3",
+          "Kevin Blue, Canada Soccer's chief executive, said Jesse Marsch's coaching style suits the speed and athleticism of the men's squad."
+        ]
+      ],
+      "voices": [
+        "canada",
+        "canada",
+        "canada"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "mls-marsch-start-01",
+      "label": "MLSsoccer.com: \"My patience has paid off\": Jesse Marsch's Canada journey begins vs. Netherlands, France",
+      "url": "https://www.mlssoccer.com/news/my-patience-has-paid-off-jesse-marsch-s-canada-journey-begins-vs-netherlands-france",
+      "text": "MLSsoccer.com, \"My patience has paid off\": Jesse Marsch's Canada journey begins vs. Netherlands, France, 2024-06-05.\nBefore his first match in charge of Canada's men, against the Netherlands, Jesse Marsch said the team would try to stay organised in every phase and to make the Dutch uncomfortable on the ball. Alphonso Davies said Jesse Marsch was trying to bring intensity and to use the Canadian men's pace, defending and hard work. Alistair Johnston described the Canadian men's new identity under Jesse Marsch as aggressive, with a defence that sets out to unsettle opponents. MLSsoccer.com traced Jesse Marsch's style back to the Red Bull clubs, known for hard running and high pressing.",
+      "readings": [],
+      "team_set": "men",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "Before his first match in charge of Canada's men, against the Netherlands, Jesse Marsch said the team would try to stay organised in every phase and to make the Dutch uncomfortable on the ball."
+        ],
+        [
+          "s2",
+          "Alphonso Davies said Jesse Marsch was trying to bring intensity and to use the Canadian men's pace, defending and hard work."
+        ],
+        [
+          "s3",
+          "Alistair Johnston described the Canadian men's new identity under Jesse Marsch as aggressive, with a defence that sets out to unsettle opponents."
+        ],
+        [
+          "s4",
+          "MLSsoccer.com traced Jesse Marsch's style back to the Red Bull clubs, known for hard running and high pressing."
+        ]
+      ],
+      "voices": [
+        "canada",
+        "canada",
+        "canada",
+        "writer"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "elite-soccer-marsch-01",
+      "label": "Elite Soccer: Jesse Marsch: A national identity",
+      "url": "https://elitesoccercoaching.net/player-and-coach-development/jesse-marsch-a-national-identity",
+      "text": "Elite Soccer, Jesse Marsch: A national identity, 2026-07-29.\nElite Soccer reported that Jesse Marsch wants one playing identity for all of Canada's national teams: men, women, boys and girls. Elite Soccer reported that Casey Stoney is working with Jesse Marsch on bringing one identity to Canada's men's and women's national teams. Elite Soccer reported that Jesse Marsch describes his approach with the words \"we always want to be the aggressor\". Elite Soccer reported that Jesse Marsch builds his approach on tactical roles and on how players work together on the pitch. Elite Soccer reported that Jesse Marsch wants his team to dominate every part of the game, while admitting that this is impossible. He calls the approach a belief system.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": true,
+      "covers_women": true,
+      "sentences": [
+        [
+          "s1",
+          "Elite Soccer reported that Jesse Marsch wants one playing identity for all of Canada's national teams: men, women, boys and girls."
+        ],
+        [
+          "s2",
+          "Elite Soccer reported that Casey Stoney is working with Jesse Marsch on bringing one identity to Canada's men's and women's national teams."
+        ],
+        [
+          "s3",
+          "Elite Soccer reported that Jesse Marsch describes his approach with the words \"we always want to be the aggressor\"."
+        ],
+        [
+          "s4",
+          "Elite Soccer reported that Jesse Marsch builds his approach on tactical roles and on how players work together on the pitch."
+        ],
+        [
+          "s5",
+          "Elite Soccer reported that Jesse Marsch wants his team to dominate every part of the game, while admitting that this is impossible."
+        ]
+      ],
+      "voices": [
+        "canada",
+        "canada",
+        "canada",
+        "canada",
+        "canada"
+      ]
+    }
+  ]
+}

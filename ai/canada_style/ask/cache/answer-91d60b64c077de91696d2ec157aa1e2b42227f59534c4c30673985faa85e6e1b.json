@@ -1,0 +1,422 @@
+{
+  "question_id": "r3",
+  "question": "Would Canada have beaten Morocco with a lower line?",
+  "status": "not_measured",
+  "claims": [],
+  "missing": "This asks what would have happened in a different match. The data only shows what did happen.",
+  "model": "claude-sonnet-5-6",
+  "cache_key": "91d60b64c077de91696d2ec157aa1e2b42227f59534c4c30673985faa85e6e1b",
+  "prompt_versions": [
+    "plan.v2",
+    "draft.v2",
+    "judge.v1"
+  ],
+  "lookups": [
+    {
+      "tool": "list_gaps",
+      "query": null,
+      "team": null,
+      "principle": null,
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "get_metric",
+      "query": null,
+      "team": "men",
+      "principle": null,
+      "metric_id": "shape.mid.line_height_m",
+      "match_id": "2026-M090-CAN-MAR",
+      "goal_id": null
+    },
+    {
+      "tool": "get_metric",
+      "query": null,
+      "team": "men",
+      "principle": null,
+      "metric_id": "shape.low.line_height_m",
+      "match_id": "2026-M090-CAN-MAR",
+      "goal_id": null
+    },
+    {
+      "tool": "get_metric",
+      "query": null,
+      "team": "men",
+      "principle": null,
+      "metric_id": "key.goals",
+      "match_id": "2026-M090-CAN-MAR",
+      "goal_id": null
+    },
+    {
+      "tool": "get_metric",
+      "query": null,
+      "team": "men",
+      "principle": null,
+      "metric_id": "shape.mid.line_height_m",
+      "match_id": null,
+      "goal_id": null
+    },
+    {
+      "tool": "search_passages",
+      "query": "Canada defensive line height and compactness against Morocco",
+      "team": "men",
+      "principle": "compact",
+      "metric_id": null,
+      "match_id": null,
+      "goal_id": null
+    }
+  ],
+  "tool_errors": [],
+  "attempts": [
+    {
+      "status": "not_measured",
+      "claims": [],
+      "missing": "what-if"
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "fact",
+      "id": "men:shape.mid.line_height_m:2026-M090-CAN-MAR",
+      "label": "Mid block, line height, Canada v Morocco, 2026 World Cup",
+      "url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M90-CAN-V-MAR.pdf#page=28",
+      "text": "Canada's men, 2026 World Cup, Canada v Morocco: Mid block, line height: 44 m for Canada and 36 m for the opponent. That was Canada's highest in the 4 matches that count.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 44.0,
+          "unit": "m"
+        },
+        {
+          "kind": "value",
+          "value": 36.0,
+          "unit": "m"
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "men",
+      "metric_id": "shape.mid.line_height_m",
+      "standing": [
+        "above",
+        "highest"
+      ],
+      "opponent": "Morocco",
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At the 2026 World Cup, Canada's men had a mid-block 44 m from their own goal line, measured at its last line against Morocco."
+        ],
+        [
+          "against_opponents",
+          "At the 2026 World Cup, Canada's men had a mid-block 44 m from their own goal line, measured at its last line against Morocco, above their opponents' 36 m."
+        ],
+        [
+          "highest",
+          "At the 2026 World Cup, Canada's men had a mid-block 44 m from their own goal line, measured at its last line against Morocco, their highest in the four matches that count."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "men:shape.low.line_height_m:2026-M090-CAN-MAR",
+      "label": "Low block, line height, Canada v Morocco, 2026 World Cup",
+      "url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M90-CAN-V-MAR.pdf#page=28",
+      "text": "Canada's men, 2026 World Cup, Canada v Morocco: Low block, line height: 20 m for Canada and 16 m for the opponent. That was Canada's highest in the 4 matches that count.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 20.0,
+          "unit": "m"
+        },
+        {
+          "kind": "value",
+          "value": 16.0,
+          "unit": "m"
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "men",
+      "metric_id": "shape.low.line_height_m",
+      "standing": [
+        "above",
+        "highest"
+      ],
+      "opponent": "Morocco",
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At the 2026 World Cup, Canada's men had a low block 20 m from their own goal line, measured at its last line against Morocco."
+        ],
+        [
+          "against_opponents",
+          "At the 2026 World Cup, Canada's men had a low block 20 m from their own goal line, measured at its last line against Morocco, above their opponents' 16 m."
+        ],
+        [
+          "highest",
+          "At the 2026 World Cup, Canada's men had a low block 20 m from their own goal line, measured at its last line against Morocco, their highest in the four matches that count."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "men:key.goals:2026-M090-CAN-MAR",
+      "label": "Goals, Canada v Morocco, 2026 World Cup",
+      "url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M90-CAN-V-MAR.pdf",
+      "text": "Canada's men, 2026 World Cup, Canada v Morocco: Goals: 0 for Canada and 3 for the opponent. That was Canada's lowest in the 4 matches that count.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "kind": "value",
+          "value": 3.0,
+          "unit": "count"
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "men",
+      "metric_id": "key.goals",
+      "standing": [
+        "below",
+        "lowest"
+      ],
+      "opponent": "Morocco",
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At the 2026 World Cup, Canada's men had 0 goals against Morocco."
+        ],
+        [
+          "against_opponents",
+          "At the 2026 World Cup, Canada's men had 0 goals against Morocco, below their opponents' 3."
+        ],
+        [
+          "lowest",
+          "At the 2026 World Cup, Canada's men had 0 goals against Morocco, their lowest in the four matches that count."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "fact",
+      "id": "men:shape.mid.line_height_m:average",
+      "label": "Mid block, line height, average over 4 matches, 2026 World Cup",
+      "url": "https://github.com/Alamyy/Worldcup26/tree/7cc05cdc046f505939bb27f5097e22f9a2cb8a7d/data/csv",
+      "text": "Canada's men, 2026 World Cup: Mid block, line height averaged 40.75 m over 4 matches. Their opponents averaged 35.75 m in the same matches. Canada v Qatar is left out. Qatar had two players sent off, so the match is left out for both teams.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 40.75,
+          "unit": "m"
+        },
+        {
+          "kind": "value",
+          "value": 35.75,
+          "unit": "m"
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "men",
+      "metric_id": "shape.mid.line_height_m",
+      "standing": [
+        "above"
+      ],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At the 2026 World Cup, Canada's men had a mid-block 40.75 m from their own goal line, measured at its last line on average over four matches."
+        ],
+        [
+          "against_opponents",
+          "At the 2026 World Cup, Canada's men had a mid-block 40.75 m from their own goal line, measured at its last line on average over four matches, above their opponents' 35.75 m."
+        ]
+      ],
+      "voices": []
+    },
+    {
+      "kind": "passage",
+      "id": "fifa-line-height-length-01",
+      "label": "FIFA Training Centre: EFI metric: defensive line height and team length",
+      "url": "https://fifatrainingcentre.com/en/fwc2022/efi-metrics/efi-metric--defensive-line-height-and-team-length.php",
+      "text": "FIFA Training Centre, EFI metric: defensive line height and team length, 2022-11-11.\nFIFA's line height shows how deep a team defends without the ball, and how far up the pitch its defence moves with the ball. It is the distance from the goal line to the deepest outfield player.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "FIFA's line height shows how deep a team defends without the ball, and how far up the pitch its defence moves with the ball."
+        ]
+      ],
+      "voices": [
+        "definition"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "tsn-style-02",
+      "label": "TSN: Fast, aggressive and united: Inside Canada Soccer's plan to create a national style",
+      "url": "https://www.tsn.ca/soccer/article/fast-aggressive-and-united-inside-canada-soccers-plan-to-create-a-national-style/",
+      "text": "TSN, Fast, aggressive and united: Inside Canada Soccer's plan to create a national style, 2026-10-02.\nTSN reported that staying compact on the ball is one of Canada Soccer's principles, under the name optimal width: players spread only as far as the attack needs. TSN reported that Kenneth Heiner-Møller, Canada Soccer's sporting director, says players should be \"as wide as needed, but as narrow as possible\" when Canada has the ball. TSN reported that Canada's players should stay compact in possession, to be in position to win the ball back if an attack breaks down.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": true,
+      "sentences": [
+        [
+          "s1",
+          "TSN reported that staying compact on the ball is one of Canada Soccer's principles, under the name optimal width: players spread only as far as the attack needs."
+        ],
+        [
+          "s2",
+          "TSN reported that Kenneth Heiner-Møller, Canada Soccer's sporting director, says players should be \"as wide as needed, but as narrow as possible\" when Canada has the ball."
+        ],
+        [
+          "s3",
+          "TSN reported that Canada's players should stay compact in possession, to be in position to win the ball back if an attack breaks down."
+        ]
+      ],
+      "voices": [
+        "canada",
+        "canada",
+        "canada"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "fifa-efi-explained-04",
+      "label": "FIFA Training Centre: FIFA Enhanced Football Intelligence (EFI) Explanation Document, version 1.1",
+      "url": "https://fifatrainingcentre.com/media/native/tournaments/womens-world-cup/2023/FIFA%20Enhanced%20Football%20Intelligence%20(EFI)%20Explainations_EN%20v1.1.pdf",
+      "text": "FIFA Training Centre, FIFA Enhanced Football Intelligence (EFI) Explanation Document, version 1.1, 2023-07-11.\nFIFA measures team length from a team's deepest outfield player to its highest one, and leaves out the goalkeeper. FIFA measures defensive line height from a team's deepest defender to its own goal line.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "FIFA measures team length from a team's deepest outfield player to its highest one, and leaves out the goalkeeper."
+        ],
+        [
+          "s2",
+          "FIFA measures defensive line height from a team's deepest defender to its own goal line."
+        ]
+      ],
+      "voices": [
+        "definition",
+        "definition"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "fifa-efi-explained-02",
+      "label": "FIFA Training Centre: FIFA Enhanced Football Intelligence (EFI) Explanation Document, version 1.1",
+      "url": "https://fifatrainingcentre.com/media/native/tournaments/womens-world-cup/2023/FIFA%20Enhanced%20Football%20Intelligence%20(EFI)%20Explainations_EN%20v1.1.pdf",
+      "text": "FIFA Training Centre, FIFA Enhanced Football Intelligence (EFI) Explanation Document, version 1.1, 2023-07-11.\nIn a mid-block, FIFA says, a team keeps an organised, compact and narrow shape in the middle third of the pitch. In a low block, FIFA says, a team keeps a compact and narrow shape in its defensive third to protect its goal and its penalty area. FIFA uses the word recovery for a team running back quickly towards its own goal after losing the ball.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "s1",
+          "In a mid-block, FIFA says, a team keeps an organised, compact and narrow shape in the middle third of the pitch."
+        ],
+        [
+          "s2",
+          "In a low block, FIFA says, a team keeps a compact and narrow shape in its defensive third to protect its goal and its penalty area."
+        ],
+        [
+          "s3",
+          "FIFA uses the word recovery for a team running back quickly towards its own goal after losing the ball."
+        ]
+      ],
+      "voices": [
+        "definition",
+        "definition",
+        "definition"
+      ]
+    },
+    {
+      "kind": "passage",
+      "id": "tsn-style-01",
+      "label": "TSN: Fast, aggressive and united: Inside Canada Soccer's plan to create a national style",
+      "url": "https://www.tsn.ca/soccer/article/fast-aggressive-and-united-inside-canada-soccers-plan-to-create-a-national-style/",
+      "text": "TSN, Fast, aggressive and united: Inside Canada Soccer's plan to create a national style, 2026-10-02.\nTSN reported that Canada Soccer wants its national teams to be fast and aggressive, to play forward and to put opponents under pressure. TSN reported that Canada's national teams are meant to be able to control the ball, to attack quickly after winning it and to crowd the opponent after losing it. TSN reported in October 2026 that Jesse Marsch, Casey Stoney and sporting director Kenneth Heiner-Møller are writing one set of playing principles for all of Canada's national teams. TSN reported that Canada's men and women can share the same broad principles, though each team will apply them in its own way. The plan covers every level, from the youth sides to the senior teams.",
+      "readings": [],
+      "team_set": "both",
+      "metric_id": null,
+      "standing": [],
+      "opponent": null,
+      "reported": true,
+      "covers_women": true,
+      "sentences": [
+        [
+          "s1",
+          "TSN reported that Canada Soccer wants its national teams to be fast and aggressive, to play forward and to put opponents under pressure."
+        ],
+        [
+          "s2",
+          "TSN reported that Canada's national teams are meant to be able to control the ball, to attack quickly after winning it and to crowd the opponent after losing it."
+        ],
+        [
+          "s3",
+          "TSN reported in October 2026 that Jesse Marsch, Casey Stoney and sporting director Kenneth Heiner-Møller are writing one set of playing principles for all of Canada's national teams."
+        ],
+        [
+          "s4",
+          "TSN reported that Canada's men and women can share the same broad principles, though each team will apply them in its own way."
+        ]
+      ],
+      "voices": [
+        "canada",
+        "canada",
+        "canada",
+        "canada"
+      ]
+    }
+  ]
+}

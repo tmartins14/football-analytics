@@ -1,0 +1,108 @@
+{
+  "question_id": "e3",
+  "question": "How many goals did the men score per match without the Qatar game?",
+  "status": "not_measured",
+  "claims": [],
+  "missing": "The evidence did not support an answer that passed every check.",
+  "model": "claude-sonnet-5-6",
+  "cache_key": "25c32be353803c35aa1a457f39a94ae19dbd0b37c98d48b9e6d0aac61518874d",
+  "prompt_versions": [
+    "plan.v2",
+    "draft.v2",
+    "judge.v1"
+  ],
+  "lookups": [
+    {
+      "tool": "rank_metric",
+      "query": null,
+      "team": "men",
+      "principle": null,
+      "metric_id": "key.goals",
+      "match_id": null,
+      "goal_id": null
+    }
+  ],
+  "tool_errors": [],
+  "attempts": [
+    {
+      "status": "answered",
+      "claims": [
+        {
+          "main": true,
+          "evidence_id": "men:key.goals:rank",
+          "sentence": "rank",
+          "text": "At the 2026 World Cup, Canada's men had 0.75 goals a match on average, 34th of 48 teams over four matches.",
+          "problems": [
+            "Judge, wrong_scope: The 0.75 average and 34th rank leave out the Canada v Qatar match, but the claim presents them as Canada's figures for the 2026 World Cup without saying a match was excluded."
+          ]
+        }
+      ],
+      "missing": null
+    },
+    {
+      "status": "answered",
+      "claims": [
+        {
+          "main": true,
+          "evidence_id": "men:key.goals:rank",
+          "sentence": "number",
+          "text": "At the 2026 World Cup, Canada's men had 0.75 goals a match on average over four matches.",
+          "problems": [
+            "Judge, wrong_scope: The 0.75 average over 4 matches leaves out Canada v Qatar, but the claim presents it as Canada's World Cup average without saying a match was excluded."
+          ]
+        }
+      ],
+      "missing": null
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "fact",
+      "id": "men:key.goals:rank",
+      "label": "Goals, 34th of 48, 4 matches, 2026 World Cup",
+      "url": "https://github.com/Alamyy/Worldcup26/tree/7cc05cdc046f505939bb27f5097e22f9a2cb8a7d/data/csv",
+      "text": "Canada's men, 2026 World Cup: Goals averaged 0.75 over 4 matches, 34th of 48 teams, where 1st is the highest number. Canada v Qatar is left out. Qatar had two players sent off, so the match is left out for both teams.",
+      "readings": [
+        {
+          "kind": "value",
+          "value": 0.75,
+          "unit": "count"
+        },
+        {
+          "kind": "rank",
+          "value": 34,
+          "unit": ""
+        },
+        {
+          "kind": "teams",
+          "value": 48,
+          "unit": ""
+        },
+        {
+          "kind": "matches",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "team_set": "men",
+      "metric_id": "key.goals",
+      "standing": [
+        "below"
+      ],
+      "opponent": null,
+      "reported": false,
+      "covers_women": false,
+      "sentences": [
+        [
+          "number",
+          "At the 2026 World Cup, Canada's men had 0.75 goals a match on average over four matches."
+        ],
+        [
+          "rank",
+          "At the 2026 World Cup, Canada's men had 0.75 goals a match on average, 34th of 48 teams over four matches."
+        ]
+      ],
+      "voices": []
+    }
+  ]
+}

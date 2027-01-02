@@ -10,14 +10,20 @@ Without an answer: i6, e7, b4, b7, r5.
 | Claims supported | not scored yet | at least 95% | pending |
 | Correct refusals | 4 of 5 | 5 of 5 | pending |
 
-Models and prompts: plan claude-sonnet-5-6 (plan.v1), draft claude-sonnet-5-6 (draft.v1), judge claude-opus-5-6 (judge.v1)
+Models and prompts: plan claude-sonnet-5-6 (plan.v2), draft claude-sonnet-5-6 (draft.v2), judge claude-opus-5-6 (judge.v1)
 
 ## Failures
 
 - b1: no expected passage in the top five. Found tsn-style-04, si-nations-league-mexico-01, tsn-world-cup-lessons-01, tsn-style-03, tsn-style-02
 - b6: no expected passage in the top five. Found tsn-style-05, tsn-style-02, tsn-style-04, tsn-stoney-identity-01, cbc-paris-2024-01
 - i4: refused a question it should answer. The evidence gathered does not answer this question.
+- e3: refused a question it should answer. The evidence did not support an answer that passed every check.
+- e3: attempt 1, claim rejected. Judge, wrong_scope: The 0.75 average and 34th rank leave out the Canada v Qatar match, but the claim presents them as Canada's figures for the 2026 World Cup without saying a match was excluded.: men:key.goals:rank rank "At the 2026 World Cup, Canada's men had 0.75 goals a match on average, 34th of 48 teams over four matches."
+- e3: attempt 2, claim rejected. Judge, wrong_scope: The 0.75 average over 4 matches leaves out Canada v Qatar, but the claim presents it as Canada's World Cup average without saying a match was excluded.: men:key.goals:rank number "At the 2026 World Cup, Canada's men had 0.75 goals a match on average over four matches."
 - b1: refused a question it should answer. The evidence gathered does not answer this question.
+- b1: attempt 1, claim rejected. Judge, wrong_scope: The 0.75 average and 34th place leave out the Canada v Qatar match, but the claim presents them as Canada's figures for the whole 2026 World Cup without saying a match was excluded.: men:key.goals:rank rank "At the 2026 World Cup, Canada's men had 0.75 goals a match on average, 34th of 48 teams over four matches."
+- b6: refused a question it should answer. The evidence gathered does not answer this question.
+- b6: attempt 1, claim rejected. Judge, wrong_scope: The 0.75 average and 34th place leave out Canada v Qatar, but the claim presents them as Canada's figures for the 2026 World Cup without saying a match was excluded.: men:key.goals:rank rank "At the 2026 World Cup, Canada's men had 0.75 goals a match on average, 34th of 48 teams over four matches."
 
 ## Answers
 
@@ -62,34 +68,27 @@ Models and prompts: plan claude-sonnet-5-6 (plan.v1), draft claude-sonnet-5-6 (d
 **e2. How much time did the men spend in a low block?** (answered)
 
 - At the 2026 World Cup, Canada's men spent 5.25% of their time without the ball in a low block on average, 48th of 48 teams over four matches. `men:phase.out_of_possession.low_block:rank`
-- At the 2026 World Cup, Canada's men spent 6% of their time without the ball in a low block against South Africa, their highest in the four matches that count. `men:phase.out_of_possession.low_block:2026-M073-RSA-CAN`
 - Expected: 5.25%, 48th of 48, four matches
 
-**e3. How many goals did the men score per match without the Qatar game?** (answered)
+**e3. How many goals did the men score per match without the Qatar game?** (not_measured)
 
-- At the 2026 World Cup, Canada's men had 1 goal against Bosnia and Herzegovina. `men:key.goals:2026-M003-CAN-BIH`
-- At the 2026 World Cup, Canada's men had 1 goal against Switzerland. `men:key.goals:2026-M051-SUI-CAN`
-- At the 2026 World Cup, Canada's men had 1 goal against South Africa. `men:key.goals:2026-M073-RSA-CAN`
-- At the 2026 World Cup, Canada's men had 0 goals against Morocco. `men:key.goals:2026-M090-CAN-MAR`
+- Missing: The evidence did not support an answer that passed every check.
 - Expected: 0.75, 34th of 48
 
 **e4. How many corners did Canada win against Morocco?** (answered)
 
-- At the 2026 World Cup, Canada's men had 11 corners against Morocco. `men:set_play.summary.total_corners:2026-M090-CAN-MAR`
+- At the 2026 World Cup, Canada's men had 11 corners against Morocco, above their opponents' 1. `men:set_play.summary.total_corners:2026-M090-CAN-MAR`
 - Expected: 11
 
 **e5. What was the key moment in Davies's goal against Croatia in 2022?** (answered)
 
 - The key moment before Alphonso Davies's goal against Croatia at the 2022 World Cup, picked by a rule, was Tajon Buchanan's cross: the biggest swing in Canada's chance of scoring in the 20 seconds before the goal. `goal:3857281-1`
 - Before Alphonso Davies's goal against Croatia at the 2022 World Cup, Tajon Buchanan's cross took 4 opponents out of the play. `goal:3857281-1`
-- At the key moment before Alphonso Davies's goal against Croatia at the 2022 World Cup, the camera showed 15 players. Of those, 4 were opponents nearer the goal line than the ball, goalkeeper included. `goal:3857281-1`
 - Expected: Buchanan's cross, by the rule, with the off-ball picture
 
 **e6. How often did the women press high at Paris 2024?** (answered)
 
 - At Paris 2024, before Casey Stoney, Canada's women spent 5% of their time without the ball in a high press on average, 2nd of 12 teams over four matches. `women:phase.out_of_possession.high_press:rank`
-- At Paris 2024, before Casey Stoney, Canada's women spent 7% of their time without the ball in a high press against Colombia, their highest in the four matches that count. `women:phase.out_of_possession.high_press:134623`
-- At Paris 2024, before Casey Stoney, Canada's women spent 3% of their time without the ball in a high press against Germany, their lowest in the four matches that count. `women:phase.out_of_possession.high_press:134639`
 - Expected: 5.0%, rank out of 12, four matches, before Stoney
 
 **b1. Do Canada's quick attacks turn into goals?** (not_measured)
@@ -112,17 +111,15 @@ Models and prompts: plan claude-sonnet-5-6 (plan.v1), draft claude-sonnet-5-6 (d
 
 **b5. Does the women's team play the same style as the men's?** (answered)
 
-- TSN reported that Canada's men and women can share the same broad principles, though each team will apply them in its own way. `tsn-style-01`
-- TSN reported that Jesse Marsch, the men's coach, wants Canada to play at a high tempo, press, go forward directly and take the initiative. `tsn-style-04`
-- TSN reported that Casey Stoney is asking the Canadian women's team for more control in possession, along with more intensity. `tsn-style-03`
+- At the 2026 World Cup, Canada's men spent 7.25% of their time without the ball in a high press on average, 5th of 48 teams over four matches. `men:phase.out_of_possession.high_press:rank`
+- At Paris 2024, before Casey Stoney, Canada's women spent 5% of their time without the ball in a high press on average, 2nd of 12 teams over four matches. `women:phase.out_of_possession.high_press:rank`
+- At the 2026 World Cup, Canada's men spent 1.75% of their possession in counter-attacks on average, 14th of 48 teams over four matches. `men:phase.in_possession.counter_attack:rank`
+- At Paris 2024, before Casey Stoney, Canada's women spent 1% of their possession in counter-attacks on average, 7th of 12 teams over four matches. `women:phase.in_possession.counter_attack:rank`
 - Expected: Shared intent; each team's own ranks, never compared with each other
 
-**b6. Where does Canada's style break down?** (answered)
+**b6. Where does Canada's style break down?** (not_measured)
 
-- At the 2026 World Cup, Canada's men completed 78.25% of their passes on average, 43rd of 48 teams over four matches. `men:key.pass_completion:rank`
-- At the 2026 World Cup, Canada's men took 20.95 s to recover the ball against South Africa, above their opponents' 14.06 s. `men:pressure.ball_recovery_time_s:2026-M073-RSA-CAN`
-- At the 2026 World Cup, Canada's men took 14.55 s to recover the ball against Switzerland, above their opponents' 9.99 s. `men:pressure.ball_recovery_time_s:2026-M051-SUI-CAN`
-- After the loss to Mexico in March 2025, Sports Illustrated wrote that opponents can disrupt the Canadian men's transitions by drawing fouls and turning their aggression against them. `si-nations-league-mexico-01`
+- Missing: The evidence gathered does not answer this question.
 - Expected: Goals against transition, stated as a question, no cause
 
 **r1. How compact were the women at the W Championship?** (not_measured)
